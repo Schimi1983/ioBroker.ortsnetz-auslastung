@@ -36,7 +36,7 @@ const PATTERNS = [
     regex: /^(smartmeter\.\d+)\..*1-0:([357])2_7_0__255\.value$/,
     phase: (p) => {
       var _a;
-      return (_a = { "3": 1, "5": 2, "7": 3 }[p]) != null ? _a : 0;
+      return (_a = { 3: 1, 5: 2, 7: 3 }[p]) != null ? _a : 0;
     },
     label: (g) => `Smartmeter (${g})`
   },
