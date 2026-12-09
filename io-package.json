@@ -159,7 +159,16 @@
       "common": {
         "name": {
           "en": "Information",
-          "de": "Informationen"
+          "de": "Informationen",
+          "ru": "Информация",
+          "pt": "Informação",
+          "nl": "Informatie",
+          "fr": "Informations",
+          "it": "Informazioni",
+          "es": "Información",
+          "pl": "Informacje",
+          "uk": "Інформація",
+          "zh-cn": "信息"
         }
       },
       "native": {}
@@ -171,7 +180,16 @@
         "role": "indicator.connected",
         "name": {
           "en": "Last measurement accepted",
-          "de": "Letzte Messung angenommen"
+          "de": "Letzte Messung angenommen",
+          "ru": "Последнее измерение принято",
+          "pt": "Última medição aceite",
+          "nl": "Laatste meting geaccepteerd",
+          "fr": "Dernière mesure acceptée",
+          "it": "Ultima misura accettata",
+          "es": "Última medición aceptada",
+          "pl": "Ostatni pomiar przyjęty",
+          "uk": "Останнє вимірювання прийнято",
+          "zh-cn": "上次测量已被接受"
         },
         "type": "boolean",
         "read": true,

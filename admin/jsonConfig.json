@@ -355,7 +355,8 @@
                     "sm": 6,
                     "md": 4,
                     "lg": 3,
-                    "xl": 3
+                    "xl": 3,
+                    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzAwNDU3QyIgZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyczQuNDggMTAgMTAgMTAgMTAtNC40OCAxMC0xMFMxNy41MiAyIDEyIDJ6bTEuNDEgMTYuMDlWMjBoLTIuNjd2LTEuOTNjLTEuNzEtLjM2LTMuMTYtMS40Ni0zLjI3LTMuNGgxLjk2Yy4xIDEuMDUuODIgMS44NyAyLjY1IDEuODcgMS45NiAwIDIuNC0uOTggMi40LTEuNTkgMC0uODMtLjQ0LTEuNjEtMi42Ny0yLjE0LTIuNDgtLjYtNC4xOC0xLjYyLTQuMTgtMy42NyAwLTEuNzIgMS4zOS0yLjg0IDMuMTEtMy4yMVY0aDIuNjd2MS45NWMxLjg2LjQ1IDIuNzkgMS44NiAyLjg1IDMuMzlIMTQuM2MtLjA1LTEuMTEtLjY0LTEuODctMi4yMi0xLjg3LTEuNSAwLTIuNC42OC0yLjQgMS42NCAwIC44NC42NSAxLjM5IDIuNjcgMS45MXM0LjE4IDEuMzkgNC4xOCAzLjkxYy0uMDEgMS44My0xLjM4IDIuODMtMy4xMiAzLjE2eiIvPjwvc3ZnPg=="
                 }
             }
         },
@@ -415,7 +416,7 @@
                     "help": "help_latitude",
                     "min": -90,
                     "max": 90,
-                    "step": 1e-5,
+                    "step": 1e-05,
                     "hidden": "data.useSystemLocation",
                     "newLine": true
                 },
@@ -430,7 +431,7 @@
                     "help": "help_longitude",
                     "min": -180,
                     "max": 180,
-                    "step": 1e-5,
+                    "step": 1e-05,
                     "hidden": "data.useSystemLocation"
                 },
                 "coordinateDecimals": {

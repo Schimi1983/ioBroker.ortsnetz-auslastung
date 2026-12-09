@@ -100,6 +100,12 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Schimi1983) Donation button in the settings shows the PayPal icon again
+- (Schimi1983) Object names are now available in all admin languages
+- (Schimi1983) CI: macOS only tested with the minimum Node.js version, so a hanging runner no longer blocks the release
+
 ### 0.3.1 (2026-12-09)
 
 - (Schimi1983) Settings: all texts of the new setup page translated into every admin language; note that a single phase is enough.
