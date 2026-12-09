@@ -129,6 +129,10 @@
     "enabled": true,
     "extIcon": "https://raw.githubusercontent.com/Schimi1983/ioBroker.ortsnetz-auslastung/main/admin/ortsnetz-auslastung.png",
     "readme": "https://github.com/Schimi1983/ioBroker.ortsnetz-auslastung/blob/main/README.md",
+    "docs": {
+      "en": "README.md",
+      "de": "doc/de/README.md"
+    },
     "loglevel": "info",
     "tier": 3,
     "mode": "daemon",

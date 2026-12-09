@@ -146,7 +146,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
         this.log.info(
             `Sending ${this.describeSources(settings)} every 5 minutes to ortsnetz-auslastung.de (first measurement in about 1 minute).`,
         );
-        this.uploadTimer = this.setTimeout(() => this.uploadAndReschedule(), FIRST_UPLOAD_DELAY_MS);
+        this.uploadTimer = this.setTimeout(() => this.runUpload(), FIRST_UPLOAD_DELAY_MS);
         // Green right away when the server answers; the first measurement then confirms or corrects it.
         // In test mode nothing is sent, so the instance stays yellow on purpose.
         if (!settings.dryRun) {
@@ -304,7 +304,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
                     }
                     this.emergencyTimer = this.setTimeout(() => {
                         this.emergencyTimer = undefined;
-                        void this.upload();
+                        this.upload().catch(e => this.logUnexpected(e));
                     }, EMERGENCY_DEBOUNCE_MS);
                 }
                 continue;
@@ -419,16 +419,27 @@ class OrtsnetzAuslastung extends utils.Adapter {
         });
     }
 
+    /** Timer callback: runs one upload cycle and logs anything unexpected instead of leaving the promise unhandled. */
+    private runUpload(): void {
+        this.uploadAndReschedule().catch(e => this.logUnexpected(e));
+    }
+
+    /**
+     * Logs an error that escaped the regular error handling (e.g. a state write while the adapter stops).
+     *
+     * @param e the error
+     */
+    private logUnexpected(e: unknown): void {
+        this.log.error(`Unexpected error: ${e instanceof Error ? e.message : String(e)}`);
+    }
+
     /** Uploads and schedules the next regular upload. */
     private async uploadAndReschedule(): Promise<void> {
         this.uploadTimer = undefined;
         try {
             await this.upload();
         } finally {
-            this.uploadTimer = this.setTimeout(
-                () => this.uploadAndReschedule(),
-                msUntilNextUpload(Date.now(), this.offsetMs),
-            );
+            this.uploadTimer = this.setTimeout(() => this.runUpload(), msUntilNextUpload(Date.now(), this.offsetMs));
         }
     }
 
@@ -683,7 +694,8 @@ class OrtsnetzAuslastung extends utils.Adapter {
             if (this.emergencyTimer) {
                 this.clearTimeout(this.emergencyTimer);
             }
-            void this.setState('info.connection', false, true);
+            // Ignored on purpose: during shutdown the database may already be gone.
+            this.setState('info.connection', false, true).catch(() => undefined);
         } finally {
             callback();
         }

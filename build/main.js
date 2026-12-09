@@ -127,7 +127,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
     this.log.info(
       `Sending ${this.describeSources(settings)} every 5 minutes to ortsnetz-auslastung.de (first measurement in about 1 minute).`
     );
-    this.uploadTimer = this.setTimeout(() => this.uploadAndReschedule(), FIRST_UPLOAD_DELAY_MS);
+    this.uploadTimer = this.setTimeout(() => this.runUpload(), FIRST_UPLOAD_DELAY_MS);
     if (!settings.dryRun) {
       const reason = await (0, import_http.checkReachable)(SITE_URL, REQUEST_TIMEOUT_MS);
       if (reason) {
@@ -270,7 +270,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
           }
           this.emergencyTimer = this.setTimeout(() => {
             this.emergencyTimer = void 0;
-            void this.upload();
+            this.upload().catch((e) => this.logUnexpected(e));
           }, EMERGENCY_DEBOUNCE_MS);
         }
         continue;
@@ -375,16 +375,25 @@ class OrtsnetzAuslastung extends utils.Adapter {
       integrationVersion: `iobroker-${this.version}`
     });
   }
+  /** Timer callback: runs one upload cycle and logs anything unexpected instead of leaving the promise unhandled. */
+  runUpload() {
+    this.uploadAndReschedule().catch((e) => this.logUnexpected(e));
+  }
+  /**
+   * Logs an error that escaped the regular error handling (e.g. a state write while the adapter stops).
+   *
+   * @param e the error
+   */
+  logUnexpected(e) {
+    this.log.error(`Unexpected error: ${e instanceof Error ? e.message : String(e)}`);
+  }
   /** Uploads and schedules the next regular upload. */
   async uploadAndReschedule() {
     this.uploadTimer = void 0;
     try {
       await this.upload();
     } finally {
-      this.uploadTimer = this.setTimeout(
-        () => this.uploadAndReschedule(),
-        (0, import_timing.msUntilNextUpload)(Date.now(), this.offsetMs)
-      );
+      this.uploadTimer = this.setTimeout(() => this.runUpload(), (0, import_timing.msUntilNextUpload)(Date.now(), this.offsetMs));
     }
   }
   /** Reads the values, sends one measurement and stores the answer. */
@@ -613,7 +622,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
       if (this.emergencyTimer) {
         this.clearTimeout(this.emergencyTimer);
       }
-      void this.setState("info.connection", false, true);
+      this.setState("info.connection", false, true).catch(() => void 0);
     } finally {
       callback();
     }
