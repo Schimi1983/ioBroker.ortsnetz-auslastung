@@ -100,7 +100,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.3.0 (2026-12-09)
 
 - (Schimi1983) Settings: everything needed on one tab "Setup" in two steps, all optional values on the tab "Advanced".
 - (Schimi1983) Button "Find meter" fills in the voltage of a Tibber Pulse, a reading head (smartmeter adapter) or a Shelly 3EM.
