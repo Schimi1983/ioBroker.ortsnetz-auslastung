@@ -100,6 +100,10 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Schimi1983) Descriptions of the traffic light, storage recommendation, redispatch and site data states are translated into all admin languages
+
 ### 0.3.4 (2026-12-09)
 
 - (Schimi1983) Request time limit uses AbortSignal instead of a plain timer (adapter checker E5005)

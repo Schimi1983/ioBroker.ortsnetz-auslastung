@@ -59,6 +59,15 @@ const LIGHT_STATES: Record<string, string> = {
 const LIGHT_DESC: ioBroker.StringOrTranslated = {
     en: 'green = normal, yellow = warning, red = critical, unavailable = not measured',
     de: 'green = normal, yellow = Warnung, red = kritisch, unavailable = nicht gemessen',
+    ru: 'green = норма, yellow = предупреждение, red = критично, unavailable = не измерено',
+    pt: 'green = normal, yellow = aviso, red = crítico, unavailable = não medido',
+    nl: 'green = normaal, yellow = waarschuwing, red = kritiek, unavailable = niet gemeten',
+    fr: 'green = normal, yellow = avertissement, red = critique, unavailable = non mesuré',
+    it: 'green = normale, yellow = avviso, red = critico, unavailable = non misurato',
+    es: 'green = normal, yellow = advertencia, red = crítico, unavailable = no medido',
+    pl: 'green = normalnie, yellow = ostrzeżenie, red = krytycznie, unavailable = brak pomiaru',
+    uk: 'green = норма, yellow = попередження, red = критично, unavailable = не виміряно',
+    'zh-cn': 'green = 正常，yellow = 警告，red = 严重，unavailable = 未测量',
 };
 
 /** States below the instance, created on start. */
@@ -137,6 +146,15 @@ export const OWN_STATES: OwnState[] = [
         desc: {
             en: 'Last accepted PV size, battery capacity and meter model; used to delete them on the server when a field is emptied',
             de: 'Zuletzt angenommene PV-Leistung, Akkukapazität und Zählermodell; damit werden sie auf dem Server gelöscht, wenn ein Feld geleert wird',
+            ru: 'Последние принятые мощность ФЭС, ёмкость аккумулятора и модель счётчика; нужны, чтобы удалить их на сервере, если поле очищено',
+            pt: 'Última potência FV, capacidade da bateria e modelo do contador aceites; usados para os apagar no servidor quando um campo é esvaziado',
+            nl: 'Laatst geaccepteerd PV-vermogen, accucapaciteit en metermodel; worden gebruikt om ze op de server te wissen als een veld leeg wordt gemaakt',
+            fr: 'Dernières puissance PV, capacité de batterie et modèle de compteur acceptés ; servent à les supprimer sur le serveur lorsqu’un champ est vidé',
+            it: 'Ultimi potenza FV, capacità della batteria e modello del contatore accettati; servono a cancellarli sul server quando un campo viene svuotato',
+            es: 'Última potencia FV, capacidad de batería y modelo de contador aceptados; se usan para borrarlos en el servidor cuando se vacía un campo',
+            pl: 'Ostatnio przyjęta moc PV, pojemność akumulatora i model licznika; służą do usunięcia ich na serwerze, gdy pole zostanie wyczyszczone',
+            uk: 'Останні прийняті потужність СЕС, ємність акумулятора та модель лічильника; потрібні, щоб видалити їх на сервері, якщо поле очищено',
+            'zh-cn': '上次被接受的光伏功率、电池容量和电表型号；清空某个字段时用于在服务器上删除它们',
         },
     },
     {
@@ -240,6 +258,15 @@ export const OWN_STATES: OwnState[] = [
         desc: {
             en: 'charge = voltage too high, charging a battery helps; discharge = voltage too low, discharging helps; none = no action',
             de: 'charge = Spannung zu hoch, Laden eines Akkus hilft; discharge = Spannung zu niedrig, Entladen hilft; none = nichts tun',
+            ru: 'charge = напряжение слишком высокое, помогает зарядка аккумулятора; discharge = напряжение слишком низкое, помогает разрядка; none = ничего не делать',
+            pt: 'charge = tensão demasiado alta, carregar uma bateria ajuda; discharge = tensão demasiado baixa, descarregar ajuda; none = nenhuma ação',
+            nl: 'charge = spanning te hoog, een accu laden helpt; discharge = spanning te laag, ontladen helpt; none = niets doen',
+            fr: 'charge = tension trop élevée, charger une batterie aide ; discharge = tension trop basse, décharger aide ; none = aucune action',
+            it: 'charge = tensione troppo alta, caricare una batteria aiuta; discharge = tensione troppo bassa, scaricare aiuta; none = nessuna azione',
+            es: 'charge = tensión demasiado alta, cargar una batería ayuda; discharge = tensión demasiado baja, descargar ayuda; none = ninguna acción',
+            pl: 'charge = napięcie za wysokie, ładowanie akumulatora pomaga; discharge = napięcie za niskie, rozładowanie pomaga; none = nic nie robić',
+            uk: 'charge = напруга зависока, допомагає заряджання акумулятора; discharge = напруга занизька, допомагає розряджання; none = нічого не робити',
+            'zh-cn': 'charge = 电压过高，给电池充电有帮助；discharge = 电压过低，放电有帮助；none = 无需操作',
         },
     },
     {
@@ -262,6 +289,15 @@ export const OWN_STATES: OwnState[] = [
         desc: {
             en: 'true = at least 3 plants and 2 measures within 50 km in the last hour; null = unknown',
             de: 'true = mindestens 3 Anlagen und 2 Maßnahmen im Umkreis von 50 km in der letzten Stunde; null = unbekannt',
+            ru: 'true = не менее 3 станций и 2 мер в радиусе 50 км за последний час; null = неизвестно',
+            pt: 'true = pelo menos 3 centrais e 2 medidas num raio de 50 km na última hora; null = desconhecido',
+            nl: 'true = minstens 3 installaties en 2 maatregelen binnen 50 km in het afgelopen uur; null = onbekend',
+            fr: 'true = au moins 3 centrales et 2 mesures dans un rayon de 50 km au cours de la dernière heure ; null = inconnu',
+            it: 'true = almeno 3 impianti e 2 misure entro 50 km nell’ultima ora; null = sconosciuto',
+            es: 'true = al menos 3 plantas y 2 medidas en un radio de 50 km en la última hora; null = desconocido',
+            pl: 'true = co najmniej 3 instalacje i 2 działania w promieniu 50 km w ostatniej godzinie; null = nieznane',
+            uk: 'true = щонайменше 3 станції та 2 заходи в радіусі 50 км за останню годину; null = невідомо',
+            'zh-cn': 'true = 过去一小时内 50 公里范围内至少 3 座电站和 2 项措施；null = 未知',
         },
     },
     {
