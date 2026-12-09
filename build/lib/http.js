@@ -30,6 +30,7 @@ var http_exports = {};
 __export(http_exports, {
   MAX_ANSWER_BYTES: () => MAX_ANSWER_BYTES,
   TimeoutError: () => TimeoutError,
+  checkReachable: () => checkReachable,
   postText: () => postText
 });
 module.exports = __toCommonJS(http_exports);
@@ -88,10 +89,23 @@ function postText(url, body, headers, timeoutMs) {
     req.end(body);
   });
 }
+function checkReachable(url, timeoutMs) {
+  const client = url.startsWith("http:") ? http : https;
+  return new Promise((resolve) => {
+    const req = client.request(url, { method: "HEAD", agent: false, timeout: timeoutMs }, (res) => {
+      res.resume();
+      resolve(null);
+    });
+    req.on("timeout", () => req.destroy(new TimeoutError(timeoutMs)));
+    req.on("error", (e) => resolve(e.message));
+    req.end();
+  });
+}
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   MAX_ANSWER_BYTES,
   TimeoutError,
+  checkReachable,
   postText
 });
 //# sourceMappingURL=http.js.map

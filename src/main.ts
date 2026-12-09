@@ -5,7 +5,7 @@
 import * as utils from '@iobroker/adapter-core';
 import { DISCOVERY_PATTERNS, findVoltageCandidates } from './lib/discovery';
 import { buildPayload, parseSiteData, type Readings, type SiteData } from './lib/payload';
-import { type HttpAnswer, postText } from './lib/http';
+import { checkReachable, type HttpAnswer, postText } from './lib/http';
 import { errorText, type MeasurementResponse, parseResponse } from './lib/response';
 import { parseSettings, type Settings, SLOW_MAX_AGE_MS } from './lib/settings';
 import {
@@ -24,10 +24,12 @@ import { msUntilNextUpload } from './lib/timing';
 const API_URL = 'https://www.ortsnetz-auslastung.de/v1/measurements';
 const REQUEST_TIMEOUT_MS = 15_000;
 /**
- * First upload after start. Short, so the instance does not stay yellow for long after saving the settings;
- * min/max/avg are left out of this first measurement if fewer than two values arrived (see StatsCollector).
+ * First upload after start: late enough to collect a few values for min/max/avg.
+ * The instance turns green before that through {@link checkReachable}.
  */
-const FIRST_UPLOAD_DELAY_MS = 10_000;
+const FIRST_UPLOAD_DELAY_MS = 60_000;
+/** Home page, only asked with HEAD at the start to show the connection state right away. */
+const SITE_URL = 'https://www.ortsnetz-auslastung.de/';
 /** Emergency-power changes are sent right away (API.md), debounced against flapping states. */
 const EMERGENCY_DEBOUNCE_MS = 3_000;
 
@@ -142,9 +144,21 @@ class OrtsnetzAuslastung extends utils.Adapter {
             this.log.warn('Test mode is on: measurements are only written to the log, nothing is sent.');
         }
         this.log.info(
-            `Sending ${this.describeSources(settings)} every 5 minutes to ortsnetz-auslastung.de (first measurement in about 10 seconds).`,
+            `Sending ${this.describeSources(settings)} every 5 minutes to ortsnetz-auslastung.de (first measurement in about 1 minute).`,
         );
         this.uploadTimer = this.setTimeout(() => this.uploadAndReschedule(), FIRST_UPLOAD_DELAY_MS);
+        // Green right away when the server answers; the first measurement then confirms or corrects it.
+        // In test mode nothing is sent, so the instance stays yellow on purpose.
+        if (!settings.dryRun) {
+            const reason = await checkReachable(SITE_URL, REQUEST_TIMEOUT_MS);
+            if (reason) {
+                this.log.warn(
+                    `ortsnetz-auslastung.de not reachable (${reason}) - trying again with the first measurement.`,
+                );
+            } else if (!this.lastProblem) {
+                await this.setState('info.connection', true, true);
+            }
+        }
     }
 
     /** Creates channels and states that are not defined in io-package.json. */

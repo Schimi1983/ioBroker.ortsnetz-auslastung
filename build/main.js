@@ -33,7 +33,8 @@ var import_statistics = require("./lib/statistics");
 var import_timing = require("./lib/timing");
 const API_URL = "https://www.ortsnetz-auslastung.de/v1/measurements";
 const REQUEST_TIMEOUT_MS = 15e3;
-const FIRST_UPLOAD_DELAY_MS = 1e4;
+const FIRST_UPLOAD_DELAY_MS = 6e4;
+const SITE_URL = "https://www.ortsnetz-auslastung.de/";
 const EMERGENCY_DEBOUNCE_MS = 3e3;
 const PROBLEM_TEXT = {
   noVoltageConfigured: 'No voltage data point configured - please select at least one in the settings (tab "Measurements").',
@@ -124,9 +125,19 @@ class OrtsnetzAuslastung extends utils.Adapter {
       this.log.warn("Test mode is on: measurements are only written to the log, nothing is sent.");
     }
     this.log.info(
-      `Sending ${this.describeSources(settings)} every 5 minutes to ortsnetz-auslastung.de (first measurement in about 10 seconds).`
+      `Sending ${this.describeSources(settings)} every 5 minutes to ortsnetz-auslastung.de (first measurement in about 1 minute).`
     );
     this.uploadTimer = this.setTimeout(() => this.uploadAndReschedule(), FIRST_UPLOAD_DELAY_MS);
+    if (!settings.dryRun) {
+      const reason = await (0, import_http.checkReachable)(SITE_URL, REQUEST_TIMEOUT_MS);
+      if (reason) {
+        this.log.warn(
+          `ortsnetz-auslastung.de not reachable (${reason}) - trying again with the first measurement.`
+        );
+      } else if (!this.lastProblem) {
+        await this.setState("info.connection", true, true);
+      }
+    }
   }
   /** Creates channels and states that are not defined in io-package.json. */
   async createOwnObjects() {

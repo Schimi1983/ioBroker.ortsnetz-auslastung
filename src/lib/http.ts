@@ -87,3 +87,23 @@ export function postText(
         req.end(body);
     });
 }
+
+/**
+ * Checks whether the server answers at all (any HTTP status counts), without sending a measurement.
+ *
+ * @param url URL to ask with a HEAD request
+ * @param timeoutMs time limit
+ * @returns null when reachable, otherwise the reason
+ */
+export function checkReachable(url: string, timeoutMs: number): Promise<string | null> {
+    const client = url.startsWith('http:') ? http : https;
+    return new Promise(resolve => {
+        const req = client.request(url, { method: 'HEAD', agent: false, timeout: timeoutMs }, res => {
+            res.resume();
+            resolve(null);
+        });
+        req.on('timeout', () => req.destroy(new TimeoutError(timeoutMs)));
+        req.on('error', e => resolve(e.message));
+        req.end();
+    });
+}

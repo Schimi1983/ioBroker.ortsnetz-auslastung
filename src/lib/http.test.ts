@@ -1,7 +1,7 @@
 import { expect } from 'chai';
 import * as http from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { MAX_ANSWER_BYTES, postText } from './http';
+import { checkReachable, MAX_ANSWER_BYTES, postText } from './http';
 
 describe('postText', () => {
     let server: http.Server;
@@ -56,5 +56,19 @@ describe('postText', () => {
         }
         expect(error).to.be.instanceOf(Error);
         expect((error as Error).name).to.equal('TimeoutError');
+    });
+});
+
+describe('checkReachable', () => {
+    it('reports a server that answers as reachable', async () => {
+        const server = http.createServer((_req, res) => res.end());
+        await new Promise<void>(r => server.listen(0, '127.0.0.1', r));
+        const port = (server.address() as AddressInfo).port;
+        expect(await checkReachable(`http://127.0.0.1:${port}/`, 2000)).to.equal(null);
+        server.close();
+    });
+
+    it('returns the reason when nothing answers', async () => {
+        expect(await checkReachable('http://127.0.0.1:1/', 2000)).to.be.a('string');
     });
 });
