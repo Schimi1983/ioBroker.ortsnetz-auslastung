@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ortsnetz-auslastung",
-    "version": "0.3.4",
+    "version": "0.3.5",
     "news": {
+      "0.3.5": {
+        "en": "Descriptions of the traffic light, storage recommendation, redispatch and site data states are translated into all admin languages",
+        "de": "Beschreibung der Ampel, Speicherempfehlung, Redispatch und Seitendatenstatus sind in alle Admin-Sprachen übersetzt",
+        "ru": "Описания светофора, рекомендаций по хранению, повторной отправки и состояния данных сайта переведены на все языки администратора",
+        "pt": "As descrições do semáforo, recomendações de armazenamento, reenvio e dados do site são traduzidas em todos os idiomas administrativos",
+        "nl": "Beschrijvingen van het stoplicht, de opslagaanbeveling, de herverzending en de status van de locatiegegevens worden vertaald in alle beheertalen",
+        "fr": "Les descriptions des feux, des recommandations de stockage, de la réexpédition et des données du site sont traduites dans toutes les langues d'administration",
+        "it": "Le descrizioni del semaforo, i consigli di archiviazione, l'invio e lo stato dei dati del sito sono tradotti in tutte le lingue",
+        "es": "Las descripciones del semáforo, la recomendación de almacenamiento, el reenvío y los datos del sitio están traducidas a todos los idiomas de administración",
+        "pl": "Opisy sygnalizacji świetlnej, zalecenia dotyczące przechowywania, ponowne wysyłanie i stan danych witryny są tłumaczone na wszystkie języki administratora",
+        "uk": "Описи світлофора, рекомендації щодо зберігання, переадресації та стану даних сайту перекладені на всі мови адміністратора",
+        "zh-cn": "红绿灯、存储建议、重新调度和站点数据状态的描述已翻译成所有管理员语言"
+      },
       "0.3.4": {
         "en": "Request time limit uses AbortSignal instead of a plain timer (adapter checker E5005)",
         "de": "Zeitlimit für Anfrage nutzt AbortSignal statt Timer (Adapter Checker E5005)",
