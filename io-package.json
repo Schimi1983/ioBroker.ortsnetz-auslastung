@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ortsnetz-auslastung",
-    "version": "0.3.5",
+    "version": "0.3.6",
     "news": {
+      "0.3.6": {
+        "en": "Errors that escape the regular error handling of the upload timers are logged instead of being left unhandled\nThe German manual is registered in io-package.json (common.docs) so it also appears on iobroker.net\nConfiguration page: the tab bar keeps room for the buttons on small screens (responsive design)",
+        "de": "Fehler, die der normalen Fehlerbehandlung der Sende-Timer entgehen, werden protokolliert statt unbehandelt zu bleiben\nDie deutsche Anleitung ist in der io-package.json eingetragen (common.docs) und erscheint damit auch auf iobroker.net\nKonfigurationsseite: Die Tab-Leiste lässt auf kleinen Bildschirmen Platz für die Schaltflächen (Responsive Design)",
+        "ru": "Ошибки, не перехваченные обычной обработкой в таймерах отправки, теперь записываются в журнал\nНемецкое руководство указано в io-package.json (common.docs) и теперь отображается на iobroker.net\nСтраница настроек: панель вкладок оставляет место для кнопок на маленьких экранах (адаптивный дизайн)",
+        "pt": "Erros que escapam ao tratamento normal dos temporizadores de envio são registados em vez de ficarem sem tratamento\nO manual alemão está registado em io-package.json (common.docs) e aparece também em iobroker.net\nPágina de configuração: a barra de separadores deixa espaço para os botões em ecrãs pequenos (design responsivo)",
+        "nl": "Fouten die aan de normale foutafhandeling van de verzendtimers ontsnappen, worden gelogd in plaats van onafgehandeld te blijven\nDe Duitse handleiding staat in io-package.json (common.docs) en verschijnt daardoor ook op iobroker.net\nConfiguratiepagina: de tabbalk laat op kleine schermen ruimte voor de knoppen (responsive design)",
+        "fr": "Les erreurs qui échappent à la gestion normale des minuteries d’envoi sont journalisées au lieu de rester non traitées\nLe manuel allemand est déclaré dans io-package.json (common.docs) et apparaît donc aussi sur iobroker.net\nPage de configuration : la barre d’onglets laisse de la place aux boutons sur les petits écrans (design adaptatif)",
+        "it": "Gli errori che sfuggono alla normale gestione dei timer di invio vengono registrati invece di restare non gestiti\nIl manuale tedesco è registrato in io-package.json (common.docs) e compare quindi anche su iobroker.net\nPagina di configurazione: la barra delle schede lascia spazio ai pulsanti sugli schermi piccoli (design responsive)",
+        "es": "Los errores que escapan al tratamiento normal de los temporizadores de envío se registran en lugar de quedar sin tratar\nEl manual en alemán está registrado en io-package.json (common.docs) y aparece también en iobroker.net\nPágina de configuración: la barra de pestañas deja espacio para los botones en pantallas pequeñas (diseño adaptable)",
+        "pl": "Błędy, które omijają zwykłą obsługę błędów timerów wysyłania, są zapisywane w logu zamiast pozostać nieobsłużone\nNiemiecka instrukcja jest wpisana w io-package.json (common.docs), dzięki czemu pojawia się też na iobroker.net\nStrona konfiguracji: pasek kart zostawia na małych ekranach miejsce na przyciski (responsive design)",
+        "uk": "Помилки, які оминають звичайну обробку в таймерах надсилання, тепер записуються в журнал\nНімецький посібник указано в io-package.json (common.docs), тож він також з’являється на iobroker.net\nСторінка налаштувань: панель вкладок залишає місце для кнопок на малих екранах (адаптивний дизайн)",
+        "zh-cn": "发送定时器中未被常规错误处理捕获的错误现在会记录到日志，而不是未处理\n德语手册已在 io-package.json（common.docs）中登记，因此也会显示在 iobroker.net 上\n配置页面：标签栏在小屏幕上为按钮留出空间（响应式设计）"
+      },
       "0.3.5": {
         "en": "Descriptions of the traffic light, storage recommendation, redispatch and site data states are translated into all admin languages",
         "de": "Beschreibung der Ampel, Speicherempfehlung, Redispatch und Seitendatenstatus sind in alle Admin-Sprachen übersetzt",

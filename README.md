@@ -100,7 +100,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.3.6 (2026-12-09)
 
 - (Schimi1983) Errors that escape the regular error handling of the upload timers are logged instead of being left unhandled
 - (Schimi1983) The German manual is registered in io-package.json (`common.docs`) so it also appears on iobroker.net
