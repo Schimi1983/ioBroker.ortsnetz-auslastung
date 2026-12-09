@@ -1,0 +1,641 @@
+/*
+ * ioBroker.ortsnetz-auslastung - sends the grid voltage of the house connection to ortsnetz-auslastung.de
+ * and stores the rating the server returns.
+ */
+import * as utils from '@iobroker/adapter-core';
+import { buildPayload, type Readings } from './lib/payload';
+import { errorText, type MeasurementResponse, parseResponse } from './lib/response';
+import { parseSettings, type Settings, SLOW_MAX_AGE_MS } from './lib/settings';
+import {
+    normalize,
+    SOURCE_KINDS,
+    type SourceKind,
+    STATISTIC_KINDS,
+    toBoolean,
+    toNumber,
+    unitFactor,
+} from './lib/sources';
+import { CHANNELS, OWN_STATES } from './lib/states';
+import { StatsCollector } from './lib/statistics';
+import { msUntilNextUpload } from './lib/timing';
+
+const API_URL = 'https://www.ortsnetz-auslastung.de/v1/measurements';
+const REQUEST_TIMEOUT_MS = 15_000;
+/** First upload after start: late enough to collect a few values for min/max/avg. */
+const FIRST_UPLOAD_DELAY_MS = 60_000;
+/** Emergency-power changes are sent right away (API.md), debounced against flapping states. */
+const EMERGENCY_DEBOUNCE_MS = 3_000;
+
+/** Messages for configuration problems, by key from {@link parseSettings}. */
+const PROBLEM_TEXT: Record<string, string> = {
+    noVoltageConfigured:
+        'No voltage data point configured - please select at least one in the settings (tab "Measurements").',
+    badLatitude: 'Latitude missing or invalid (-90 to 90) - please check the settings (tab "Location").',
+    badLongitude: 'Longitude missing or invalid (-180 to 180) - please check the settings (tab "Location").',
+    badPlantCapacity: 'PV size must be above 0 and at most 1000 kWp - the value is not sent.',
+    badBatteryCapacity: 'Battery capacity must be 0 to 150 kWh - the value is not sent.',
+    forecastNeedsPlantCapacity: 'The PV forecast is only sent when the PV size (kWp) is set.',
+};
+
+/** Log texts for values left out of a measurement, by note key from {@link buildPayload}. */
+const NOTE_TEXT: Record<string, string> = {
+    powerFactorWithoutApparentPower: 'power factor left out because the apparent power is 0',
+    forecastWithoutPlantCapacity: 'PV forecast left out because the PV size is not set',
+    forecastTooHigh:
+        'PV forecast left out because it is above 10 kWh per kWp (the server would reject the measurement)',
+};
+
+/** Unit of each measurement, for the preview. */
+const UNIT: Record<SourceKind, string> = {
+    voltageL1: 'V',
+    voltageL2: 'V',
+    voltageL3: 'V',
+    frequency: 'Hz',
+    currentL1: 'A',
+    currentL2: 'A',
+    currentL3: 'A',
+    gridPower: 'W',
+    apparentPower: 'VA',
+    powerFactor: '',
+    batterySoc: '%',
+    pvForecast: 'kWh',
+    emergencyPower: '',
+};
+
+/** One measurement read for an upload or the preview. */
+interface Reading {
+    value: number | boolean | null;
+    /** Why the value is missing: not configured, unknown id, too old or out of range. */
+    problem?: 'notFound' | 'tooOld' | 'invalid';
+}
+
+/** Adapter instance: reads the meter values, sends them and stores the answer. */
+class OrtsnetzAuslastung extends utils.Adapter {
+    private settings: Settings | null = null;
+    private location: { latitude: number; longitude: number } | null = null;
+    private readonly factors = new Map<SourceKind, number>();
+    /** Foreign id → measurements fed by it (one id may serve several, e.g. the same voltage for two phases). */
+    private readonly subscribed = new Map<string, SourceKind[]>();
+    private readonly stats = new StatsCollector();
+    private uploadTimer: ioBroker.Timeout | undefined = undefined;
+    private emergencyTimer: ioBroker.Timeout | undefined = undefined;
+    private lastEmergency: boolean | null = null;
+    /** Offset after each full 5 minutes, chosen once per start. */
+    private readonly offsetMs = 5_000 + Math.floor(Math.random() * 55_000);
+    /** Site data is sent with the first accepted measurement after a start (API.md, "Statische Standortangaben"). */
+    private siteSent = false;
+    private busy = false;
+    private lastProblem = '';
+
+    /**
+     * Creates the adapter instance.
+     *
+     * @param options adapter options
+     */
+    public constructor(options: Partial<utils.AdapterOptions> = {}) {
+        super({ ...options, name: 'ortsnetz-auslastung' });
+        this.on('ready', this.onReady.bind(this));
+        this.on('stateChange', this.onStateChange.bind(this));
+        this.on('message', this.onMessage.bind(this));
+        this.on('unload', this.onUnload.bind(this));
+    }
+
+    /** Starts the adapter: checks the settings, creates the states and schedules the uploads. */
+    private async onReady(): Promise<void> {
+        await this.setState('info.connection', false, true);
+        await this.createOwnObjects();
+
+        const settings = parseSettings(this.config);
+        this.settings = settings;
+        // A missing voltage is reported by setProblem below, the other problems only here.
+        for (const p of settings.problems.filter(x => x.key !== 'noVoltageConfigured')) {
+            this.log.warn(`${PROBLEM_TEXT[p.key] ?? p.key}${p.detail ? ` (${p.detail})` : ''}`);
+        }
+        if (!settings.sources.voltageL1 && !settings.sources.voltageL2 && !settings.sources.voltageL3) {
+            await this.setProblem(PROBLEM_TEXT.noVoltageConfigured);
+            return;
+        }
+
+        this.location = await this.resolveLocation(settings);
+        if (!this.location) {
+            await this.setProblem(
+                'No location: set latitude/longitude in the ioBroker system settings or in the adapter settings.',
+            );
+            return;
+        }
+
+        await this.readUnits(settings);
+        await this.subscribeSources(settings);
+
+        if (settings.dryRun) {
+            this.log.warn('Test mode is on: measurements are only written to the log, nothing is sent.');
+        }
+        this.log.info(
+            `Sending ${this.describeSources(settings)} every 5 minutes to ortsnetz-auslastung.de (first measurement in about 1 minute).`,
+        );
+        this.uploadTimer = this.setTimeout(() => this.uploadAndReschedule(), FIRST_UPLOAD_DELAY_MS);
+    }
+
+    /** Creates channels and states that are not defined in io-package.json. */
+    private async createOwnObjects(): Promise<void> {
+        for (const c of CHANNELS) {
+            await this.extendObject(c.id, { type: 'channel', common: { name: c.name }, native: {} });
+        }
+        for (const s of OWN_STATES) {
+            const common: ioBroker.StateCommon = {
+                name: s.name,
+                type: s.type,
+                role: s.role,
+                read: true,
+                write: false,
+            };
+            if (s.unit) {
+                common.unit = s.unit;
+            }
+            if (s.states) {
+                common.states = s.states;
+            }
+            if (s.desc) {
+                common.desc = s.desc;
+            }
+            await this.extendObject(s.id, { type: 'state', common, native: {} });
+        }
+    }
+
+    /**
+     * Location from the ioBroker system settings or from the adapter settings.
+     *
+     * @param settings checked settings
+     */
+    private async resolveLocation(settings: Settings): Promise<{ latitude: number; longitude: number } | null> {
+        if (!settings.useSystemLocation) {
+            return settings.latitude !== null && settings.longitude !== null
+                ? { latitude: settings.latitude, longitude: settings.longitude }
+                : null;
+        }
+        const sys = await this.getForeignObjectAsync('system.config');
+        const lat = toNumber(sys?.common?.latitude);
+        const lon = toNumber(sys?.common?.longitude);
+        if (
+            lat === null ||
+            lon === null ||
+            lat < -90 ||
+            lat > 90 ||
+            lon < -180 ||
+            lon > 180 ||
+            (lat === 0 && lon === 0)
+        ) {
+            return null;
+        }
+        return { latitude: lat, longitude: lon };
+    }
+
+    /**
+     * Reads the unit of every configured state once, so kW, mA, % etc. are converted.
+     *
+     * @param settings checked settings
+     */
+    private async readUnits(settings: Settings): Promise<void> {
+        for (const kind of SOURCE_KINDS) {
+            const id = settings.sources[kind];
+            if (!id) {
+                continue;
+            }
+            const obj = await this.getForeignObjectAsync(id);
+            if (!obj) {
+                this.log.warn(`Data point "${id}" (${kind}) does not exist - please check the settings.`);
+                continue;
+            }
+            const unit = (obj.common as ioBroker.StateCommon | undefined)?.unit;
+            const factor = unitFactor(kind, unit);
+            this.factors.set(kind, factor);
+            if (factor !== 1) {
+                this.log.debug(`${kind}: unit "${unit}" of ${id} converted with factor ${factor}`);
+            }
+        }
+    }
+
+    /**
+     * Subscribes only to what needs every change: values for min/max/avg and the emergency-power state.
+     * All other values are read once per upload.
+     *
+     * @param settings checked settings
+     */
+    private async subscribeSources(settings: Settings): Promise<void> {
+        const kinds: SourceKind[] = settings.sendStatistics ? [...STATISTIC_KINDS] : [];
+        kinds.push('emergencyPower');
+        for (const kind of kinds) {
+            const id = settings.sources[kind];
+            if (!id) {
+                continue;
+            }
+            const list = this.subscribed.get(id);
+            if (list) {
+                list.push(kind);
+            } else {
+                this.subscribed.set(id, [kind]);
+                await this.subscribeForeignStatesAsync(id);
+            }
+        }
+        const emergencyId = settings.sources.emergencyPower;
+        if (emergencyId) {
+            const st = await this.getForeignStateAsync(emergencyId);
+            this.lastEmergency = toBoolean(st?.val);
+        }
+    }
+
+    /**
+     * Short list of the configured measurements for the start message.
+     *
+     * @param settings checked settings
+     */
+    private describeSources(settings: Settings): string {
+        const phases = (['voltageL1', 'voltageL2', 'voltageL3'] as const).filter(k => settings.sources[k]).length;
+        const extra = SOURCE_KINDS.filter(k => !k.startsWith('voltage') && settings.sources[k]);
+        return `voltage of ${phases} phase${phases === 1 ? '' : 's'}${extra.length ? ` and ${extra.join(', ')}` : ''}`;
+    }
+
+    /**
+     * Collects values for min/max/avg and reacts to emergency-power changes.
+     *
+     * @param id state id
+     * @param state new state or null when deleted
+     */
+    private onStateChange(id: string, state: ioBroker.State | null | undefined): void {
+        const kinds = this.subscribed.get(id);
+        if (!kinds || !state) {
+            return;
+        }
+        for (const kind of kinds) {
+            if (kind === 'emergencyPower') {
+                const now = toBoolean(state.val);
+                if (now !== null && now !== this.lastEmergency) {
+                    this.lastEmergency = now;
+                    this.log.info(
+                        `Emergency power ${now ? 'active' : 'no longer active'} - sending a measurement now.`,
+                    );
+                    if (this.emergencyTimer) {
+                        this.clearTimeout(this.emergencyTimer);
+                    }
+                    this.emergencyTimer = this.setTimeout(() => {
+                        this.emergencyTimer = undefined;
+                        void this.upload();
+                    }, EMERGENCY_DEBOUNCE_MS);
+                }
+                continue;
+            }
+            const n = toNumber(state.val);
+            if (n === null) {
+                continue;
+            }
+            const v = normalize(kind, n, this.factors.get(kind) ?? 1);
+            if (v !== null) {
+                this.stats.add(kind, v);
+            }
+        }
+    }
+
+    /**
+     * Reads one configured measurement.
+     *
+     * @param settings checked settings
+     * @param kind measurement
+     */
+    private async readOne(settings: Settings, kind: SourceKind): Promise<Reading> {
+        const id = settings.sources[kind];
+        if (!id) {
+            return { value: null };
+        }
+        const st = await this.getForeignStateAsync(id);
+        if (!st || st.val === null || st.val === undefined) {
+            return { value: null, problem: 'notFound' };
+        }
+        // The emergency state may be old (it changes rarely); a known value stays valid.
+        if (kind === 'emergencyPower') {
+            const b = toBoolean(st.val);
+            return b === null ? { value: null, problem: 'invalid' } : { value: b };
+        }
+        const maxAge = kind === 'batterySoc' || kind === 'pvForecast' ? SLOW_MAX_AGE_MS : settings.maxAgeMs;
+        if (Date.now() - st.ts > maxAge) {
+            return { value: null, problem: 'tooOld' };
+        }
+        const n = toNumber(st.val);
+        if (n === null) {
+            return { value: null, problem: 'invalid' };
+        }
+        let v = normalize(kind, n, this.factors.get(kind) ?? 1);
+        if (v !== null && kind === 'gridPower' && settings.gridPowerInvert) {
+            v = -v;
+        }
+        return v === null ? { value: null, problem: 'invalid' } : { value: v };
+    }
+
+    /**
+     * Reads all configured measurements.
+     *
+     * @param settings checked settings
+     */
+    private async readAll(settings: Settings): Promise<Record<SourceKind, Reading>> {
+        const out = {} as Record<SourceKind, Reading>;
+        for (const kind of SOURCE_KINDS) {
+            out[kind] = await this.readOne(settings, kind);
+        }
+        return out;
+    }
+
+    /**
+     * Builds the request body from the current values.
+     *
+     * @param settings checked settings
+     * @param readings values from {@link readAll}
+     * @param withSite whether the site data should be included
+     */
+    private payloadFor(
+        settings: Settings,
+        readings: Record<SourceKind, Reading>,
+        withSite: boolean,
+    ): ReturnType<typeof buildPayload> {
+        const num = (k: SourceKind): number | null =>
+            typeof readings[k].value === 'number' ? readings[k].value : null;
+        const values: Readings = {
+            voltageL1: num('voltageL1'),
+            voltageL2: num('voltageL2'),
+            voltageL3: num('voltageL3'),
+            frequency: num('frequency'),
+            currentL1: num('currentL1'),
+            currentL2: num('currentL2'),
+            currentL3: num('currentL3'),
+            gridPower: num('gridPower'),
+            apparentPower: num('apparentPower'),
+            powerFactor: num('powerFactor'),
+            batterySoc: num('batterySoc'),
+            pvForecast: num('pvForecast'),
+            emergencyPower: typeof readings.emergencyPower.value === 'boolean' ? readings.emergencyPower.value : null,
+        };
+        const loc = this.location ?? { latitude: 0, longitude: 0 };
+        return buildPayload({
+            observedAt: new Date(),
+            latitude: loc.latitude,
+            longitude: loc.longitude,
+            coordinateDecimals: settings.coordinateDecimals,
+            readings: values,
+            stats: settings.sendStatistics
+                ? {
+                      voltageL1: this.stats.get('voltageL1'),
+                      voltageL2: this.stats.get('voltageL2'),
+                      voltageL3: this.stats.get('voltageL3'),
+                      frequency: this.stats.get('frequency'),
+                  }
+                : {},
+            site: withSite ? settings.site : null,
+            plantCapacityKwp: settings.site.plantCapacityKwp,
+            integrationVersion: `iobroker-${this.version}`,
+        });
+    }
+
+    /** Uploads and schedules the next regular upload. */
+    private async uploadAndReschedule(): Promise<void> {
+        this.uploadTimer = undefined;
+        try {
+            await this.upload();
+        } finally {
+            this.uploadTimer = this.setTimeout(
+                () => this.uploadAndReschedule(),
+                msUntilNextUpload(Date.now(), this.offsetMs),
+            );
+        }
+    }
+
+    /** Reads the values, sends one measurement and stores the answer. */
+    private async upload(): Promise<void> {
+        const settings = this.settings;
+        if (!settings || !this.location || this.busy) {
+            return;
+        }
+        this.busy = true;
+        try {
+            const readings = await this.readAll(settings);
+            const result = this.payloadFor(settings, readings, !this.siteSent);
+            // A new interval starts now, whatever happens with this measurement.
+            this.stats.reset();
+
+            if (!result.payload) {
+                const missing = (['voltageL1', 'voltageL2', 'voltageL3'] as const)
+                    .filter(k => settings.sources[k])
+                    .map(k => `${k.slice(-2)}: ${readings[k].problem ?? 'missing'}`)
+                    .join(', ');
+                await this.setProblem(`No current voltage, nothing sent (${missing}).`);
+                await this.setState('info.connection', false, true);
+                return;
+            }
+            for (const n of result.notes) {
+                this.log.debug(`Measurement: ${NOTE_TEXT[n] ?? n}`);
+            }
+
+            const body = JSON.stringify(result.payload);
+            if (settings.dryRun) {
+                this.log.info(`Test mode, not sent: ${body}`);
+                await this.setState('info.lastPayload', body, true);
+                return;
+            }
+            await this.send(body);
+        } catch (e) {
+            await this.setProblem(`Measurement failed: ${e instanceof Error ? e.message : String(e)}`);
+            await this.setState('info.connection', false, true);
+        } finally {
+            this.busy = false;
+        }
+    }
+
+    /**
+     * Sends the request and stores the answer.
+     *
+     * @param body request body as JSON
+     */
+    private async send(body: string): Promise<void> {
+        let res: Response;
+        try {
+            res = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                    'User-Agent': `ioBroker.ortsnetz-auslastung/${this.version}`,
+                },
+                body,
+                signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+            });
+        } catch (e) {
+            const cause =
+                e instanceof Error ? (e.name === 'TimeoutError' ? 'no answer within 15 s' : e.message) : String(e);
+            await this.setProblem(`ortsnetz-auslastung.de not reachable (${cause}) - trying again in 5 minutes.`);
+            await this.setState('info.connection', false, true);
+            return;
+        }
+        const text = await res.text();
+        if (res.status !== 202 && res.status !== 200) {
+            const reason = errorText(res.status, text);
+            const hint =
+                res.status === 403
+                    ? ' The server blocks this location - check latitude/longitude or contact the operator of ortsnetz-auslastung.de.'
+                    : res.status === 422
+                      ? ' The server rejected the values - please check the settings.'
+                      : '';
+            await this.setProblem(`Measurement not accepted: ${reason}.${hint}`);
+            await this.setState('info.connection', false, true);
+            return;
+        }
+
+        let parsed: unknown = null;
+        try {
+            parsed = text ? JSON.parse(text) : null;
+        } catch {
+            this.log.debug(`Answer is no JSON: ${text.slice(0, 200)}`);
+        }
+        await this.storeAnswer(parseResponse(parsed));
+        // The site data went with this request (see payloadFor) and is stored on the server now.
+        this.siteSent = true;
+        await this.setState('info.lastUpload', Date.now(), true);
+        await this.setState('info.lastPayload', body, true);
+        await this.setState('info.connection', true, true);
+        if (this.lastProblem) {
+            this.log.info('Measurements are accepted again.');
+            this.lastProblem = '';
+        }
+        await this.setState('info.lastError', '', true);
+    }
+
+    /**
+     * Writes the rating of the server into the states.
+     *
+     * @param r parsed answer
+     */
+    private async storeAnswer(r: MeasurementResponse): Promise<void> {
+        await this.setState('status.overall', r.status.overall, true);
+        await this.setState('status.l1', r.status.l1, true);
+        await this.setState('status.l2', r.status.l2, true);
+        await this.setState('status.l3', r.status.l3, true);
+        await this.setState('status.storageRecommendation', r.storageRecommendation, true);
+        await this.setState('redispatch.active', r.redispatch.active, true);
+        await this.setState('redispatch.affectedUnits', r.redispatch.affectedUnits, true);
+        await this.setState('redispatch.activeMeasures', r.redispatch.activeMeasures, true);
+        await this.setState('redispatch.dataUpdated', r.redispatch.dataUpdatedAt, true);
+    }
+
+    /**
+     * Logs a problem once (repeats only in the debug log) and stores it in info.lastError.
+     *
+     * @param text problem
+     */
+    private async setProblem(text: string): Promise<void> {
+        if (text !== this.lastProblem) {
+            this.log.warn(text);
+            this.lastProblem = text;
+        } else {
+            this.log.debug(text);
+        }
+        await this.setState('info.lastError', text, true);
+    }
+
+    /**
+     * Answers the "Show values" button of the settings with the measurement as it would be sent now.
+     *
+     * @param obj message from the admin
+     */
+    private async onMessage(obj: ioBroker.Message): Promise<void> {
+        if (!obj?.command || !obj.callback) {
+            return;
+        }
+        if (obj.command !== 'preview') {
+            this.sendTo(obj.from, obj.command, { error: `Unknown command ${obj.command}` }, obj.callback);
+            return;
+        }
+        try {
+            const message = obj.message as Record<string, unknown> | undefined;
+            // The button sends the settings shown in the form, so unsaved changes can be checked too.
+            const settings = message && typeof message === 'object' ? parseSettings(message) : this.settings;
+            if (!settings) {
+                this.sendTo(obj.from, obj.command, { error: 'Settings not loaded' }, obj.callback);
+                return;
+            }
+            this.sendTo(obj.from, obj.command, { result: await this.previewText(settings) }, obj.callback);
+        } catch (e) {
+            this.sendTo(obj.from, obj.command, { error: e instanceof Error ? e.message : String(e) }, obj.callback);
+        }
+    }
+
+    /**
+     * Readable list of the values that would be sent now, in German or English.
+     *
+     * @param settings settings from the form
+     */
+    private async previewText(settings: Settings): Promise<string> {
+        const sys = await this.getForeignObjectAsync('system.config');
+        const de = sys?.common?.language === 'de';
+        const t = (en: string, deText: string): string => (de ? deText : en);
+        const lines: string[] = [];
+
+        for (const kind of SOURCE_KINDS) {
+            const id = settings.sources[kind];
+            if (!id) {
+                continue;
+            }
+            if (!this.factors.has(kind)) {
+                const o = await this.getForeignObjectAsync(id);
+                this.factors.set(kind, unitFactor(kind, (o?.common as ioBroker.StateCommon | undefined)?.unit));
+            }
+            const r = await this.readOne(settings, kind);
+            let text: string;
+            if (r.value === null) {
+                text =
+                    r.problem === 'tooOld'
+                        ? t('too old, not sent', 'zu alt, wird nicht gesendet')
+                        : r.problem === 'notFound'
+                          ? t('no value / data point not found', 'kein Wert / Datenpunkt nicht gefunden')
+                          : t('implausible, not sent', 'unplausibel, wird nicht gesendet');
+            } else if (typeof r.value === 'boolean') {
+                text = r.value ? t('yes', 'ja') : t('no', 'nein');
+            } else {
+                text = `${Math.round(r.value * 1000) / 1000} ${UNIT[kind]}`.trim();
+            }
+            lines.push(`${kind}: ${text}`);
+        }
+        if (!lines.length) {
+            return t('No data points selected.', 'Keine Datenpunkte ausgewählt.');
+        }
+        const loc = await this.resolveLocation(settings);
+        lines.push(
+            loc
+                ? `${t('Location', 'Standort')}: ${loc.latitude.toFixed(settings.coordinateDecimals)}, ${loc.longitude.toFixed(settings.coordinateDecimals)}`
+                : t('Location: missing', 'Standort: fehlt'),
+        );
+        return lines.join('\n');
+    }
+
+    /**
+     * Stops the timers.
+     *
+     * @param callback must be called in any case
+     */
+    private onUnload(callback: () => void): void {
+        try {
+            if (this.uploadTimer) {
+                this.clearTimeout(this.uploadTimer);
+            }
+            if (this.emergencyTimer) {
+                this.clearTimeout(this.emergencyTimer);
+            }
+            void this.setState('info.connection', false, true);
+        } finally {
+            callback();
+        }
+    }
+}
+
+if (require.main !== module) {
+    // Export the constructor in compact mode
+    module.exports = (options: Partial<utils.AdapterOptions> | undefined) => new OrtsnetzAuslastung(options);
+} else {
+    // otherwise start the instance directly
+    (() => new OrtsnetzAuslastung())();
+}

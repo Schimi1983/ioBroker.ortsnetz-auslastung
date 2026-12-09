@@ -1,0 +1,618 @@
+{
+    "i18n": true,
+    "type": "tabs",
+    "items": {
+        "tabLocation": {
+            "type": "panel",
+            "label": "tab_location",
+            "items": {
+                "_hGuide": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "header",
+                    "size": 4,
+                    "text": "header_guide"
+                },
+                "_tGuide": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "text_guide",
+                    "newLine": true
+                },
+                "_lMap": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "staticLink",
+                    "text": "link_map",
+                    "href": "https://www.ortsnetz-auslastung.de/",
+                    "button": true,
+                    "variant": "outlined",
+                    "icon": "info",
+                    "newLine": true
+                },
+                "_lGuide": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "staticLink",
+                    "text": "link_guide",
+                    "href": "https://github.com/Schimi1983/ioBroker.ortsnetz-auslastung#readme",
+                    "button": true,
+                    "variant": "outlined",
+                    "icon": "book"
+                },
+                "_hLocation": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "header",
+                    "size": 4,
+                    "text": "header_location",
+                    "newLine": true
+                },
+                "_tLocation": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "text_location",
+                    "newLine": true
+                },
+                "useSystemLocation": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "checkbox",
+                    "label": "label_useSystemLocation",
+                    "help": "help_useSystemLocation",
+                    "newLine": true
+                },
+                "latitude": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "number",
+                    "label": "label_latitude",
+                    "help": "help_latitude",
+                    "min": -90,
+                    "max": 90,
+                    "step": 1e-05,
+                    "hidden": "data.useSystemLocation",
+                    "newLine": true
+                },
+                "longitude": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "number",
+                    "label": "label_longitude",
+                    "help": "help_longitude",
+                    "min": -180,
+                    "max": 180,
+                    "step": 1e-05,
+                    "hidden": "data.useSystemLocation"
+                },
+                "coordinateDecimals": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "select",
+                    "label": "label_coordinateDecimals",
+                    "help": "help_coordinateDecimals",
+                    "newLine": true,
+                    "options": [
+                        {
+                            "label": "option_decimals3",
+                            "value": 3
+                        },
+                        {
+                            "label": "option_decimals4",
+                            "value": 4
+                        },
+                        {
+                            "label": "option_decimals5",
+                            "value": 5
+                        }
+                    ]
+                },
+                "_hSite": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "header",
+                    "size": 4,
+                    "text": "header_site",
+                    "newLine": true
+                },
+                "_tSite": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "text_site",
+                    "newLine": true
+                },
+                "smartmeterModel": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "autocomplete",
+                    "label": "label_smartmeterModel",
+                    "help": "help_smartmeterModel",
+                    "freeSolo": true,
+                    "options": [
+                        "Carlo Gavazzi EM24",
+                        "DZG DWS7410.2V.G2",
+                        "DZG DWS7412.1.G2",
+                        "DZG DVS7420.2",
+                        "EasyMeter Q3A",
+                        "EasyMeter Q3D",
+                        "eBZ DD3",
+                        "EFR SGM-C4",
+                        "EMH ED300L",
+                        "EMH eHZ Generation K",
+                        "EMH mMe4.0",
+                        "Fronius Smart Meter TS 65A-3",
+                        "Hager EHZ363",
+                        "Holley DTZ541",
+                        "Huawei DTSU666-H",
+                        "Iskra AM550",
+                        "Iskra MT 175",
+                        "Iskra MT 631",
+                        "Iskra MT 681",
+                        "Iskra MT 691",
+                        "Itron OpenWay 3.HZ",
+                        "Kostal KSEM",
+                        "Landis+Gyr E220",
+                        "Landis+Gyr E320",
+                        "Landis+Gyr E350",
+                        "Logarex LK13BE",
+                        "SDM630",
+                        "Shelly 3EM",
+                        "Shelly Pro 3EM",
+                        "Shelly Pro EM-50",
+                        "Siemens TD-3511",
+                        "SMA Energy Meter",
+                        "SMA Sunny Home Manager 2.0",
+                        "SolarEdge Energy Meter",
+                        "Victron Energy Meter VM-3P75CT"
+                    ],
+                    "newLine": true
+                },
+                "plantCapacityKwp": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "number",
+                    "label": "label_plantCapacityKwp",
+                    "help": "help_plantCapacityKwp",
+                    "min": 0,
+                    "max": 1000,
+                    "step": 0.01,
+                    "unit": "kWp",
+                    "newLine": true
+                },
+                "batteryCapacityKwh": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "number",
+                    "label": "label_batteryCapacityKwh",
+                    "help": "help_batteryCapacityKwh",
+                    "min": 0,
+                    "max": 150,
+                    "step": 0.01,
+                    "unit": "kWh"
+                },
+                "_hPrivacy": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "header",
+                    "size": 4,
+                    "text": "header_privacy",
+                    "newLine": true
+                },
+                "_tPrivacy": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "text_privacy",
+                    "newLine": true
+                },
+                "_tDisclaimer": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "text_disclaimer",
+                    "newLine": true,
+                    "style": {
+                        "fontStyle": "italic"
+                    }
+                },
+                "_hSupport": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "header",
+                    "size": 4,
+                    "text": "header_support",
+                    "newLine": true
+                },
+                "_tSupport": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "support_text",
+                    "newLine": true
+                },
+                "_linkSponsor": {
+                    "type": "staticLink",
+                    "text": "link_sponsor",
+                    "href": "https://github.com/sponsors/Schimi1983",
+                    "button": true,
+                    "variant": "outlined",
+                    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2VhNGFhYSIgZD0iTTEyIDIxLjM1bC0xLjQ1LTEuMzJDNS40IDE1LjM2IDIgMTIuMjggMiA4LjUgMiA1LjQyIDQuNDIgMyA3LjUgM2MxLjc0IDAgMy40MS44MSA0LjUgMi4wOUMxMy4wOSAzLjgxIDE0Ljc2IDMgMTYuNSAzIDE5LjU4IDMgMjIgNS40MiAyMiA4LjVjMCAzLjc4LTMuNCA2Ljg2LTguNTUgMTEuNTRMMTIgMjEuMzV6Ii8+PC9zdmc+",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "_linkPaypal": {
+                    "type": "staticLink",
+                    "text": "link_paypal",
+                    "href": "https://paypal.me/Schimi1983",
+                    "button": true,
+                    "variant": "outlined",
+                    "newLine": false,
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                }
+            }
+        },
+        "tabMeasurements": {
+            "type": "panel",
+            "label": "tab_measurements",
+            "items": {
+                "_hVoltage": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "header",
+                    "size": 4,
+                    "text": "header_voltage"
+                },
+                "_tVoltage": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "text_voltage",
+                    "newLine": true
+                },
+                "voltageL1": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_voltageL1",
+                    "help": "help_voltageL1",
+                    "newLine": true
+                },
+                "voltageL2": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_voltageL2",
+                    "help": "help_voltageL2",
+                    "newLine": true
+                },
+                "voltageL3": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_voltageL3",
+                    "help": "help_voltageL3",
+                    "newLine": true
+                },
+                "frequency": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_frequency",
+                    "help": "help_frequency",
+                    "newLine": true
+                },
+                "_hOptional": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "header",
+                    "size": 4,
+                    "text": "header_optional",
+                    "newLine": true
+                },
+                "_tOptional": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "text_optional",
+                    "newLine": true
+                },
+                "currentL1": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_currentL1",
+                    "help": "help_currentL1",
+                    "newLine": true
+                },
+                "currentL2": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_currentL2",
+                    "help": "help_currentL2",
+                    "newLine": true
+                },
+                "currentL3": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_currentL3",
+                    "help": "help_currentL3",
+                    "newLine": true
+                },
+                "gridPower": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_gridPower",
+                    "help": "help_gridPower",
+                    "newLine": true
+                },
+                "gridPowerInvert": {
+                    "type": "checkbox",
+                    "label": "label_gridPowerInvert",
+                    "help": "help_gridPowerInvert",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 4,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "apparentPower": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_apparentPower",
+                    "help": "help_apparentPower",
+                    "newLine": true
+                },
+                "powerFactor": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_powerFactor",
+                    "help": "help_powerFactor",
+                    "newLine": true
+                },
+                "batterySoc": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_batterySoc",
+                    "help": "help_batterySoc",
+                    "newLine": true
+                },
+                "pvForecast": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_pvForecast",
+                    "help": "help_pvForecast",
+                    "newLine": true
+                },
+                "emergencyPower": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_emergencyPower",
+                    "help": "help_emergencyPower",
+                    "newLine": true
+                },
+                "_hCheck": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "header",
+                    "size": 4,
+                    "text": "header_check",
+                    "newLine": true
+                },
+                "_tNotRunning": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "text_notRunning",
+                    "hidden": "_alive",
+                    "newLine": true,
+                    "style": {
+                        "color": "#d32f2f",
+                        "fontWeight": "bold"
+                    }
+                },
+                "_tCheck": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "text_check",
+                    "newLine": true
+                },
+                "_preview": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "sendTo",
+                    "command": "preview",
+                    "label": "button_preview",
+                    "variant": "outlined",
+                    "useNative": true,
+                    "newLine": true,
+                    "disabled": "!_alive"
+                }
+            }
+        },
+        "tabExpert": {
+            "type": "panel",
+            "label": "tab_expert",
+            "items": {
+                "sendStatistics": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "checkbox",
+                    "label": "label_sendStatistics",
+                    "help": "help_sendStatistics"
+                },
+                "maxAgeMin": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "number",
+                    "label": "label_maxAgeMin",
+                    "help": "help_maxAgeMin",
+                    "min": 1,
+                    "max": 60,
+                    "step": 1,
+                    "unit": "min",
+                    "newLine": true
+                },
+                "dryRun": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "checkbox",
+                    "label": "label_dryRun",
+                    "help": "help_dryRun",
+                    "newLine": true
+                }
+            }
+        }
+    }
+}

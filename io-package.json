@@ -1,0 +1,118 @@
+{
+  "common": {
+    "name": "ortsnetz-auslastung",
+    "version": "0.0.1",
+    "news": {
+      "0.0.1": {
+        "en": "Initial release",
+        "de": "Erste Version"
+      }
+    },
+    "titleLang": {
+      "en": "Local grid load (Ortsnetz-Auslastung)",
+      "de": "Ortsnetz-Auslastung"
+    },
+    "desc": {
+      "en": "Sends the grid voltage measured at your house connection to ortsnetz-auslastung.de and shows the traffic light, storage recommendation and redispatch information it returns",
+      "de": "Sendet die am Hausanschluss gemessene Netzspannung an ortsnetz-auslastung.de und zeigt die zurückgemeldete Ampel, Speicherempfehlung und Redispatch-Information"
+    },
+    "authors": [
+      "Schimi <github@world-mg.de>"
+    ],
+    "keywords": [
+      "ortsnetz",
+      "ortsnetz-auslastung",
+      "grid voltage",
+      "netzspannung",
+      "voltage",
+      "grid",
+      "redispatch"
+    ],
+    "licenseInformation": {
+      "type": "free",
+      "license": "MIT"
+    },
+    "platform": "Javascript/Node.js",
+    "icon": "ortsnetz-auslastung.png",
+    "enabled": true,
+    "extIcon": "https://raw.githubusercontent.com/Schimi1983/ioBroker.ortsnetz-auslastung/main/admin/ortsnetz-auslastung.png",
+    "readme": "https://github.com/Schimi1983/ioBroker.ortsnetz-auslastung/blob/main/README.md",
+    "loglevel": "info",
+    "tier": 3,
+    "mode": "daemon",
+    "type": "energy",
+    "compact": true,
+    "connectionType": "cloud",
+    "dataSource": "push",
+    "adminUI": {
+      "config": "json"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=6.0.11"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.6.20"
+      }
+    ],
+    "messagebox": true
+  },
+  "native": {
+    "useSystemLocation": true,
+    "latitude": null,
+    "longitude": null,
+    "coordinateDecimals": 4,
+    "smartmeterModel": "",
+    "plantCapacityKwp": null,
+    "batteryCapacityKwh": null,
+    "voltageL1": "",
+    "voltageL2": "",
+    "voltageL3": "",
+    "frequency": "",
+    "currentL1": "",
+    "currentL2": "",
+    "currentL3": "",
+    "gridPower": "",
+    "gridPowerInvert": false,
+    "apparentPower": "",
+    "powerFactor": "",
+    "batterySoc": "",
+    "pvForecast": "",
+    "emergencyPower": "",
+    "sendStatistics": true,
+    "maxAgeMin": 10,
+    "dryRun": false
+  },
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Information",
+          "de": "Informationen"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "role": "indicator.connected",
+        "name": {
+          "en": "Last measurement accepted",
+          "de": "Letzte Messung angenommen"
+        },
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    }
+  ]
+}
