@@ -142,7 +142,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
             this.log.warn('Test mode is on: measurements are only written to the log, nothing is sent.');
         }
         this.log.info(
-            `Sending ${this.describeSources(settings)} every 5 minutes to ortsnetz-auslastung.de (first measurement in about 1 minute).`,
+            `Sending ${this.describeSources(settings)} every 5 minutes to ortsnetz-auslastung.de (first measurement in about 10 seconds).`,
         );
         this.uploadTimer = this.setTimeout(() => this.uploadAndReschedule(), FIRST_UPLOAD_DELAY_MS);
     }
