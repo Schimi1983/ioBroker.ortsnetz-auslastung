@@ -105,6 +105,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
 - (Schimi1983) Settings: everything needed on one tab "Setup" in two steps, all optional values on the tab "Advanced".
 - (Schimi1983) Button "Find meter" fills in the voltage of a Tibber Pulse, a reading head (smartmeter adapter) or a Shelly 3EM.
 - (Schimi1983) README: setup in two steps, questions and answers for beginners.
+- (Schimi1983) Fixed: after a start, a second measurement could follow a few seconds after the first one (now at least 2.5 minutes apart).
 
 ### 0.2.0 (2026-12-09)
 

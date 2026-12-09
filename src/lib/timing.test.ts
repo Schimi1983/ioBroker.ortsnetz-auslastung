@@ -5,8 +5,9 @@ import { INTERVAL_MS, msUntilNextUpload } from './timing';
 describe('msUntilNextUpload', () => {
     const t0 = Date.parse('2026-12-09T12:00:00Z');
 
-    it('waits for the offset after the current full 5 minutes', () => {
-        expect(msUntilNextUpload(t0 + 10_000, 30_000)).to.equal(20_000);
+    it('waits for the offset after the current full 5 minutes, but never less than half an interval', () => {
+        expect(msUntilNextUpload(t0 + 10_000, 30_000)).to.equal(20_000 + INTERVAL_MS);
+        expect(msUntilNextUpload(t0 + 2 * 60_000 + 30_000, 0)).to.equal(INTERVAL_MS / 2);
     });
 
     it('moves to the next 5 minutes when the offset has passed', () => {

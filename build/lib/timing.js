@@ -25,7 +25,8 @@ module.exports = __toCommonJS(timing_exports);
 const INTERVAL_MS = 5 * 6e4;
 function msUntilNextUpload(now, offsetMs) {
   const next = Math.floor(now / INTERVAL_MS) * INTERVAL_MS + offsetMs;
-  return next > now ? next - now : next + INTERVAL_MS - now;
+  const ms = next > now ? next - now : next + INTERVAL_MS - now;
+  return ms < INTERVAL_MS / 2 ? ms + INTERVAL_MS : ms;
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
