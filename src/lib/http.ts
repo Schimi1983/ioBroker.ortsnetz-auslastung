@@ -45,16 +45,15 @@ export function postText(
 ): Promise<HttpAnswer> {
     const client = url.startsWith('http:') ? http : https;
     return new Promise((resolve, reject) => {
-        let timer: NodeJS.Timeout | undefined = undefined;
+        // AbortSignal.timeout() limits the whole request including the answer. Its timer is unref'ed
+        // and needs no cleanup when the adapter stops.
+        const signal = AbortSignal.timeout(timeoutMs);
         /**
-         * Rejects once and stops the timer.
+         * Rejects with a TimeoutError when the time limit cut the request off, otherwise with the error itself.
          *
          * @param e error of the request or the answer
          */
-        const fail = (e: Error): void => {
-            clearTimeout(timer);
-            reject(e);
-        };
+        const fail = (e: Error): void => reject(signal.aborted ? new TimeoutError(timeoutMs) : e);
         const req = client.request(
             url,
             {
@@ -62,6 +61,7 @@ export function postText(
                 headers: { ...headers, 'Content-Length': Buffer.byteLength(body) },
                 // No keep-alive: one request every 5 minutes, an idle socket would only hold memory.
                 agent: false,
+                signal,
             },
             res => {
                 const chunks: Buffer[] = [];
@@ -72,17 +72,15 @@ export function postText(
                         size += chunk.length;
                     }
                 });
-                res.on('end', () => {
-                    clearTimeout(timer);
+                res.on('end', () =>
                     resolve({
                         status: res.statusCode ?? 0,
                         text: Buffer.concat(chunks).toString('utf8', 0, Math.min(size, MAX_ANSWER_BYTES)),
-                    });
-                });
+                    }),
+                );
                 res.on('error', fail);
             },
         );
-        timer = setTimeout(() => req.destroy(new TimeoutError(timeoutMs)), timeoutMs);
         req.on('error', fail);
         req.end(body);
     });

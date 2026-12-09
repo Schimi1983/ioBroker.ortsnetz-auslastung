@@ -51,18 +51,16 @@ const MAX_ANSWER_BYTES = 64 * 1024;
 function postText(url, body, headers, timeoutMs) {
   const client = url.startsWith("http:") ? http : https;
   return new Promise((resolve, reject) => {
-    let timer = void 0;
-    const fail = (e) => {
-      clearTimeout(timer);
-      reject(e);
-    };
+    const signal = AbortSignal.timeout(timeoutMs);
+    const fail = (e) => reject(signal.aborted ? new TimeoutError(timeoutMs) : e);
     const req = client.request(
       url,
       {
         method: "POST",
         headers: { ...headers, "Content-Length": Buffer.byteLength(body) },
         // No keep-alive: one request every 5 minutes, an idle socket would only hold memory.
-        agent: false
+        agent: false,
+        signal
       },
       (res) => {
         const chunks = [];
@@ -73,18 +71,19 @@ function postText(url, body, headers, timeoutMs) {
             size += chunk.length;
           }
         });
-        res.on("end", () => {
-          var _a;
-          clearTimeout(timer);
-          resolve({
-            status: (_a = res.statusCode) != null ? _a : 0,
-            text: Buffer.concat(chunks).toString("utf8", 0, Math.min(size, MAX_ANSWER_BYTES))
-          });
-        });
+        res.on(
+          "end",
+          () => {
+            var _a;
+            return resolve({
+              status: (_a = res.statusCode) != null ? _a : 0,
+              text: Buffer.concat(chunks).toString("utf8", 0, Math.min(size, MAX_ANSWER_BYTES))
+            });
+          }
+        );
         res.on("error", fail);
       }
     );
-    timer = setTimeout(() => req.destroy(new TimeoutError(timeoutMs)), timeoutMs);
     req.on("error", fail);
     req.end(body);
   });
