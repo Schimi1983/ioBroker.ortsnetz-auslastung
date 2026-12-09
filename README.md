@@ -100,7 +100,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.3.2 (2026-12-09)
 
 - (Schimi1983) Donation button in the settings shows the PayPal icon again
 - (Schimi1983) Object names are now available in all admin languages
