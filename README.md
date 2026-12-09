@@ -23,64 +23,67 @@
 
 ## What you need
 
-- A meter in ioBroker that shows the **voltage at your house connection** in volts, for example
-    - a **Tibber Pulse** with local data (tibberlink adapter),
-    - a **reading head** on the electricity meter (e.g. smartmeter adapter),
-    - a **Shelly 3EM / Pro 3EM** in the distribution board,
-    - the **energy meter of your inverter or wallbox** (e.g. via the modbus adapter).
-- The location of your house in the ioBroker system settings (or entered in the adapter).
+- A meter in ioBroker that shows the **voltage at your house connection**, e.g. a **Tibber Pulse** (tibberlink adapter), a **reading head** on the electricity meter (smartmeter adapter), a **Shelly 3EM / Pro 3EM** in the distribution board or the energy meter of your inverter or wallbox.
+- The location of your house in the ioBroker system settings (usually already set).
 
 One phase is enough; three phases are better.
 
-## Setup
+## Setup in two steps
 
-1. Install the adapter and open the settings of the instance.
-2. Tab **Location & system**: usually nothing to do – the location comes from the ioBroker system settings. Optionally enter the meter model, the PV size and the battery capacity.
-3. Tab **Measurements**: select the voltage of L1, L2 and L3 (leave phases you don't measure empty). Optionally select the grid frequency and further values.
-4. Save. With the button **Show current values** you can check what would be sent.
+Open the settings of the instance. Everything needed is on the first tab **Setup**:
 
-The first measurement is sent about 1 minute after the start, then every 5 minutes.
+1. **Select the voltage:** press **Find meter** - it fills in a Tibber Pulse, reading head or Shelly 3EM by itself. Otherwise select the voltage of L1, L2 and L3 with the symbol next to each field. Leave phases you don't measure empty.
+2. **Save and check:** save, then press **Show values** to see what is sent.
 
-### Further values (optional)
+That's all. The first measurement goes out about 1 minute after the start, then every 5 minutes. Meter model, PV size and battery capacity below are voluntary.
 
-Only select values your meter really measures at the house connection – no estimated or calculated values:
+## What you see in ioBroker
+
+| Data point | Meaning |
+| --- | --- |
+| `status.overall` | traffic light for your local grid: `green` = normal, `yellow` = warning, `red` = critical |
+| `status.l1` … `status.l3` | the same per phase (`unavailable` = not measured) |
+| `status.storageRecommendation` | `charge` = voltage too high, charging a battery helps; `discharge` = too low, discharging helps; `none` = nothing to do |
+| `redispatch.active` | `true` = grid operators curtailed PV or wind plants within 50 km in the last hour, `false` = none, empty = unknown |
+| `info.connection` | the last measurement was accepted |
+| `info.lastError` | the last problem in plain words, empty when all is fine |
+
+## Questions and answers
+
+**My meter is not in the list of meter models / I don't know it.**
+Just type the make and model as printed on your electricity meter, e.g. "Iskra MT 691". If you don't know it, leave the field empty - the measurements are sent and evaluated the same way. The field only helps the operator to classify readings.
+
+**"Find meter" finds nothing or the wrong meter.**
+It knows the Tibber Pulse, reading heads of the smartmeter adapter and Shelly 3EM. For other meters select the voltage yourself. A Shelly 3EM only fits if it measures the whole house connection, not a single circuit.
+
+**What is sent? (privacy)**
+The location, the measured values and - once after each start - meter model, PV size and battery capacity if you entered them. No meter numbers, device IDs, energy counters or IP addresses. The public map shows locations rounded to about 100 m. If you empty one of these fields later, the adapter deletes the value on the server, too.
+
+**The instance stays yellow / `info.lastError` shows a message.**
+The text says what is missing, e.g. "No current voltage" when the meter has not delivered values for 10 minutes. The button **Show values** shows which value is missing.
+
+## Advanced
+
+Everything on the tab **Advanced** is optional:
+
+- **Location:** another location than the system settings (e.g. a second house with a second instance) and how exactly it is sent (default about 10 m, the public map always shows only about 100 m).
+- **More values** - only select what your meter really measures at the house connection:
 
 | Value | Note |
 | --- | --- |
-| Grid frequency | the finer, the better (e.g. 50.01 Hz instead of 50.0 Hz) |
+| Grid frequency | only with two decimals (e.g. 50.01 Hz); many electricity meters report only 49.9 / 50.0 Hz, that is too coarse |
 | Current L1–L3 | in A |
-| Grid power | all phases together, **positive = drawing, negative = feeding in** (tick "Reverse sign" if your meter does it the other way round). Not the inverter power. |
+| Grid power | all phases together, **positive = drawing, negative = feeding in** ("Reverse sign" if your meter does it the other way round); not the inverter power |
 | Apparent power, power factor | at the house connection |
 | Battery state of charge | in % |
 | PV forecast for today | total kWh of the day, e.g. `pvforecast.0.summary.energy.today`; needs the PV size |
 | Emergency power active | `true` while your system runs on backup power – sent immediately when it changes |
 
-The adapter converts common units automatically (kW → W, mA → A, % → power factor, Wh → kWh). The value `-1`, which e.g. the Tibber Pulse reports for a phase it does not get, counts as "not measured".
+Common units are converted automatically (kW → W, mA → A, % → power factor, Wh → kWh). The value `-1`, which e.g. the Tibber Pulse reports for a phase it does not get, counts as "not measured".
 
-## What you see in ioBroker
+- **Sending:** minimum/maximum/average of voltage and frequency between two transmissions (shows short drops and peaks), maximum age of values (default 10 minutes; state of charge and PV forecast may be 24 hours old) and a test mode that only writes to the log.
 
-| State | Meaning |
-| --- | --- |
-| `status.overall`, `status.l1` … `status.l3` | traffic light: `green`, `yellow`, `red`, `unavailable` (not measured) |
-| `status.storageRecommendation` | `charge`, `discharge` or `none` |
-| `redispatch.active` | `true` = curtailment nearby in the last hour, `false` = none, empty = unknown |
-| `redispatch.affectedUnits`, `redispatch.activeMeasures` | number of affected plants and measures |
-| `redispatch.dataUpdated` | time of the redispatch data |
-| `info.connection` | last measurement accepted |
-| `info.lastUpload` | time of the last accepted measurement |
-| `info.lastError` | last problem, empty when all is fine |
-| `info.lastPayload` | the data sent last (for checking) |
-| `info.sentSiteData` | PV size, battery capacity and meter model the server has stored |
-
-## Privacy
-
-Sent are the location, the measured values and – once after each start – meter model, PV size and battery capacity if you entered them. If you empty one of these fields later, the adapter deletes the value on the server, too. No meter numbers, device IDs, energy counters or IP addresses. The public map shows locations rounded to about 100 m. With "Accuracy of the transmitted location" you decide how exactly the server gets your location (default about 10 m, so you are assigned to the right local grid).
-
-## Expert settings
-
-- **Minimum, maximum and average:** the adapter collects all voltage and frequency values between two transmissions and sends their min/max/average – short drops and peaks become visible.
-- **Values older than …:** voltage, frequency, current and power older than this (default 10 minutes) are not sent. State of charge and PV forecast may be up to 24 hours old.
-- **Test mode:** writes the data to the log instead of sending it.
+Further data points: `status`/`redispatch` details (`redispatch.affectedUnits`, `redispatch.activeMeasures`, `redispatch.dataUpdated`), `info.lastUpload` (time of the last accepted measurement), `info.lastPayload` (data sent last), `info.sentSiteData` (site data stored on the server).
 
 ## Support
 
@@ -97,6 +100,12 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Schimi1983) Settings: everything needed on one tab "Setup" in two steps, all optional values on the tab "Advanced".
+- (Schimi1983) Button "Find meter" fills in the voltage of a Tibber Pulse, a reading head (smartmeter adapter) or a Shelly 3EM.
+- (Schimi1983) README: setup in two steps, questions and answers for beginners.
+
 ### 0.2.0 (2026-12-09)
 
 - (Schimi1983) PV size, battery capacity or meter model emptied in the settings are now deleted on ortsnetz-auslastung.de as well (until now the old value stayed there).

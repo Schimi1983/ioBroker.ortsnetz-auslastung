@@ -3,6 +3,7 @@
  * and stores the rating the server returns.
  */
 import * as utils from '@iobroker/adapter-core';
+import { DISCOVERY_PATTERNS, findVoltageCandidates } from './lib/discovery';
 import { buildPayload, parseSiteData, type Readings, type SiteData } from './lib/payload';
 import { errorText, type MeasurementResponse, parseResponse } from './lib/response';
 import { parseSettings, type Settings, SLOW_MAX_AGE_MS } from './lib/settings';
@@ -562,11 +563,15 @@ class OrtsnetzAuslastung extends utils.Adapter {
         if (!obj?.command || !obj.callback) {
             return;
         }
-        if (obj.command !== 'preview') {
-            this.sendTo(obj.from, obj.command, { error: `Unknown command ${obj.command}` }, obj.callback);
-            return;
-        }
         try {
+            if (obj.command === 'findVoltage') {
+                this.sendTo(obj.from, obj.command, await this.findVoltage(), obj.callback);
+                return;
+            }
+            if (obj.command !== 'preview') {
+                this.sendTo(obj.from, obj.command, { error: `Unknown command ${obj.command}` }, obj.callback);
+                return;
+            }
             const message = obj.message as Record<string, unknown> | undefined;
             // The button sends the settings shown in the form, so unsaved changes can be checked too.
             const settings = message && typeof message === 'object' ? parseSettings(message) : this.settings;
@@ -578,6 +583,26 @@ class OrtsnetzAuslastung extends utils.Adapter {
         } catch (e) {
             this.sendTo(obj.from, obj.command, { error: e instanceof Error ? e.message : String(e) }, obj.callback);
         }
+    }
+
+    /**
+     * Answers the "Find meter" button: fills the voltage fields with the best meter found.
+     * Only runs on a button press, so loading the object lists does not cost anything in normal operation.
+     */
+    private async findVoltage(): Promise<{ result: string; args: string[]; native?: Record<string, string> }> {
+        const ids: string[] = [];
+        for (const pattern of DISCOVERY_PATTERNS) {
+            ids.push(...Object.keys(await this.getForeignObjectsAsync(pattern, 'state')));
+        }
+        const [best, ...others] = findVoltageCandidates(ids);
+        if (!best) {
+            return { result: 'result_voltageNone', args: [] };
+        }
+        return {
+            result: others.length ? 'result_voltageFoundMore' : 'result_voltageFound',
+            args: [best.label, others.map(o => o.label).join(', ')],
+            native: { voltageL1: best.voltageL1, voltageL2: best.voltageL2, voltageL3: best.voltageL3 },
+        };
     }
 
     /**

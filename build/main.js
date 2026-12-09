@@ -22,6 +22,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 var utils = __toESM(require("@iobroker/adapter-core"));
+var import_discovery = require("./lib/discovery");
 var import_payload = require("./lib/payload");
 var import_response = require("./lib/response");
 var import_settings = require("./lib/settings");
@@ -508,11 +509,15 @@ class OrtsnetzAuslastung extends utils.Adapter {
     if (!(obj == null ? void 0 : obj.command) || !obj.callback) {
       return;
     }
-    if (obj.command !== "preview") {
-      this.sendTo(obj.from, obj.command, { error: `Unknown command ${obj.command}` }, obj.callback);
-      return;
-    }
     try {
+      if (obj.command === "findVoltage") {
+        this.sendTo(obj.from, obj.command, await this.findVoltage(), obj.callback);
+        return;
+      }
+      if (obj.command !== "preview") {
+        this.sendTo(obj.from, obj.command, { error: `Unknown command ${obj.command}` }, obj.callback);
+        return;
+      }
       const message = obj.message;
       const settings = message && typeof message === "object" ? (0, import_settings.parseSettings)(message) : this.settings;
       if (!settings) {
@@ -523,6 +528,25 @@ class OrtsnetzAuslastung extends utils.Adapter {
     } catch (e) {
       this.sendTo(obj.from, obj.command, { error: e instanceof Error ? e.message : String(e) }, obj.callback);
     }
+  }
+  /**
+   * Answers the "Find meter" button: fills the voltage fields with the best meter found.
+   * Only runs on a button press, so loading the object lists does not cost anything in normal operation.
+   */
+  async findVoltage() {
+    const ids = [];
+    for (const pattern of import_discovery.DISCOVERY_PATTERNS) {
+      ids.push(...Object.keys(await this.getForeignObjectsAsync(pattern, "state")));
+    }
+    const [best, ...others] = (0, import_discovery.findVoltageCandidates)(ids);
+    if (!best) {
+      return { result: "result_voltageNone", args: [] };
+    }
+    return {
+      result: others.length ? "result_voltageFoundMore" : "result_voltageFound",
+      args: [best.label, others.map((o) => o.label).join(", ")],
+      native: { voltageL1: best.voltageL1, voltageL2: best.voltageL2, voltageL3: best.voltageL3 }
+    };
   }
   /**
    * Readable list of the values that would be sent now, in German or English.

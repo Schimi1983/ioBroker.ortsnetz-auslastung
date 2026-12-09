@@ -2,9 +2,9 @@
     "i18n": true,
     "type": "tabs",
     "items": {
-        "tabLocation": {
+        "tabSetup": {
             "type": "panel",
-            "label": "tab_location",
+            "label": "tab_setup",
             "items": {
                 "_hGuide": {
                     "xs": 12,
@@ -16,14 +16,14 @@
                     "size": 4,
                     "text": "header_guide"
                 },
-                "_tGuide": {
+                "_tIntro": {
                     "xs": 12,
                     "sm": 12,
                     "md": 12,
                     "lg": 12,
                     "xl": 12,
                     "type": "staticText",
-                    "text": "text_guide",
+                    "text": "text_intro",
                     "newLine": true
                 },
                 "_lMap": {
@@ -53,7 +53,22 @@
                     "variant": "outlined",
                     "icon": "book"
                 },
-                "_hLocation": {
+                "_tNotRunning": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "text_notRunning2",
+                    "hidden": "_alive",
+                    "newLine": true,
+                    "style": {
+                        "color": "#d32f2f",
+                        "fontWeight": "bold"
+                    }
+                },
+                "_hStep1": {
                     "xs": 12,
                     "sm": 12,
                     "md": 12,
@@ -61,83 +76,105 @@
                     "xl": 12,
                     "type": "header",
                     "size": 4,
-                    "text": "header_location",
+                    "text": "header_step1",
                     "newLine": true
                 },
-                "_tLocation": {
+                "_tStep1": {
                     "xs": 12,
                     "sm": 12,
                     "md": 12,
                     "lg": 12,
                     "xl": 12,
                     "type": "staticText",
-                    "text": "text_location",
+                    "text": "text_step1",
                     "newLine": true
                 },
-                "useSystemLocation": {
+                "_findVoltage": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "sendTo",
+                    "command": "findVoltage",
+                    "label": "button_findVoltage",
+                    "variant": "outlined",
+                    "useNative": true,
+                    "newLine": true,
+                    "disabled": "!_alive",
+                    "result": {
+                        "result_voltageFound": "result_voltageFound",
+                        "result_voltageFoundMore": "result_voltageFoundMore",
+                        "result_voltageNone": "result_voltageNone"
+                    }
+                },
+                "voltageL1": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_voltageL1",
+                    "help": "help_voltageL1",
+                    "newLine": true
+                },
+                "voltageL2": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_voltageL2",
+                    "help": "help_voltageL2",
+                    "newLine": true
+                },
+                "voltageL3": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_voltageL3",
+                    "help": "help_voltageL3",
+                    "newLine": true
+                },
+                "_hStep2": {
                     "xs": 12,
                     "sm": 12,
                     "md": 12,
                     "lg": 12,
                     "xl": 12,
-                    "type": "checkbox",
-                    "label": "label_useSystemLocation",
-                    "help": "help_useSystemLocation",
+                    "type": "header",
+                    "size": 4,
+                    "text": "header_step2",
                     "newLine": true
                 },
-                "latitude": {
+                "_tStep2": {
                     "xs": 12,
                     "sm": 12,
-                    "md": 6,
-                    "lg": 4,
-                    "xl": 4,
-                    "type": "number",
-                    "label": "label_latitude",
-                    "help": "help_latitude",
-                    "min": -90,
-                    "max": 90,
-                    "step": 1e-05,
-                    "hidden": "data.useSystemLocation",
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "text_step2",
                     "newLine": true
                 },
-                "longitude": {
+                "_preview": {
                     "xs": 12,
                     "sm": 12,
                     "md": 6,
                     "lg": 4,
                     "xl": 4,
-                    "type": "number",
-                    "label": "label_longitude",
-                    "help": "help_longitude",
-                    "min": -180,
-                    "max": 180,
-                    "step": 1e-05,
-                    "hidden": "data.useSystemLocation"
-                },
-                "coordinateDecimals": {
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 6,
-                    "lg": 4,
-                    "xl": 4,
-                    "type": "select",
-                    "label": "label_coordinateDecimals",
-                    "help": "help_coordinateDecimals",
+                    "type": "sendTo",
+                    "command": "preview",
+                    "label": "button_preview",
+                    "variant": "outlined",
+                    "useNative": true,
                     "newLine": true,
-                    "options": [
-                        {
-                            "label": "option_decimals3",
-                            "value": 3
-                        },
-                        {
-                            "label": "option_decimals4",
-                            "value": 4
-                        },
-                        {
-                            "label": "option_decimals5",
-                            "value": 5
-                        }
-                    ]
+                    "disabled": "!_alive"
                 },
                 "_hSite": {
                     "xs": 12,
@@ -147,7 +184,7 @@
                     "xl": 12,
                     "type": "header",
                     "size": 4,
-                    "text": "header_site",
+                    "text": "header_site_opt",
                     "newLine": true
                 },
                 "_tSite": {
@@ -157,7 +194,7 @@
                     "lg": 12,
                     "xl": 12,
                     "type": "staticText",
-                    "text": "text_site",
+                    "text": "text_site_opt",
                     "newLine": true
                 },
                 "smartmeterModel": {
@@ -168,7 +205,7 @@
                     "xl": 6,
                     "type": "autocomplete",
                     "label": "label_smartmeterModel",
-                    "help": "help_smartmeterModel",
+                    "help": "help_smartmeterModel2",
                     "freeSolo": true,
                     "options": [
                         "Carlo Gavazzi EM24",
@@ -322,11 +359,20 @@
                 }
             }
         },
-        "tabMeasurements": {
+        "tabAdvanced": {
             "type": "panel",
-            "label": "tab_measurements",
+            "label": "tab_advanced",
             "items": {
-                "_hVoltage": {
+                "_tAdvanced": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "text_advanced"
+                },
+                "_hLocation": {
                     "xs": 12,
                     "sm": 12,
                     "md": 12,
@@ -334,61 +380,83 @@
                     "xl": 12,
                     "type": "header",
                     "size": 4,
-                    "text": "header_voltage"
+                    "text": "header_location",
+                    "newLine": true
                 },
-                "_tVoltage": {
+                "_tLocation": {
                     "xs": 12,
                     "sm": 12,
                     "md": 12,
                     "lg": 12,
                     "xl": 12,
                     "type": "staticText",
-                    "text": "text_voltage",
+                    "text": "text_location2",
                     "newLine": true
                 },
-                "voltageL1": {
+                "useSystemLocation": {
                     "xs": 12,
                     "sm": 12,
-                    "md": 8,
-                    "lg": 6,
-                    "xl": 6,
-                    "type": "objectId",
-                    "label": "label_voltageL1",
-                    "help": "help_voltageL1",
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "checkbox",
+                    "label": "label_useSystemLocation",
+                    "help": "help_useSystemLocation",
                     "newLine": true
                 },
-                "voltageL2": {
+                "latitude": {
                     "xs": 12,
                     "sm": 12,
-                    "md": 8,
-                    "lg": 6,
-                    "xl": 6,
-                    "type": "objectId",
-                    "label": "label_voltageL2",
-                    "help": "help_voltageL2",
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "number",
+                    "label": "label_latitude",
+                    "help": "help_latitude",
+                    "min": -90,
+                    "max": 90,
+                    "step": 1e-5,
+                    "hidden": "data.useSystemLocation",
                     "newLine": true
                 },
-                "voltageL3": {
+                "longitude": {
                     "xs": 12,
                     "sm": 12,
-                    "md": 8,
-                    "lg": 6,
-                    "xl": 6,
-                    "type": "objectId",
-                    "label": "label_voltageL3",
-                    "help": "help_voltageL3",
-                    "newLine": true
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "number",
+                    "label": "label_longitude",
+                    "help": "help_longitude",
+                    "min": -180,
+                    "max": 180,
+                    "step": 1e-5,
+                    "hidden": "data.useSystemLocation"
                 },
-                "frequency": {
+                "coordinateDecimals": {
                     "xs": 12,
                     "sm": 12,
-                    "md": 8,
-                    "lg": 6,
-                    "xl": 6,
-                    "type": "objectId",
-                    "label": "label_frequency",
-                    "help": "help_frequency",
-                    "newLine": true
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4,
+                    "type": "select",
+                    "label": "label_coordinateDecimals",
+                    "help": "help_coordinateDecimals",
+                    "newLine": true,
+                    "options": [
+                        {
+                            "label": "option_decimals3",
+                            "value": 3
+                        },
+                        {
+                            "label": "option_decimals4",
+                            "value": 4
+                        },
+                        {
+                            "label": "option_decimals5",
+                            "value": 5
+                        }
+                    ]
                 },
                 "_hOptional": {
                     "xs": 12,
@@ -409,6 +477,17 @@
                     "xl": 12,
                     "type": "staticText",
                     "text": "text_optional",
+                    "newLine": true
+                },
+                "frequency": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6,
+                    "type": "objectId",
+                    "label": "label_frequency",
+                    "help": "help_frequency2",
                     "newLine": true
                 },
                 "currentL1": {
@@ -520,7 +599,7 @@
                     "help": "help_emergencyPower",
                     "newLine": true
                 },
-                "_hCheck": {
+                "_hSending": {
                     "xs": 12,
                     "sm": 12,
                     "md": 12,
@@ -528,54 +607,9 @@
                     "xl": 12,
                     "type": "header",
                     "size": 4,
-                    "text": "header_check",
+                    "text": "header_sending",
                     "newLine": true
                 },
-                "_tNotRunning": {
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12,
-                    "xl": 12,
-                    "type": "staticText",
-                    "text": "text_notRunning",
-                    "hidden": "_alive",
-                    "newLine": true,
-                    "style": {
-                        "color": "#d32f2f",
-                        "fontWeight": "bold"
-                    }
-                },
-                "_tCheck": {
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12,
-                    "xl": 12,
-                    "type": "staticText",
-                    "text": "text_check",
-                    "newLine": true
-                },
-                "_preview": {
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 6,
-                    "lg": 4,
-                    "xl": 4,
-                    "type": "sendTo",
-                    "command": "preview",
-                    "label": "button_preview",
-                    "variant": "outlined",
-                    "useNative": true,
-                    "newLine": true,
-                    "disabled": "!_alive"
-                }
-            }
-        },
-        "tabExpert": {
-            "type": "panel",
-            "label": "tab_expert",
-            "items": {
                 "sendStatistics": {
                     "xs": 12,
                     "sm": 12,
@@ -584,7 +618,8 @@
                     "xl": 12,
                     "type": "checkbox",
                     "label": "label_sendStatistics",
-                    "help": "help_sendStatistics"
+                    "help": "help_sendStatistics",
+                    "newLine": true
                 },
                 "maxAgeMin": {
                     "xs": 12,

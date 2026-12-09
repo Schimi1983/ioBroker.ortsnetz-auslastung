@@ -12,33 +12,57 @@
 
 ## Was du brauchst
 
-- Einen Zähler in ioBroker, der die **Spannung an deinem Hausanschluss** in Volt anzeigt, zum Beispiel
-    - einen **Tibber Pulse** mit lokalen Daten (tibberlink-Adapter),
-    - einen **Lesekopf** am Stromzähler (z. B. Smartmeter-Adapter),
-    - einen **Shelly 3EM / Pro 3EM** im Verteiler,
-    - den **Energiezähler deines Wechselrichters oder deiner Wallbox** (z. B. über den modbus-Adapter).
-- Den Standort deines Hauses in den ioBroker-Systemeinstellungen (oder im Adapter eingetragen).
+- Einen Zähler in ioBroker, der die **Spannung an deinem Hausanschluss** anzeigt, z. B. einen **Tibber Pulse** (tibberlink-Adapter), einen **Lesekopf** am Stromzähler (Smartmeter-Adapter), einen **Shelly 3EM / Pro 3EM** im Verteiler oder den Energiezähler deines Wechselrichters oder deiner Wallbox.
+- Den Standort deines Hauses in den ioBroker-Systemeinstellungen (meist schon eingetragen).
 
 Eine Phase reicht, drei Phasen sind besser.
 
-## Einrichtung
+## Einrichtung in zwei Schritten
 
-1. Adapter installieren und die Einstellungen der Instanz öffnen.
-2. Reiter **Standort & Anlage**: meist nichts zu tun – der Standort kommt aus den ioBroker-Systemeinstellungen. Optional Zählermodell, PV-Leistung und Akkukapazität eintragen.
-3. Reiter **Messwerte**: die Spannung von L1, L2 und L3 auswählen (Phasen, die du nicht misst, leer lassen). Optional die Netzfrequenz und weitere Werte wählen.
-4. Speichern. Mit dem Knopf **Aktuelle Werte anzeigen** siehst du, was gesendet würde.
+Öffne die Einstellungen der Instanz. Alles Nötige steht auf dem ersten Reiter **Einrichtung**:
 
-Die erste Messung geht etwa 1 Minute nach dem Start raus, danach alle 5 Minuten.
+1. **Spannung auswählen:** auf **Zähler suchen** drücken – er trägt einen Tibber Pulse, Lesekopf oder Shelly 3EM selbst ein. Sonst die Spannung von L1, L2 und L3 über das Symbol neben dem Feld auswählen. Phasen, die du nicht misst, leer lassen.
+2. **Speichern und prüfen:** speichern, dann auf **Werte anzeigen** drücken – so siehst du, was gesendet wird.
 
-### Weitere Werte (optional)
+Das war's. Die erste Messung geht etwa 1 Minute nach dem Start raus, danach alle 5 Minuten. Zählermodell, PV-Leistung und Akkukapazität darunter sind freiwillig.
 
-Wähle nur Werte, die dein Zähler am Hausanschluss wirklich misst – keine geschätzten oder berechneten Werte:
+## Was du in ioBroker siehst
+
+| Datenpunkt | Bedeutung |
+| --- | --- |
+| `status.overall` | Ampel für dein Ortsnetz: `green` = normal, `yellow` = Warnung, `red` = kritisch |
+| `status.l1` … `status.l3` | dasselbe je Phase (`unavailable` = nicht gemessen) |
+| `status.storageRecommendation` | `charge` = Spannung zu hoch, Laden eines Akkus hilft; `discharge` = zu niedrig, Entladen hilft; `none` = nichts zu tun |
+| `redispatch.active` | `true` = Netzbetreiber haben in der letzten Stunde PV- oder Windanlagen im Umkreis von 50 km abgeregelt, `false` = nein, leer = unbekannt |
+| `info.connection` | die letzte Messung wurde angenommen |
+| `info.lastError` | das letzte Problem in Klartext, leer wenn alles in Ordnung ist |
+
+## Fragen und Antworten
+
+**Mein Zähler steht nicht in der Liste der Zählermodelle / ich kenne ihn nicht.**
+Tipp einfach Hersteller und Modell ein, wie sie auf deinem Stromzähler stehen, z. B. „Iskra MT 691“. Weißt du es nicht, lass das Feld leer – die Messungen werden genauso gesendet und ausgewertet. Das Feld hilft nur dem Betreiber bei der Einordnung.
+
+**„Zähler suchen“ findet nichts oder den falschen Zähler.**
+Er kennt den Tibber Pulse, Leseköpfe des Smartmeter-Adapters und Shelly 3EM. Bei anderen Zählern wählst du die Spannung selbst aus. Ein Shelly 3EM passt nur, wenn er den ganzen Hausanschluss misst und nicht einen einzelnen Stromkreis.
+
+**Was wird gesendet? (Datenschutz)**
+Der Standort, die Messwerte und – einmal nach jedem Start – Zählermodell, PV-Leistung und Akkukapazität, falls du sie eingetragen hast. Keine Zählernummern, Gerätekennungen, Zählerstände oder IP-Adressen. Die öffentliche Karte zeigt Standorte auf etwa 100 m gerundet. Leerst du später eines dieser Felder, löscht der Adapter den Wert auch auf dem Server.
+
+**Die Instanz bleibt gelb / in `info.lastError` steht etwas.**
+Der Text sagt, was fehlt, z. B. „No current voltage“, wenn der Zähler seit 10 Minuten keine Werte geliefert hat. Der Knopf **Werte anzeigen** zeigt, welcher Wert fehlt.
+
+## Für Fortgeschrittene
+
+Alles auf dem Reiter **Für Fortgeschrittene** ist freiwillig:
+
+- **Standort:** ein anderer Standort als in den Systemeinstellungen (z. B. ein zweites Haus mit einer zweiten Instanz) und wie genau er gesendet wird (Standard etwa 10 m, die öffentliche Karte zeigt immer nur etwa 100 m).
+- **Weitere Werte** – wähle nur, was dein Zähler am Hausanschluss wirklich misst:
 
 | Wert | Hinweis |
 | --- | --- |
-| Netzfrequenz | je feiner, desto besser (z. B. 50,01 Hz statt 50,0 Hz) |
+| Netzfrequenz | nur mit zwei Nachkommastellen (z. B. 50,01 Hz); viele Stromzähler melden nur 49,9 / 50,0 Hz, das ist zu grob |
 | Strom L1–L3 | in A |
-| Netzleistung | alle Phasen zusammen, **positiv = Bezug, negativ = Einspeisung** (Haken bei „Vorzeichen umdrehen“, wenn dein Zähler es andersherum macht). Nicht die Wechselrichterleistung. |
+| Netzleistung | alle Phasen zusammen, **positiv = Bezug, negativ = Einspeisung** („Vorzeichen umdrehen“, wenn dein Zähler es andersherum macht); nicht die Wechselrichterleistung |
 | Scheinleistung, Leistungsfaktor | am Hausanschluss |
 | Akku-Ladestand | in % |
 | PV-Prognose für heute | kWh des ganzen Tages, z. B. `pvforecast.0.summary.energy.today`; braucht die PV-Leistung |
@@ -46,30 +70,9 @@ Wähle nur Werte, die dein Zähler am Hausanschluss wirklich misst – keine ges
 
 Übliche Einheiten rechnet der Adapter selbst um (kW → W, mA → A, % → Leistungsfaktor, Wh → kWh). Den Wert `-1`, den z. B. der Tibber Pulse für eine Phase meldet, die er nicht bekommt, wertet er als „nicht gemessen“.
 
-## Was du in ioBroker siehst
+- **Senden:** Minimum/Maximum/Mittelwert von Spannung und Frequenz zwischen zwei Übertragungen (zeigt kurze Einbrüche und Spitzen), maximales Alter der Werte (Standard 10 Minuten; Ladestand und PV-Prognose dürfen 24 Stunden alt sein) und ein Testbetrieb, der nur ins Log schreibt.
 
-| Datenpunkt | Bedeutung |
-| --- | --- |
-| `status.overall`, `status.l1` … `status.l3` | Ampel: `green`, `yellow`, `red`, `unavailable` (nicht gemessen) |
-| `status.storageRecommendation` | `charge` (laden), `discharge` (entladen) oder `none` (nichts tun) |
-| `redispatch.active` | `true` = Abregelung in der Nähe in der letzten Stunde, `false` = keine, leer = unbekannt |
-| `redispatch.affectedUnits`, `redispatch.activeMeasures` | Anzahl betroffener Anlagen und Maßnahmen |
-| `redispatch.dataUpdated` | Stand der Redispatch-Daten |
-| `info.connection` | letzte Messung angenommen |
-| `info.lastUpload` | Zeit der letzten angenommenen Messung |
-| `info.lastError` | letztes Problem, leer wenn alles in Ordnung ist |
-| `info.lastPayload` | zuletzt gesendete Daten (zum Nachsehen) |
-| `info.sentSiteData` | PV-Leistung, Akkukapazität und Zählermodell, die der Server gespeichert hat |
-
-## Datenschutz
-
-Gesendet werden der Standort, die Messwerte und – einmal nach jedem Start – Zählermodell, PV-Leistung und Akkukapazität, falls du sie eingetragen hast. Leerst du später eines dieser Felder, löscht der Adapter den Wert auch auf dem Server. Keine Zählernummern, Gerätekennungen, Zählerstände oder IP-Adressen. Die öffentliche Karte zeigt Standorte auf etwa 100 m gerundet. Mit „Genauigkeit des gesendeten Standorts“ legst du fest, wie genau der Server deinen Standort bekommt (Standard etwa 10 m, damit du dem richtigen Ortsnetz zugeordnet wirst).
-
-## Experten-Einstellungen
-
-- **Minimum, Maximum und Mittelwert:** Der Adapter sammelt alle Spannungs- und Frequenzwerte zwischen zwei Übertragungen und sendet Minimum, Maximum und Mittelwert – kurze Einbrüche und Spitzen werden so sichtbar.
-- **Ältere Werte werden nicht gesendet:** Spannung, Frequenz, Strom und Leistung, die älter sind (Standard 10 Minuten), werden nicht gesendet. Ladestand und PV-Prognose dürfen bis zu 24 Stunden alt sein.
-- **Testbetrieb:** schreibt die Daten ins Log, statt sie zu senden.
+Weitere Datenpunkte: Redispatch-Details (`redispatch.affectedUnits`, `redispatch.activeMeasures`, `redispatch.dataUpdated`), `info.lastUpload` (Zeit der letzten angenommenen Messung), `info.lastPayload` (zuletzt gesendete Daten), `info.sentSiteData` (auf dem Server gespeicherte Anlagendaten).
 
 ## Unterstützung
 
