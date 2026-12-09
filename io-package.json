@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ortsnetz-auslastung",
-    "version": "0.3.2",
+    "version": "0.3.3",
     "news": {
+      "0.3.3": {
+        "en": "The instance turns green about one second after the start (quick check whether ortsnetz-auslastung.de answers); the first measurement follows after one minute again, with min/max/avg",
+        "de": "Die Instanz wird etwa eine Sekunde nach dem Start grün (kurz prüfen, ob ortsnetz-auslastung.de antwortet); die erste Messung folgt wieder nach einer Minute mit min/max/avg",
+        "ru": "Экземпляр становится зеленым примерно через секунду после запуска (быстро проверьте, отвечает ли ortsnetz-auslastung.de); первое измерение снова выполняется через минуту с минимальным значением max/avg",
+        "pt": "A instância fica verde cerca de um segundo após o início (verifique se ortsnetz-auslastung.de responde); a primeira medição ocorre após um minuto, com min/max/avg",
+        "nl": "De instantie wordt ongeveer een seconde na de start groen (controleer snel of ortsnetz-auslastung.de antwoordt); de eerste meting volgt opnieuw na een minuut, met min/max/avg",
+        "fr": "L'instance passe au vert environ une seconde après le départ (vérifiez rapidement si ortsnetz-auslastung.de répond) ; la première mesure suit à nouveau au bout d'une minute, avec min/max/avg",
+        "it": "L'istanza diventa verde circa un secondo dopo l'avvio (controlli rapidamente se ortsnetz-auslastung.de risponde); la prima misurazione segue dopo un minuto, con min/max/avg",
+        "es": "La instancia pasa a verde aproximadamente un segundo después del inicio (compruebe rápidamente si ortsnetz-auslastung.de responde); la primera medición se hace un minuto de nuevo, con min/max/avg",
+        "pl": "Instancja zmienia kolor na zielony około sekundy po starcie (szybkie sprawdzenie, czy ortsnetz-auslastung.de odpowiada); pierwszy pomiar następuje ponownie po jednej minucie, z min/max/avg",
+        "uk": "Приклад стає зеленим приблизно через одну секунду після запуску (швидка перевірка, чи відповідає ortsnetz-auslastung.de); перше вимірювання повторюється через одну хвилину, з min/max/avg",
+        "zh-cn": "实例在启动大约一秒钟后变为绿色（快速检查 ortsnetz-auslastung.de 是否回答）；一分钟后再次进行第一次测量，显示最小值/最大值/平均值"
+      },
       "0.3.2": {
         "en": "Donation button in the settings shows the PayPal icon again\nObject names are now available in all admin languages\nFirst measurement is sent 10 seconds after the start (was 60), so the instance turns green sooner\nLower memory use: the request is sent without the fetch library, answers are limited in size\nCI: macOS only tested with the minimum Node.js version, so a hanging runner no longer blocks the release",
         "de": "Spenden in den Einstellungen zeigt wieder das PayPal-Symbol\nObjektnamen gibt es jetzt in allen Admin-Sprachen\nDie erste Messung erfolgt 10 Sekunden nach dem Start (vorher 60), die Instanz wird früher grün\nGeringer Speicherbedarf: Anfrage ohne Fetch-Bibliothek, begrenzte Antwortgröße\nCI: macOS wurde nur mit der Mindestversion Node.js getestet, also blockiert kein Hangrunner mehr",
