@@ -97,7 +97,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.2.0 (2026-12-09)
 
 - (Schimi1983) PV size, battery capacity or meter model emptied in the settings are now deleted on ortsnetz-auslastung.de as well (until now the old value stayed there).
 

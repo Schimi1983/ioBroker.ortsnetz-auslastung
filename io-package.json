@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ortsnetz-auslastung",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "news": {
+      "0.2.0": {
+        "en": "PV size, battery capacity or meter model emptied in the settings are now deleted on ortsnetz-auslastung.de as well (until now the old value stayed there).",
+        "de": "In den Einstellungen geleerte PV-Größe, Akkukapazität oder Zählermodell werden nun auch auf ortsnetz-auslastung.de gelöscht (bis jetzt dort).",
+        "ru": "Размер фотоаппарата, емкость аккумулятора или модель счетчика, указанные в настройках, теперь также удаляются на ortsnetz-auslastung.de (до сих пор старое значение оставалось там).",
+        "pt": "O tamanho do PV, a capacidade da bateria ou o medidor vazio agora também são excluídos em ortsnetz-auslastung.de (até agora o valor antigo permaneceu lá).",
+        "nl": "Het PV-formaat, de batterijcapaciteit of het metermodel dat in de instellingen is geleegd, worden nu ook verwijderd op ortsnetz-auslastung.de (tot nu toe bleef de oude waarde daar).",
+        "fr": "La taille du PV, la capacité de la batterie ou le modèle de compteur vidé sont désormais supprimés sur ortsnetz-auslastung.de (l'ancienne valeur y est restée).",
+        "it": "Le dimensioni del fotovoltaico, la capacità della batteria o il modello di contatore svuotato ora sono eliminati anche su ortsnetz-auslastung.de",
+        "es": "El tamaño fotovoltaico, la capacidad de la batería o el modelo de contador vacío en los ajustes también se borran en ortsnetz-auslastung.de (hasta ahora, el valor anterior seguía ahí).",
+        "pl": "Rozmiar fotowoltaiczny, pojemność baterii lub model licznika opróżniony w ustawieniach są teraz usuwane również na ortsnetz-auslastung.de (do tej pory pozostawała tam stara wartość).",
+        "uk": "Розмір PV, ємність акумулятора або модель лічильника, спорожнена в налаштуваннях, тепер також видаляються на ortsnetz-auslastung.de (дотепер старе значення залишалося там).",
+        "zh-cn": "现在，在 ortsnetz-auslastung.de 上也删除了设置中清空的光伏大小、电池容量或仪表型号（到目前为止，旧值保持不变）。"
+      },
       "0.1.0": {
         "en": "First version: sends the grid voltage (and optional frequency, currents, grid power, battery state of charge, PV forecast, emergency power) every 5 minutes to ortsnetz-auslastung.de and stores traffic light, storage recommendation and redispatch information.",
         "de": "Erste Version: Sendet alle 5 Minuten die Netzspannung (optional auch Frequenz, Strom, Netzleistung, Akku-Ladestand, PV-Prognose, Notstrom) an ortsnetz-auslastung.de und speichert Ampel, Speicherempfehlung und Redispatch-Information.",
