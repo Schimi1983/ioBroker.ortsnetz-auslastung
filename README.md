@@ -32,7 +32,7 @@ One phase is enough; three phases are better.
 
 Open the settings of the instance. Everything needed is on the first tab **Setup**:
 
-1. **Select the voltage:** press **Find meter** - it fills in a Tibber Pulse, reading head or Shelly 3EM by itself. Otherwise select the voltage of L1, L2 and L3 with the symbol next to each field. Leave phases you don't measure empty.
+1. **Select the voltage:** press **Find meter** - it fills in a Tibber Pulse, reading head or Shelly 3EM by itself. Otherwise select the voltage of L1, L2 and L3 with the symbol next to each field. Leave phases you don't measure empty - a single phase is intended and evaluated the same way, three are better.
 2. **Save and check:** save, then press **Show values** to see what is sent.
 
 That's all. The first measurement goes out about 1 minute after the start, then every 5 minutes. Meter model, PV size and battery capacity below are voluntary.
@@ -100,6 +100,10 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Schimi1983) Settings: all texts of the new setup page translated into every admin language; note that a single phase is enough.
+
 ### 0.3.0 (2026-12-09)
 
 - (Schimi1983) Settings: everything needed on one tab "Setup" in two steps, all optional values on the tab "Advanced".

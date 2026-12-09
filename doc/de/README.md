@@ -21,7 +21,7 @@ Eine Phase reicht, drei Phasen sind besser.
 
 Öffne die Einstellungen der Instanz. Alles Nötige steht auf dem ersten Reiter **Einrichtung**:
 
-1. **Spannung auswählen:** auf **Zähler suchen** drücken – er trägt einen Tibber Pulse, Lesekopf oder Shelly 3EM selbst ein. Sonst die Spannung von L1, L2 und L3 über das Symbol neben dem Feld auswählen. Phasen, die du nicht misst, leer lassen.
+1. **Spannung auswählen:** auf **Zähler suchen** drücken – er trägt einen Tibber Pulse, Lesekopf oder Shelly 3EM selbst ein. Sonst die Spannung von L1, L2 und L3 über das Symbol neben dem Feld auswählen. Phasen, die du nicht misst, leer lassen – eine einzelne Phase ist vorgesehen und wird genauso ausgewertet, drei sind besser.
 2. **Speichern und prüfen:** speichern, dann auf **Werte anzeigen** drücken – so siehst du, was gesendet wird.
 
 Das war's. Die erste Messung geht etwa 1 Minute nach dem Start raus, danach alle 5 Minuten. Zählermodell, PV-Leistung und Akkukapazität darunter sind freiwillig.

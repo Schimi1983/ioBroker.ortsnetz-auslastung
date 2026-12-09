@@ -1,5 +1,5 @@
 {
-    "button_preview": "Pokaż aktualne wartości",
+    "button_preview": "Pokaż wartości",
     "header_guide": "Co robi adapter",
     "header_location": "Lokalizacja",
     "header_optional": "Więcej wartości (opcjonalnie)",
@@ -61,5 +61,24 @@
     "support_text": "Adapter jest bezpłatny. Jeśli jest dla Ciebie przydatny, możesz dobrowolnie wesprzeć jego rozwój.",
     "text_disclaimer": "Używasz na własne ryzyko: brak gwarancji i odpowiedzialności. ortsnetz-auslastung.de jest projektem niezależnym; ten adapter nie jest z nim powiązany.",
     "text_optional": "Wszystko tutaj jest opcjonalne. Wybierz tylko to, co Twój licznik faktycznie mierzy na przyłączu domowym – bez wartości szacunkowych lub obliczonych.",
-    "text_privacy": "Wysyłana jest tylko lokalizacja, zmierzone wartości i powyższe szczegóły. Żadnych numerów liczników, identyfikatorów urządzeń, liczników energii ani adresów IP. Mapa publiczna pokazuje lokalizacje w zaokrągleniu do około 100 m."
+    "text_privacy": "Wysyłana jest tylko lokalizacja, zmierzone wartości i powyższe szczegóły. Żadnych numerów liczników, identyfikatorów urządzeń, liczników energii ani adresów IP. Mapa publiczna pokazuje lokalizacje w zaokrągleniu do około 100 m.",
+    "tab_setup": "Konfiguracja",
+    "tab_advanced": "Zaawansowane",
+    "text_intro": "Co 5 minut adapter wysyła napięcie sieci z przyłącza Twojego domu do ortsnetz-auslastung.de. Mapa pokazuje tam, jak bardzo obciążone są sieci lokalne. W zamian otrzymujesz sygnalizator (zielony / żółty / czerwony) dla swojej sieci lokalnej. Potrzebujesz tylko licznika w ioBroker, który mierzy napięcie.",
+    "text_notRunning2": "Instancja nie działa. Najpierw ją uruchom (▶ u góry) – dopiero wtedy działają przyciski „Szukaj licznika” i „Pokaż wartości”.",
+    "header_step1": "1. Wybierz napięcie",
+    "text_step1": "Najprościej: naciśnij „Szukaj licznika”. Znajduje Tibber Pulse, głowice odczytowe (adapter smartmeter) i Shelly 3EM. Możesz też samodzielnie wybrać punkty danych symbolem obok każdego pola. Jeśli licznik mierzy tylko jedną fazę, pozostaw L2 i L3 puste – to przewidziane i oceniane tak samo. Trzy fazy są jednak lepsze.",
+    "button_findVoltage": "Szukaj licznika",
+    "result_voltageFound": "Wpisano: %s. Sprawdź i zapisz.",
+    "result_voltageFoundMore": "Wpisano: %s. Znaleziono też: %s. Sprawdź, czy wpisany licznik mierzy przyłącze Twojego domu, a następnie zapisz.",
+    "result_voltageNone": "Nie znaleziono znanego licznika. Wybierz napięcie samodzielnie symbolem obok pól.",
+    "header_step2": "2. Zapisz i sprawdź",
+    "text_step2": "Zapisz, a następnie naciśnij „Pokaż wartości”, aby zobaczyć, co jest wysyłane. Pierwszy pomiar wychodzi około minuty po uruchomieniu, potem co 5 minut. To wszystko – reszta jest opcjonalna.",
+    "header_site_opt": "Twoja instalacja (opcjonalnie)",
+    "text_site_opt": "Dobrowolne dane, które pomagają klasyfikować pomiary. Można je zostawić puste. Są wysyłane raz po każdym uruchomieniu; jeśli później wyczyścisz pole, wartość zostanie usunięta także na serwerze.",
+    "help_smartmeterModel2": "Znajduje się na Twoim liczniku energii, np. „Iskra MT 691”. Nie ma go na liście? Po prostu wpisz. Nie wiesz? Zostaw pole puste.",
+    "text_advanced": "Potrzebne tylko, jeśli chcesz wysyłać więcej wartości lub coś zmienić. Bez zmian adapter działa tak, jak jest.",
+    "text_location2": "Domyślnie używana jest lokalizacja z ustawień systemowych ioBroker.",
+    "help_frequency2": "w Hz, opcjonalnie. Wybierz tylko, jeśli jest wyświetlana z dwoma miejscami po przecinku (np. 50,01 Hz) – wiele liczników podaje tylko 49,9 / 50,0 Hz, to zbyt mało dokładne.",
+    "header_sending": "Wysyłanie"
 }

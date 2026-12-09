@@ -1,5 +1,5 @@
 {
-    "button_preview": "Mostrar valores actuales",
+    "button_preview": "Mostrar valores",
     "header_guide": "Qué hace el adaptador",
     "header_location": "Ubicación",
     "header_optional": "Más valores (opcional)",
@@ -61,5 +61,24 @@
     "support_text": "El adaptador es gratuito. Si te resulta útil, puedes apoyar su desarrollo de forma voluntaria.",
     "text_disclaimer": "Úselo bajo su propia responsabilidad: sin garantía ni responsabilidad. ortsnetz-auslastung.de es un proyecto independiente; este adaptador no está afiliado a él.",
     "text_optional": "Todo aquí es opcional. Seleccione únicamente lo que realmente mide su contador en la conexión doméstica, no valores estimados ni calculados.",
-    "text_privacy": "Sólo se envían la ubicación, los valores medidos y los detalles anteriores. Sin números de medidor, ID de dispositivos, contadores de energía o direcciones IP. El mapa público muestra ubicaciones redondeadas a unos 100 m."
+    "text_privacy": "Sólo se envían la ubicación, los valores medidos y los detalles anteriores. Sin números de medidor, ID de dispositivos, contadores de energía o direcciones IP. El mapa público muestra ubicaciones redondeadas a unos 100 m.",
+    "tab_setup": "Configuración",
+    "tab_advanced": "Avanzado",
+    "text_intro": "Cada 5 minutos el adaptador envía la tensión de red de la acometida de tu casa a ortsnetz-auslastung.de. Allí un mapa muestra lo cargadas que están las redes locales. A cambio recibes un semáforo (verde / amarillo / rojo) para tu red local. Solo necesitas un contador en ioBroker que mida la tensión.",
+    "text_notRunning2": "La instancia no está en marcha. Iníciala primero (▶ arriba); solo entonces funcionan los botones «Buscar contador» y «Mostrar valores».",
+    "header_step1": "1. Seleccionar la tensión",
+    "text_step1": "Lo más fácil: pulsa «Buscar contador». Encuentra un Tibber Pulse, cabezales de lectura (adaptador smartmeter) y Shelly 3EM. O selecciona tú mismo los puntos de datos con el símbolo junto a cada campo. Si tu contador mide solo una fase, deja L2 y L3 vacíos; está previsto y se evalúa igual. Aun así, tres fases son mejores.",
+    "button_findVoltage": "Buscar contador",
+    "result_voltageFound": "Introducido: %s. Compruébalo y guarda.",
+    "result_voltageFoundMore": "Introducido: %s. También encontrado: %s. Comprueba que el contador introducido mide la acometida de tu casa y guarda.",
+    "result_voltageNone": "No se ha encontrado ningún contador conocido. Selecciona tú mismo la tensión con el símbolo junto a los campos.",
+    "header_step2": "2. Guardar y comprobar",
+    "text_step2": "Guarda y pulsa «Mostrar valores» para ver qué se envía. La primera medición sale aproximadamente un minuto después del inicio y luego cada 5 minutos. Eso es todo; lo demás es opcional.",
+    "header_site_opt": "Tu instalación (opcional)",
+    "text_site_opt": "Datos voluntarios que ayudan a clasificar tus mediciones. Dejarlos vacíos está bien. Se envían una vez tras cada inicio; si más tarde vacías un campo, el valor también se borra en el servidor.",
+    "help_smartmeterModel2": "Figura en tu contador de electricidad, p. ej. «Iskra MT 691». ¿No está en la lista? Escríbelo. ¿No lo sabes? Deja el campo vacío.",
+    "text_advanced": "Solo es necesario si quieres enviar más valores o ajustar algo. Sin cambios, el adaptador funciona tal como está.",
+    "text_location2": "Por defecto se usa la ubicación de la configuración del sistema de ioBroker.",
+    "help_frequency2": "en Hz, opcional. Selecciónala solo si se muestra con dos decimales (p. ej. 50,01 Hz); muchos contadores solo indican 49,9 / 50,0 Hz, eso es demasiado impreciso.",
+    "header_sending": "Envío"
 }

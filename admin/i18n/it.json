@@ -1,5 +1,5 @@
 {
-    "button_preview": "Mostra i valori correnti",
+    "button_preview": "Mostra valori",
     "header_guide": "Cosa fa l'adattatore",
     "header_location": "Posizione",
     "header_optional": "Più valori (facoltativo)",
@@ -61,5 +61,24 @@
     "support_text": "L'adattatore è gratuito. Se ti è utile, puoi sostenere il suo sviluppo volontariamente.",
     "text_disclaimer": "Utilizzare a proprio rischio: nessuna garanzia e nessuna responsabilità. ortsnetz-auslastung.de è un progetto indipendente; questo adattatore non è affiliato con esso.",
     "text_optional": "Tutto qui è facoltativo. Seleziona solo ciò che il tuo contatore misura realmente alla connessione domestica - nessun valore stimato o calcolato.",
-    "text_privacy": "Vengono inviati solo la posizione, i valori misurati e i dettagli di cui sopra. Nessun numero di contatori, ID dispositivo, contatori di energia o indirizzi IP. La mappa pubblica mostra le posizioni arrotondate a circa 100 m."
+    "text_privacy": "Vengono inviati solo la posizione, i valori misurati e i dettagli di cui sopra. Nessun numero di contatori, ID dispositivo, contatori di energia o indirizzi IP. La mappa pubblica mostra le posizioni arrotondate a circa 100 m.",
+    "tab_setup": "Configurazione",
+    "tab_advanced": "Avanzate",
+    "text_intro": "Ogni 5 minuti l'adattatore invia la tensione di rete dell'allacciamento di casa tua a ortsnetz-auslastung.de. Lì una mappa mostra quanto sono cariche le reti locali. In cambio ricevi un semaforo (verde / giallo / rosso) per la tua rete locale. Ti serve solo un contatore in ioBroker che misuri la tensione.",
+    "text_notRunning2": "L'istanza non è in esecuzione. Avviala prima (▶ in alto): solo allora funzionano i pulsanti «Cerca contatore» e «Mostra valori».",
+    "header_step1": "1. Selezionare la tensione",
+    "text_step1": "Il modo più semplice: premi «Cerca contatore». Trova un Tibber Pulse, teste di lettura (adattatore smartmeter) e Shelly 3EM. Oppure seleziona tu i punti dati con il simbolo accanto a ogni campo. Se il tuo contatore misura una sola fase, lascia vuoti L2 e L3: è previsto e viene valutato allo stesso modo. Tre fasi sono comunque meglio.",
+    "button_findVoltage": "Cerca contatore",
+    "result_voltageFound": "Inserito: %s. Controlla e salva.",
+    "result_voltageFoundMore": "Inserito: %s. Trovati anche: %s. Controlla che il contatore inserito misuri l'allacciamento di casa tua, poi salva.",
+    "result_voltageNone": "Nessun contatore noto trovato. Seleziona tu la tensione con il simbolo accanto ai campi.",
+    "header_step2": "2. Salvare e controllare",
+    "text_step2": "Salva, poi premi «Mostra valori» per vedere cosa viene inviato. La prima misura parte circa un minuto dopo l'avvio, poi ogni 5 minuti. È tutto: il resto è facoltativo.",
+    "header_site_opt": "Il tuo impianto (facoltativo)",
+    "text_site_opt": "Dati facoltativi che aiutano a classificare le tue misure. Lasciarli vuoti va bene. Vengono inviati una volta dopo ogni avvio; se in seguito svuoti un campo, il valore viene cancellato anche sul server.",
+    "help_smartmeterModel2": "È scritto sul tuo contatore elettrico, ad es. «Iskra MT 691». Non è nell'elenco? Scrivilo. Non lo sai? Lascia il campo vuoto.",
+    "text_advanced": "Serve solo se vuoi inviare più valori o modificare qualcosa. Senza modifiche l'adattatore funziona così com'è.",
+    "text_location2": "Per impostazione predefinita si usa la posizione delle impostazioni di sistema di ioBroker.",
+    "help_frequency2": "in Hz, facoltativa. Selezionala solo se viene mostrata con due decimali (ad es. 50,01 Hz): molti contatori indicano solo 49,9 / 50,0 Hz, troppo poco preciso.",
+    "header_sending": "Invio"
 }

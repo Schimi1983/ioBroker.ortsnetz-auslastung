@@ -79,6 +79,6 @@
     "text_optional": "Alles hier ist freiwillig. Wähle nur, was dein Zähler am Hausanschluss wirklich misst – keine geschätzten oder berechneten Werte.",
     "text_privacy": "Gesendet werden nur der Standort, die Messwerte und die Angaben oben. Keine Zählernummern, Gerätekennungen, Zählerstände oder IP-Adressen. Die öffentliche Karte zeigt Standorte auf etwa 100 m gerundet.",
     "text_site_opt": "Freiwillige Angaben, die bei der Einordnung deiner Messwerte helfen. Leer lassen ist in Ordnung. Sie werden nach jedem Start einmal gesendet; leerst du später ein Feld, wird der Wert auch auf dem Server gelöscht.",
-    "text_step1": "Am einfachsten: auf „Zähler suchen“ drücken. Gefunden werden Tibber Pulse, Leseköpfe (Smartmeter-Adapter) und Shelly 3EM. Oder du wählst die Datenpunkte selbst über das Symbol neben dem Feld. Misst dein Zähler nur eine Phase, lass L2 und L3 leer.",
+    "text_step1": "Am einfachsten: auf „Zähler suchen“ drücken. Gefunden werden Tibber Pulse, Leseköpfe (Smartmeter-Adapter) und Shelly 3EM. Oder du wählst die Datenpunkte selbst über das Symbol neben dem Feld. Misst dein Zähler nur eine Phase, lass L2 und L3 leer – das ist vorgesehen und wird genauso ausgewertet. Drei Phasen sind aber besser.",
     "text_step2": "Speichern, dann auf „Werte anzeigen“ drücken – so siehst du, was gesendet wird. Die erste Messung geht etwa eine Minute nach dem Start raus, danach alle 5 Minuten. Das war's – alles Weitere ist freiwillig."
 }

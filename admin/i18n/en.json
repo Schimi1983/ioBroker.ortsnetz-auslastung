@@ -67,7 +67,7 @@
     "text_intro": "Every 5 minutes the adapter sends the grid voltage of your house connection to ortsnetz-auslastung.de. A map there shows how loaded the local grids are. In return you get a traffic light (green / yellow / red) for your local grid. All you need is a meter in ioBroker that measures the voltage.",
     "text_notRunning2": "The instance is not running. Start it first (▶ at the top) - only then the buttons \"Find meter\" and \"Show values\" work.",
     "header_step1": "1. Select the voltage",
-    "text_step1": "Easiest way: press \"Find meter\". It finds a Tibber Pulse, reading heads (smartmeter adapter) and Shelly 3EM. Or select the data points yourself with the symbol next to each field. If your meter measures only one phase, leave L2 and L3 empty.",
+    "text_step1": "Easiest way: press \"Find meter\". It finds a Tibber Pulse, reading heads (smartmeter adapter) and Shelly 3EM. Or select the data points yourself with the symbol next to each field. If your meter measures only one phase, leave L2 and L3 empty - that is intended and evaluated the same way. Three phases are better, though.",
     "button_findVoltage": "Find meter",
     "result_voltageFound": "Filled in: %s. Please check and save.",
     "result_voltageFoundMore": "Filled in: %s. Also found: %s. Please check that the filled-in meter measures your house connection, then save.",

@@ -1,5 +1,5 @@
 {
-    "button_preview": "显示当前值",
+    "button_preview": "显示数值",
     "header_guide": "适配器的作用是什么",
     "header_location": "地点",
     "header_optional": "更多值（可选）",
@@ -61,5 +61,24 @@
     "support_text": "适配器是免费的。如果对您有用，您可以自愿支持其开发。",
     "text_disclaimer": "使用风险自负：无保证且不承担任何责任。 ortsnetz-auslastung.de 是一个独立项目；该适配器不隶属于它。",
     "text_optional": "这里的一切都是可选的。仅选择仪表在房屋连接处实际测量的值 - 无估计或计算值。",
-    "text_privacy": "仅发送位置、测量值和上述详细信息。没有电表编号、设备 ID、电能计数器或 IP 地址。公共地图显示的位置四舍五入到约 100 m。"
+    "text_privacy": "仅发送位置、测量值和上述详细信息。没有电表编号、设备 ID、电能计数器或 IP 地址。公共地图显示的位置四舍五入到约 100 m。",
+    "tab_setup": "设置",
+    "tab_advanced": "高级",
+    "text_intro": "适配器每 5 分钟将您家入户处的电网电压发送到 ortsnetz-auslastung.de。那里的地图显示各地配电网的负载情况。作为回报，您会得到所在配电网的交通灯（绿 / 黄 / 红）。您只需要 ioBroker 中有一个测量电压的电表。",
+    "text_notRunning2": "实例未运行。请先启动（上方 ▶）——之后“查找电表”和“显示数值”按钮才能使用。",
+    "header_step1": "1. 选择电压",
+    "text_step1": "最简单：点击“查找电表”。它能找到 Tibber Pulse、读表头（smartmeter 适配器）和 Shelly 3EM。也可以通过每个字段旁的图标自行选择数据点。如果您的电表只测量一相，请将 L2 和 L3 留空——这是允许的，评估方式相同。不过三相更好。",
+    "button_findVoltage": "查找电表",
+    "result_voltageFound": "已填入：%s。请检查并保存。",
+    "result_voltageFoundMore": "已填入：%s。另外找到：%s。请检查已填入的电表是否测量您家的入户处，然后保存。",
+    "result_voltageNone": "未找到已知电表。请通过字段旁的图标自行选择电压。",
+    "header_step2": "2. 保存并检查",
+    "text_step2": "保存后点击“显示数值”，查看将发送的内容。首次测量在启动后约一分钟发出，之后每 5 分钟一次。就这样——其余都是可选的。",
+    "header_site_opt": "您的系统（可选）",
+    "text_site_opt": "自愿填写的信息，有助于对您的测量进行分类。留空也可以。每次启动后发送一次；如果之后清空某个字段，服务器上的该值也会被删除。",
+    "help_smartmeterModel2": "印在您的电表上，例如“Iskra MT 691”。不在列表中？直接输入即可。不知道？请留空。",
+    "text_advanced": "仅在您想发送更多数值或调整设置时需要。不做更改，适配器也能正常工作。",
+    "text_location2": "默认使用 ioBroker 系统设置中的位置。",
+    "help_frequency2": "单位 Hz，可选。仅当显示两位小数时选择（例如 50.01 Hz）——许多电表只报告 49.9 / 50.0 Hz，精度不够。",
+    "header_sending": "发送"
 }

@@ -1,5 +1,5 @@
 {
-    "button_preview": "Toon huidige waarden",
+    "button_preview": "Waarden tonen",
     "header_guide": "Wat de adapter doet",
     "header_location": "Locatie",
     "header_optional": "Meer waarden (optioneel)",
@@ -61,5 +61,24 @@
     "support_text": "De adapter is gratis. Als het voor u nuttig is, kunt u de ontwikkeling ervan vrijwillig ondersteunen.",
     "text_disclaimer": "Gebruik op eigen risico: geen garantie en geen aansprakelijkheid. ortsnetz-auslastung.de is een onafhankelijk project; deze adapter is er niet bij aangesloten.",
     "text_optional": "Alles is hier optioneel. Selecteer alleen wat uw meter werkelijk meet bij de huisaansluiting, geen geschatte of berekende waarden.",
-    "text_privacy": "Alleen de locatie, de gemeten waarden en bovenstaande gegevens worden verzonden. Geen meternummers, apparaat-ID's, energietellers of IP-adressen. De openbare kaart toont locaties afgerond op ongeveer 100 meter."
+    "text_privacy": "Alleen de locatie, de gemeten waarden en bovenstaande gegevens worden verzonden. Geen meternummers, apparaat-ID's, energietellers of IP-adressen. De openbare kaart toont locaties afgerond op ongeveer 100 meter.",
+    "tab_setup": "Instellen",
+    "tab_advanced": "Geavanceerd",
+    "text_intro": "De adapter stuurt elke 5 minuten de netspanning van je huisaansluiting naar ortsnetz-auslastung.de. Een kaart laat daar zien hoe zwaar de lokale netten belast zijn. Je krijgt een stoplicht (groen / geel / rood) voor je lokale net terug. Je hebt alleen een meter in ioBroker nodig die de spanning meet.",
+    "text_notRunning2": "De instantie draait niet. Start hem eerst (▶ bovenaan) – pas dan werken de knoppen „Meter zoeken” en „Waarden tonen”.",
+    "header_step1": "1. Spanning kiezen",
+    "text_step1": "Het eenvoudigst: druk op „Meter zoeken”. Die vindt een Tibber Pulse, leeskoppen (smartmeter-adapter) en Shelly 3EM. Of kies de datapunten zelf via het symbool naast elk veld. Meet je meter maar één fase, laat L2 en L3 dan leeg – dat is zo bedoeld en wordt op dezelfde manier verwerkt. Drie fasen zijn wel beter.",
+    "button_findVoltage": "Meter zoeken",
+    "result_voltageFound": "Ingevuld: %s. Controleer en sla op.",
+    "result_voltageFoundMore": "Ingevuld: %s. Ook gevonden: %s. Controleer of de ingevulde meter je huisaansluiting meet en sla dan op.",
+    "result_voltageNone": "Geen bekende meter gevonden. Kies de spanning zelf via het symbool naast de velden.",
+    "header_step2": "2. Opslaan en controleren",
+    "text_step2": "Sla op en druk dan op „Waarden tonen” om te zien wat er verstuurd wordt. De eerste meting gaat ongeveer een minuut na de start de deur uit, daarna elke 5 minuten. Dat is alles – de rest is optioneel.",
+    "header_site_opt": "Je installatie (optioneel)",
+    "text_site_opt": "Vrijwillige gegevens die helpen je metingen in te delen. Leeg laten is prima. Ze worden na elke start één keer verstuurd; maak je een veld later leeg, dan wordt de waarde ook op de server verwijderd.",
+    "help_smartmeterModel2": "Staat op je elektriciteitsmeter, bijv. „Iskra MT 691”. Niet in de lijst? Typ het gewoon in. Weet je het niet? Laat het veld leeg.",
+    "text_advanced": "Alleen nodig als je meer waarden wilt versturen of iets wilt aanpassen. Zonder wijzigingen werkt de adapter zoals hij is.",
+    "text_location2": "Standaard wordt de locatie uit de ioBroker-systeeminstellingen gebruikt.",
+    "help_frequency2": "in Hz, optioneel. Alleen kiezen als ze met twee decimalen wordt getoond (bijv. 50,01 Hz) – veel elektriciteitsmeters melden alleen 49,9 / 50,0 Hz, dat is te grof.",
+    "header_sending": "Versturen"
 }

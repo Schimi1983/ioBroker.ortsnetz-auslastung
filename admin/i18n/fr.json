@@ -1,5 +1,5 @@
 {
-    "button_preview": "Afficher les valeurs actuelles",
+    "button_preview": "Afficher les valeurs",
     "header_guide": "Ce que fait l'adaptateur",
     "header_location": "Emplacement",
     "header_optional": "Plus de valeurs (facultatif)",
@@ -61,5 +61,24 @@
     "support_text": "L'adaptateur est gratuit. Si cela vous est utile, vous pouvez soutenir volontairement son développement.",
     "text_disclaimer": "Utilisation à vos propres risques : aucune garantie et aucune responsabilité. ortsnetz-auslastung.de est un projet indépendant ; cet adaptateur n'y est pas affilié.",
     "text_optional": "Ici, tout est facultatif. Sélectionnez uniquement ce que votre compteur mesure réellement au niveau du raccordement domestique - pas de valeurs estimées ou calculées.",
-    "text_privacy": "Seuls la localisation, les valeurs mesurées et les détails ci-dessus sont envoyés. Pas de numéros de compteurs, d'identifiants d'appareils, de compteurs d'énergie ou d'adresses IP. La carte publique montre les emplacements arrondis à environ 100 m."
+    "text_privacy": "Seuls la localisation, les valeurs mesurées et les détails ci-dessus sont envoyés. Pas de numéros de compteurs, d'identifiants d'appareils, de compteurs d'énergie ou d'adresses IP. La carte publique montre les emplacements arrondis à environ 100 m.",
+    "tab_setup": "Configuration",
+    "tab_advanced": "Avancé",
+    "text_intro": "Toutes les 5 minutes, l'adaptateur envoie la tension du réseau au raccordement de votre maison à ortsnetz-auslastung.de. Une carte y montre la charge des réseaux locaux. En retour, vous recevez un feu tricolore (vert / jaune / rouge) pour votre réseau local. Il vous suffit d'un compteur dans ioBroker qui mesure la tension.",
+    "text_notRunning2": "L'instance n'est pas démarrée. Démarrez-la d'abord (▶ en haut) – ce n'est qu'ensuite que les boutons « Rechercher le compteur » et « Afficher les valeurs » fonctionnent.",
+    "header_step1": "1. Choisir la tension",
+    "text_step1": "Le plus simple : appuyez sur « Rechercher le compteur ». Il trouve un Tibber Pulse, les têtes de lecture (adaptateur smartmeter) et les Shelly 3EM. Ou choisissez vous-même les points de données avec le symbole à côté de chaque champ. Si votre compteur ne mesure qu'une phase, laissez L2 et L3 vides – c'est prévu et évalué de la même manière. Trois phases sont toutefois préférables.",
+    "button_findVoltage": "Rechercher le compteur",
+    "result_voltageFound": "Renseigné : %s. Veuillez vérifier puis enregistrer.",
+    "result_voltageFoundMore": "Renseigné : %s. Également trouvé : %s. Vérifiez que le compteur renseigné mesure le raccordement de votre maison, puis enregistrez.",
+    "result_voltageNone": "Aucun compteur connu trouvé. Choisissez vous-même la tension avec le symbole à côté des champs.",
+    "header_step2": "2. Enregistrer et vérifier",
+    "text_step2": "Enregistrez, puis appuyez sur « Afficher les valeurs » pour voir ce qui est envoyé. La première mesure part environ une minute après le démarrage, puis toutes les 5 minutes. C'est tout – le reste est facultatif.",
+    "header_site_opt": "Votre installation (facultatif)",
+    "text_site_opt": "Informations facultatives qui aident à classer vos mesures. Les laisser vides ne pose aucun problème. Elles sont envoyées une fois après chaque démarrage ; si vous videz un champ plus tard, la valeur est aussi supprimée sur le serveur.",
+    "help_smartmeterModel2": "Indiqué sur votre compteur électrique, p. ex. « Iskra MT 691 ». Absent de la liste ? Saisissez-le simplement. Vous ne le connaissez pas ? Laissez le champ vide.",
+    "text_advanced": "Nécessaire uniquement si vous voulez envoyer plus de valeurs ou modifier quelque chose. Sans modification, l'adaptateur fonctionne tel quel.",
+    "text_location2": "Par défaut, l'emplacement des paramètres système d'ioBroker est utilisé.",
+    "help_frequency2": "en Hz, facultatif. À choisir seulement si elle s'affiche avec deux décimales (p. ex. 50,01 Hz) – beaucoup de compteurs n'indiquent que 49,9 / 50,0 Hz, c'est trop grossier.",
+    "header_sending": "Envoi"
 }
