@@ -5,16 +5,43 @@
     "news": {
       "0.0.1": {
         "en": "Initial release",
-        "de": "Erste Version"
+        "de": "Erste Version",
+        "ru": "Первоначальный выпуск",
+        "pt": "Lançamento inicial",
+        "nl": "Eerste release",
+        "fr": "Version initiale",
+        "it": "Rilascio iniziale",
+        "es": "Lanzamiento inicial",
+        "pl": "Pierwsze wydanie",
+        "uk": "Початковий випуск",
+        "zh-cn": "初次发布"
       }
     },
     "titleLang": {
       "en": "Local grid load (Ortsnetz-Auslastung)",
-      "de": "Ortsnetz-Auslastung"
+      "de": "Ortsnetz-Auslastung",
+      "ru": "Нагрузка местной сети (Ortsnetz-Auslastung)",
+      "pt": "Carga da rede local (Ortsnetz-Auslastung)",
+      "nl": "Lokale netbelasting (Ortsnetz-Auslastung)",
+      "fr": "Charge du réseau local (Ortsnetz-Auslastung)",
+      "it": "Carico della rete locale (Ortsnetz-Auslastung)",
+      "es": "Carga de red local (Ortsnetz-Auslastung)",
+      "pl": "Obciążenie sieci lokalnej (Ortsnetz-Auslastung)",
+      "uk": "Навантаження на місцеву мережу (Ortsnetz-Auslastung)",
+      "zh-cn": "本地电网负载 (Ortsnetz-Auslastung)"
     },
     "desc": {
       "en": "Sends the grid voltage measured at your house connection to ortsnetz-auslastung.de and shows the traffic light, storage recommendation and redispatch information it returns",
-      "de": "Sendet die am Hausanschluss gemessene Netzspannung an ortsnetz-auslastung.de und zeigt die zurückgemeldete Ampel, Speicherempfehlung und Redispatch-Information"
+      "de": "Sendet die am Hausanschluss gemessene Netzspannung an ortsnetz-auslastung.de und zeigt die zurückgemeldete Ampel, Speicherempfehlung und Redispatch-Information",
+      "ru": "Отправляет напряжение сети, измеренное на вводе в дом, на ortsnetz-auslastung.de и показывает возвращаемый светофор, рекомендацию для аккумулятора и информацию о редиспетчеризации",
+      "pt": "Envia a tensão da rede medida na ligação da sua casa para ortsnetz-auslastung.de e mostra o semáforo, a recomendação para a bateria e as informações de redispatch devolvidas",
+      "nl": "Stuurt de bij uw huisaansluiting gemeten netspanning naar ortsnetz-auslastung.de en toont het verkeerslicht, het opslagadvies en de redispatch-informatie die wordt geretourneerd",
+      "fr": "Envoie la tension du réseau mesurée au raccordement de votre maison à ortsnetz-auslastung.de et affiche le feu tricolore, la recommandation pour la batterie et les informations de redispatch qu'il renvoie",
+      "it": "Invia la tensione di rete misurata all'allacciamento di casa a ortsnetz-auslastung.de e mostra il semaforo, la raccomandazione per la batteria e le informazioni di redispatch restituite",
+      "es": "Envía la tensión de red medida en la conexión de su casa a ortsnetz-auslastung.de y muestra el semáforo, la recomendación para la batería y la información de redispatch que devuelve",
+      "pl": "Wysyła napięcie sieciowe zmierzone na przyłączu domowym do ortsnetz-auslastung.de i wyświetla zwrócone światła sygnalizacyjne, zalecenie dla magazynu energii oraz informacje o redispatch",
+      "uk": "Надсилає напругу мережі, виміряну на вводі в будинок, на ortsnetz-auslastung.de і показує світлофор, рекомендацію для акумулятора та інформацію про редиспетчеризацію, які повертаються",
+      "zh-cn": "将在您家入户处测得的电网电压发送到 ortsnetz-auslastung.de，并显示返回的交通灯、储能电池建议和再调度信息"
     },
     "authors": [
       "Schimi <github@world-mg.de>"
