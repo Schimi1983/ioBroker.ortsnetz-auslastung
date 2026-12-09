@@ -74,6 +74,6 @@
     "text_notRunning": "L'istanza non è in esecuzione. Avvialo prima (▲ in alto): solo allora funziona il pulsante in basso.",
     "text_optional": "Tutto qui è facoltativo. Seleziona solo ciò che il tuo contatore misura realmente alla connessione domestica - nessun valore stimato o calcolato.",
     "text_privacy": "Vengono inviati solo la posizione, i valori misurati e i dettagli di cui sopra. Nessun numero di contatori, ID dispositivo, contatori di energia o indirizzi IP. La mappa pubblica mostra le posizioni arrotondate a circa 100 m.",
-    "text_site": "Questi dettagli aiutano a classificare le letture. Vengono inviati una volta dopo ogni avvio e memorizzati sul server; lascia un campo vuoto se non vuoi condividerlo.",
+    "text_site": "Questi dettagli aiutano a classificare le letture. Vengono inviati una volta dopo ogni avvio e memorizzati sul server; lascia un campo vuoto se non vuoi condividerlo. Se in seguito svuoti un campo, il valore viene cancellato anche sul server.",
     "text_voltage": "Selezionare la tensione di ciascuna fase misurata sulla connessione domestica, ad es. da un Tibber Pulse, una testina di lettura del contatore, uno Shelly 3EM o il contatore del tuo inverter. Per una misurazione monofase selezionare solo una fase."
 }

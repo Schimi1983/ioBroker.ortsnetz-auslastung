@@ -59,10 +59,11 @@ Wähle nur Werte, die dein Zähler am Hausanschluss wirklich misst – keine ges
 | `info.lastUpload` | Zeit der letzten angenommenen Messung |
 | `info.lastError` | letztes Problem, leer wenn alles in Ordnung ist |
 | `info.lastPayload` | zuletzt gesendete Daten (zum Nachsehen) |
+| `info.sentSiteData` | PV-Leistung, Akkukapazität und Zählermodell, die der Server gespeichert hat |
 
 ## Datenschutz
 
-Gesendet werden der Standort, die Messwerte und – einmal nach jedem Start – Zählermodell, PV-Leistung und Akkukapazität, falls du sie eingetragen hast. Keine Zählernummern, Gerätekennungen, Zählerstände oder IP-Adressen. Die öffentliche Karte zeigt Standorte auf etwa 100 m gerundet. Mit „Genauigkeit des gesendeten Standorts“ legst du fest, wie genau der Server deinen Standort bekommt (Standard etwa 10 m, damit du dem richtigen Ortsnetz zugeordnet wirst).
+Gesendet werden der Standort, die Messwerte und – einmal nach jedem Start – Zählermodell, PV-Leistung und Akkukapazität, falls du sie eingetragen hast. Leerst du später eines dieser Felder, löscht der Adapter den Wert auch auf dem Server. Keine Zählernummern, Gerätekennungen, Zählerstände oder IP-Adressen. Die öffentliche Karte zeigt Standorte auf etwa 100 m gerundet. Mit „Genauigkeit des gesendeten Standorts“ legst du fest, wie genau der Server deinen Standort bekommt (Standard etwa 10 m, damit du dem richtigen Ortsnetz zugeordnet wirst).
 
 ## Experten-Einstellungen
 

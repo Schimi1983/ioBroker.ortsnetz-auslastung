@@ -74,6 +74,6 @@
     "text_notRunning": "La instancia no se está ejecutando. Inícielo primero (▶ en la parte superior); solo entonces funcionará el botón de abajo.",
     "text_optional": "Todo aquí es opcional. Seleccione únicamente lo que realmente mide su contador en la conexión doméstica, no valores estimados ni calculados.",
     "text_privacy": "Sólo se envían la ubicación, los valores medidos y los detalles anteriores. Sin números de medidor, ID de dispositivos, contadores de energía o direcciones IP. El mapa público muestra ubicaciones redondeadas a unos 100 m.",
-    "text_site": "Estos detalles ayudan a clasificar las lecturas. Se envían una vez después de cada inicio y se almacenan en el servidor; deja un campo vacío si no quieres compartirlo.",
+    "text_site": "Estos detalles ayudan a clasificar las lecturas. Se envían una vez después de cada inicio y se almacenan en el servidor; deja un campo vacío si no quieres compartirlo. Si más tarde vacías un campo, el valor también se borra en el servidor.",
     "text_voltage": "Seleccione el voltaje de cada fase medido en la conexión de la casa, p.e. desde un Tibber Pulse, un cabezal de lectura en el medidor, un Shelly 3EM o el medidor de su inversor. Para una medición monofásica, seleccione solo una fase."
 }

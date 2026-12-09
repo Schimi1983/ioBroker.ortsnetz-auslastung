@@ -56,6 +56,16 @@ const OWN_STATES = [
     role: "json"
   },
   {
+    id: "info.sentSiteData",
+    name: { en: "Site data stored on the server", de: "Auf dem Server gespeicherte Anlagendaten" },
+    type: "string",
+    role: "json",
+    desc: {
+      en: "Last accepted PV size, battery capacity and meter model; used to delete them on the server when a field is emptied",
+      de: "Zuletzt angenommene PV-Leistung, Akkukapazit\xE4t und Z\xE4hlermodell; damit werden sie auf dem Server gel\xF6scht, wenn ein Feld geleert wird"
+    }
+  },
+  {
     id: "status.overall",
     name: { en: "Traffic light overall", de: "Ampel gesamt" },
     type: "string",

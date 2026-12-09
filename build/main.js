@@ -44,7 +44,10 @@ const PROBLEM_TEXT = {
 const NOTE_TEXT = {
   powerFactorWithoutApparentPower: "power factor left out because the apparent power is 0",
   forecastWithoutPlantCapacity: "PV forecast left out because the PV size is not set",
-  forecastTooHigh: "PV forecast left out because it is above 10 kWh per kWp (the server would reject the measurement)"
+  forecastTooHigh: "PV forecast left out because it is above 10 kWh per kWp (the server would reject the measurement)",
+  plantCapacityDeleted: "PV size deleted on the server because the field is empty now",
+  batteryCapacityDeleted: "battery capacity deleted on the server because the field is empty now",
+  smartmeterModelDeleted: "meter model deleted on the server because the field is empty now"
 };
 const UNIT = {
   voltageL1: "V",
@@ -75,6 +78,8 @@ class OrtsnetzAuslastung extends utils.Adapter {
   offsetMs = 5e3 + Math.floor(Math.random() * 55e3);
   /** Site data is sent with the first accepted measurement after a start (API.md, "Statische Standortangaben"). */
   siteSent = false;
+  /** Site data the server has from the last accepted request, null when unknown. */
+  previousSite = null;
   busy = false;
   lastProblem = "";
   /**
@@ -91,7 +96,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
   }
   /** Starts the adapter: checks the settings, creates the states and schedules the uploads. */
   async onReady() {
-    var _a;
+    var _a, _b;
     await this.setState("info.connection", false, true);
     await this.createOwnObjects();
     const settings = (0, import_settings.parseSettings)(this.config);
@@ -111,6 +116,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
       return;
     }
     await this.readUnits(settings);
+    this.previousSite = (0, import_payload.parseSiteData)((_b = await this.getStateAsync("info.sentSiteData")) == null ? void 0 : _b.val);
     await this.subscribeSources(settings);
     if (settings.dryRun) {
       this.log.warn("Test mode is on: measurements are only written to the log, nothing is sent.");
@@ -351,6 +357,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
         frequency: this.stats.get("frequency")
       } : {},
       site: withSite ? settings.site : null,
+      previousSite: this.previousSite,
       plantCapacityKwp: settings.site.plantCapacityKwp,
       integrationVersion: `iobroker-${this.version}`
     });
@@ -369,7 +376,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
   }
   /** Reads the values, sends one measurement and stores the answer. */
   async upload() {
-    var _a;
+    var _a, _b;
     const settings = this.settings;
     if (!settings || !this.location || this.busy) {
       return;
@@ -389,7 +396,11 @@ class OrtsnetzAuslastung extends utils.Adapter {
         return;
       }
       for (const n of result.notes) {
-        this.log.debug(`Measurement: ${(_a = NOTE_TEXT[n]) != null ? _a : n}`);
+        if (n.endsWith("Deleted")) {
+          this.log.info(`Measurement: ${(_a = NOTE_TEXT[n]) != null ? _a : n}`);
+        } else {
+          this.log.debug(`Measurement: ${(_b = NOTE_TEXT[n]) != null ? _b : n}`);
+        }
       }
       const body = JSON.stringify(result.payload);
       if (settings.dryRun) {
@@ -444,6 +455,10 @@ class OrtsnetzAuslastung extends utils.Adapter {
       this.log.debug(`Answer is no JSON: ${text.slice(0, 200)}`);
     }
     await this.storeAnswer((0, import_response.parseResponse)(parsed));
+    if (!this.siteSent && this.settings) {
+      this.previousSite = { ...this.settings.site };
+      await this.setState("info.sentSiteData", JSON.stringify(this.previousSite), true);
+    }
     this.siteSent = true;
     await this.setState("info.lastUpload", Date.now(), true);
     await this.setState("info.lastPayload", body, true);

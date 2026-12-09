@@ -74,6 +74,6 @@
     "text_notRunning": "Instancja nie działa. Najpierw uruchom go ( u góry ) - dopiero wtedy zadziała poniższy przycisk.",
     "text_optional": "Wszystko tutaj jest opcjonalne. Wybierz tylko to, co Twój licznik faktycznie mierzy na przyłączu domowym – bez wartości szacunkowych lub obliczonych.",
     "text_privacy": "Wysyłana jest tylko lokalizacja, zmierzone wartości i powyższe szczegóły. Żadnych numerów liczników, identyfikatorów urządzeń, liczników energii ani adresów IP. Mapa publiczna pokazuje lokalizacje w zaokrągleniu do około 100 m.",
-    "text_site": "Szczegóły te pomagają klasyfikować odczyty. Są wysyłane jednorazowo po każdym uruchomieniu i przechowywane na serwerze; pozostaw pole puste, jeśli nie chcesz go udostępniać.",
+    "text_site": "Szczegóły te pomagają klasyfikować odczyty. Są wysyłane jednorazowo po każdym uruchomieniu i przechowywane na serwerze; pozostaw pole puste, jeśli nie chcesz go udostępniać. Jeśli później wyczyścisz pole, wartość zostanie usunięta także na serwerze.",
     "text_voltage": "Wybierz napięcie każdej fazy zmierzone na przyłączu domowym, np. z Tibber Pulse, głowicy odczytującej na liczniku, Shelly 3EM lub licznika falownika. W przypadku pomiaru jednofazowego należy wybrać tylko jedną fazę."
 }

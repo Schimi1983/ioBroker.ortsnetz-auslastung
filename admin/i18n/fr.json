@@ -74,6 +74,6 @@
     "text_notRunning": "L'instance n'est pas en cours d'exécution. Démarrez-le d'abord (▶ en haut) - alors seulement le bouton ci-dessous fonctionne.",
     "text_optional": "Ici, tout est facultatif. Sélectionnez uniquement ce que votre compteur mesure réellement au niveau du raccordement domestique - pas de valeurs estimées ou calculées.",
     "text_privacy": "Seuls la localisation, les valeurs mesurées et les détails ci-dessus sont envoyés. Pas de numéros de compteurs, d'identifiants d'appareils, de compteurs d'énergie ou d'adresses IP. La carte publique montre les emplacements arrondis à environ 100 m.",
-    "text_site": "Ces détails aident à classer les lectures. Ils sont envoyés une fois après chaque démarrage et stockés sur le serveur ; laissez un champ vide si vous ne souhaitez pas le partager.",
+    "text_site": "Ces détails aident à classer les lectures. Ils sont envoyés une fois après chaque démarrage et stockés sur le serveur ; laissez un champ vide si vous ne souhaitez pas le partager. Si vous videz un champ plus tard, la valeur est aussi supprimée sur le serveur.",
     "text_voltage": "Sélectionnez la tension de chaque phase mesurée au niveau du raccordement de la maison, par ex. depuis un Tibber Pulse, une tête de lecture sur le compteur, un Shelly 3EM ou le compteur de votre onduleur. Pour une mesure monophasée, sélectionnez une seule phase."
 }

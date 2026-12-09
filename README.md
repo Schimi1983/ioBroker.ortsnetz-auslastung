@@ -70,10 +70,11 @@ The adapter converts common units automatically (kW → W, mA → A, % → power
 | `info.lastUpload` | time of the last accepted measurement |
 | `info.lastError` | last problem, empty when all is fine |
 | `info.lastPayload` | the data sent last (for checking) |
+| `info.sentSiteData` | PV size, battery capacity and meter model the server has stored |
 
 ## Privacy
 
-Sent are the location, the measured values and – once after each start – meter model, PV size and battery capacity if you entered them. No meter numbers, device IDs, energy counters or IP addresses. The public map shows locations rounded to about 100 m. With "Accuracy of the transmitted location" you decide how exactly the server gets your location (default about 10 m, so you are assigned to the right local grid).
+Sent are the location, the measured values and – once after each start – meter model, PV size and battery capacity if you entered them. If you empty one of these fields later, the adapter deletes the value on the server, too. No meter numbers, device IDs, energy counters or IP addresses. The public map shows locations rounded to about 100 m. With "Accuracy of the transmitted location" you decide how exactly the server gets your location (default about 10 m, so you are assigned to the right local grid).
 
 ## Expert settings
 
@@ -96,6 +97,10 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Schimi1983) PV size, battery capacity or meter model emptied in the settings are now deleted on ortsnetz-auslastung.de as well (until now the old value stayed there).
+
 ### 0.1.0 (2026-12-09)
 
 - (Schimi1983) First version: sends the grid voltage (and optional frequency, currents, grid power, battery state of charge, PV forecast, emergency power) every 5 minutes to ortsnetz-auslastung.de and stores traffic light, storage recommendation and redispatch information.

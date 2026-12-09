@@ -74,6 +74,6 @@
     "text_notRunning": "De instantie is niet actief. Start hem eerst (▶ bovenaan) - alleen dan werkt de onderstaande knop.",
     "text_optional": "Alles is hier optioneel. Selecteer alleen wat uw meter werkelijk meet bij de huisaansluiting, geen geschatte of berekende waarden.",
     "text_privacy": "Alleen de locatie, de gemeten waarden en bovenstaande gegevens worden verzonden. Geen meternummers, apparaat-ID's, energietellers of IP-adressen. De openbare kaart toont locaties afgerond op ongeveer 100 meter.",
-    "text_site": "Deze details helpen bij het classificeren van de metingen. Ze worden na elke start één keer verzonden en op de server opgeslagen; laat een veld leeg als u het niet wilt delen.",
+    "text_site": "Deze details helpen bij het classificeren van de metingen. Ze worden na elke start één keer verzonden en op de server opgeslagen; laat een veld leeg als u het niet wilt delen. Maak je een veld later leeg, dan wordt de waarde ook op de server verwijderd.",
     "text_voltage": "Selecteer de spanning van elke fase zoals gemeten bij de huisaansluiting, b.v. van een Tibber Pulse, een leeskop op de meter, een Shelly 3EM of de meter van uw omvormer. Voor een eenfasige meting selecteert u slechts één fase."
 }

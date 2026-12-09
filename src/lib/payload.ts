@@ -50,6 +50,11 @@ export interface PayloadInput {
     stats: { voltageL1?: Stats | null; voltageL2?: Stats | null; voltageL3?: Stats | null; frequency?: Stats | null };
     /** Site data; only set when it should be (re)sent with this request. */
     site: SiteData | null;
+    /**
+     * Site data of the last accepted request, or null when unknown. A value set there but empty now is
+     * deleted on the server with an explicit null (API.md, "Statische Standortangaben").
+     */
+    previousSite: SiteData | null;
     /** Configured PV size, needed to check the forecast limit even when the site data is not sent. */
     plantCapacityKwp: number | null;
     integrationVersion: string;
@@ -67,6 +72,27 @@ export interface PayloadResult {
 
 /** Maximum PV forecast per kWp and day accepted by the server; above it the whole request fails (HTTP 422). */
 export const MAX_FORECAST_KWH_PER_KWP = 10;
+
+/**
+ * Reads stored site data (JSON of {@link SiteData}); anything else counts as unknown.
+ *
+ * @param json stored text
+ */
+export function parseSiteData(json: unknown): SiteData | null {
+    if (typeof json !== 'string' || !json) {
+        return null;
+    }
+    try {
+        const o = JSON.parse(json) as Partial<SiteData>;
+        return {
+            plantCapacityKwp: typeof o.plantCapacityKwp === 'number' ? o.plantCapacityKwp : null,
+            batteryCapacityKwh: typeof o.batteryCapacityKwh === 'number' ? o.batteryCapacityKwh : null,
+            smartmeterModel: typeof o.smartmeterModel === 'string' ? o.smartmeterModel : '',
+        };
+    } catch {
+        return null;
+    }
+}
 
 /** Maximum usable battery capacity accepted by the server. */
 export const MAX_BATTERY_CAPACITY_KWH = 150;
@@ -180,14 +206,26 @@ export function buildPayload(input: PayloadInput): PayloadResult {
 
     if (input.site) {
         const s = input.site;
+        const prev = input.previousSite;
         if (s.plantCapacityKwp !== null) {
             p.plant_capacity_kwp = round(s.plantCapacityKwp, 3);
+        } else if (prev?.plantCapacityKwp != null) {
+            // No forecast can be in this request: it needs a PV size (checked above), and the server would
+            // reject a forecast together with deleting the PV size (HTTP 422).
+            p.plant_capacity_kwp = null;
+            notes.push('plantCapacityDeleted');
         }
         if (s.batteryCapacityKwh !== null) {
             p.battery_capacity = round(s.batteryCapacityKwh, 3);
+        } else if (prev?.batteryCapacityKwh != null) {
+            p.battery_capacity = null;
+            notes.push('batteryCapacityDeleted');
         }
         if (s.smartmeterModel) {
             p.smartmeter_model = s.smartmeterModel.slice(0, 120);
+        } else if (prev?.smartmeterModel) {
+            p.smartmeter_model = null;
+            notes.push('smartmeterModelDeleted');
         }
     }
 

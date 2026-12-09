@@ -3,7 +3,7 @@
  * and stores the rating the server returns.
  */
 import * as utils from '@iobroker/adapter-core';
-import { buildPayload, type Readings } from './lib/payload';
+import { buildPayload, parseSiteData, type Readings, type SiteData } from './lib/payload';
 import { errorText, type MeasurementResponse, parseResponse } from './lib/response';
 import { parseSettings, type Settings, SLOW_MAX_AGE_MS } from './lib/settings';
 import {
@@ -43,6 +43,9 @@ const NOTE_TEXT: Record<string, string> = {
     forecastWithoutPlantCapacity: 'PV forecast left out because the PV size is not set',
     forecastTooHigh:
         'PV forecast left out because it is above 10 kWh per kWp (the server would reject the measurement)',
+    plantCapacityDeleted: 'PV size deleted on the server because the field is empty now',
+    batteryCapacityDeleted: 'battery capacity deleted on the server because the field is empty now',
+    smartmeterModelDeleted: 'meter model deleted on the server because the field is empty now',
 };
 
 /** Unit of each measurement, for the preview. */
@@ -84,6 +87,8 @@ class OrtsnetzAuslastung extends utils.Adapter {
     private readonly offsetMs = 5_000 + Math.floor(Math.random() * 55_000);
     /** Site data is sent with the first accepted measurement after a start (API.md, "Statische Standortangaben"). */
     private siteSent = false;
+    /** Site data the server has from the last accepted request, null when unknown. */
+    private previousSite: SiteData | null = null;
     private busy = false;
     private lastProblem = '';
 
@@ -125,6 +130,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
         }
 
         await this.readUnits(settings);
+        this.previousSite = parseSiteData((await this.getStateAsync('info.sentSiteData'))?.val);
         await this.subscribeSources(settings);
 
         if (settings.dryRun) {
@@ -388,6 +394,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
                   }
                 : {},
             site: withSite ? settings.site : null,
+            previousSite: this.previousSite,
             plantCapacityKwp: settings.site.plantCapacityKwp,
             integrationVersion: `iobroker-${this.version}`,
         });
@@ -429,7 +436,12 @@ class OrtsnetzAuslastung extends utils.Adapter {
                 return;
             }
             for (const n of result.notes) {
-                this.log.debug(`Measurement: ${NOTE_TEXT[n] ?? n}`);
+                // Deleting site data is a change the user made on purpose and should see; the rest is routine.
+                if (n.endsWith('Deleted')) {
+                    this.log.info(`Measurement: ${NOTE_TEXT[n] ?? n}`);
+                } else {
+                    this.log.debug(`Measurement: ${NOTE_TEXT[n] ?? n}`);
+                }
             }
 
             const body = JSON.stringify(result.payload);
@@ -494,6 +506,10 @@ class OrtsnetzAuslastung extends utils.Adapter {
         }
         await this.storeAnswer(parseResponse(parsed));
         // The site data went with this request (see payloadFor) and is stored on the server now.
+        if (!this.siteSent && this.settings) {
+            this.previousSite = { ...this.settings.site };
+            await this.setState('info.sentSiteData', JSON.stringify(this.previousSite), true);
+        }
         this.siteSent = true;
         await this.setState('info.lastUpload', Date.now(), true);
         await this.setState('info.lastPayload', body, true);

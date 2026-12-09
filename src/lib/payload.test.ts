@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import { buildPayload, type PayloadInput, type Readings } from './payload';
+import { buildPayload, parseSiteData, type PayloadInput, type Readings } from './payload';
 
 const NONE: Readings = {
     voltageL1: null,
@@ -32,6 +32,7 @@ function input(readings: Partial<Readings>, extra: Partial<PayloadInput> = {}): 
         readings: { ...NONE, ...readings },
         stats: {},
         site: null,
+        previousSite: null,
         plantCapacityKwp: null,
         integrationVersion: 'iobroker-0.0.1',
         ...extra,
@@ -141,6 +142,33 @@ describe('buildPayload', () => {
             battery_capacity: 0,
             smartmeter_model: 'Iskra MT 631',
         });
+    });
+
+    it('deletes site data that was sent before and is empty now', () => {
+        const prev = { plantCapacityKwp: 15.2, batteryCapacityKwh: 8.04, smartmeterModel: 'Iskra MT 691' };
+        const site = { plantCapacityKwp: null, batteryCapacityKwh: null, smartmeterModel: '' };
+        const r = buildPayload(input({ voltageL1: 230, pvForecast: 2 }, { site, previousSite: prev }));
+        expect(r.payload).to.include({ plant_capacity_kwp: null, battery_capacity: null, smartmeter_model: null });
+        expect(r.payload).not.to.have.property('pv_forecast_kwh');
+    });
+
+    it('sends no null when nothing was sent before or the site data is not due', () => {
+        const site = { plantCapacityKwp: null, batteryCapacityKwh: null, smartmeterModel: '' };
+        const p1 = buildPayload(input({ voltageL1: 230 }, { site, previousSite: null })).payload!;
+        expect(p1).not.to.have.any.keys('plant_capacity_kwp', 'battery_capacity', 'smartmeter_model');
+        const prev = { plantCapacityKwp: 15.2, batteryCapacityKwh: null, smartmeterModel: '' };
+        const p2 = buildPayload(input({ voltageL1: 230 }, { site: null, previousSite: prev })).payload!;
+        expect(p2).not.to.have.property('plant_capacity_kwp');
+    });
+
+    it('reads stored site data', () => {
+        expect(parseSiteData('{"plantCapacityKwp":15.2,"smartmeterModel":"x"}')).to.deep.equal({
+            plantCapacityKwp: 15.2,
+            batteryCapacityKwh: null,
+            smartmeterModel: 'x',
+        });
+        expect(parseSiteData('')).to.equal(null);
+        expect(parseSiteData('{broken')).to.equal(null);
     });
 
     it('limits the integration version to 32 characters', () => {

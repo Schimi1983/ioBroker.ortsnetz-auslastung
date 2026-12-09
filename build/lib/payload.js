@@ -21,10 +21,26 @@ __export(payload_exports, {
   MAX_BATTERY_CAPACITY_KWH: () => MAX_BATTERY_CAPACITY_KWH,
   MAX_FORECAST_KWH_PER_KWP: () => MAX_FORECAST_KWH_PER_KWP,
   buildPayload: () => buildPayload,
+  parseSiteData: () => parseSiteData,
   round: () => round
 });
 module.exports = __toCommonJS(payload_exports);
 const MAX_FORECAST_KWH_PER_KWP = 10;
+function parseSiteData(json) {
+  if (typeof json !== "string" || !json) {
+    return null;
+  }
+  try {
+    const o = JSON.parse(json);
+    return {
+      plantCapacityKwp: typeof o.plantCapacityKwp === "number" ? o.plantCapacityKwp : null,
+      batteryCapacityKwh: typeof o.batteryCapacityKwh === "number" ? o.batteryCapacityKwh : null,
+      smartmeterModel: typeof o.smartmeterModel === "string" ? o.smartmeterModel : ""
+    };
+  } catch {
+    return null;
+  }
+}
 const MAX_BATTERY_CAPACITY_KWH = 150;
 function round(v, decimals) {
   const f = 10 ** decimals;
@@ -106,14 +122,24 @@ function buildPayload(input) {
   }
   if (input.site) {
     const s = input.site;
+    const prev = input.previousSite;
     if (s.plantCapacityKwp !== null) {
       p.plant_capacity_kwp = round(s.plantCapacityKwp, 3);
+    } else if ((prev == null ? void 0 : prev.plantCapacityKwp) != null) {
+      p.plant_capacity_kwp = null;
+      notes.push("plantCapacityDeleted");
     }
     if (s.batteryCapacityKwh !== null) {
       p.battery_capacity = round(s.batteryCapacityKwh, 3);
+    } else if ((prev == null ? void 0 : prev.batteryCapacityKwh) != null) {
+      p.battery_capacity = null;
+      notes.push("batteryCapacityDeleted");
     }
     if (s.smartmeterModel) {
       p.smartmeter_model = s.smartmeterModel.slice(0, 120);
+    } else if (prev == null ? void 0 : prev.smartmeterModel) {
+      p.smartmeter_model = null;
+      notes.push("smartmeterModelDeleted");
     }
   }
   p.integration_version = input.integrationVersion.slice(0, 32);
@@ -124,6 +150,7 @@ function buildPayload(input) {
   MAX_BATTERY_CAPACITY_KWH,
   MAX_FORECAST_KWH_PER_KWP,
   buildPayload,
+  parseSiteData,
   round
 });
 //# sourceMappingURL=payload.js.map

@@ -74,6 +74,6 @@
     "text_notRunning": "Die Instanz läuft nicht. Bitte zuerst starten (▶ oben) – erst dann funktioniert der Knopf unten.",
     "text_optional": "Alles hier ist freiwillig. Wähle nur, was dein Zähler am Hausanschluss wirklich misst – keine geschätzten oder berechneten Werte.",
     "text_privacy": "Gesendet werden nur der Standort, die Messwerte und die Angaben oben. Keine Zählernummern, Gerätekennungen, Zählerstände oder IP-Adressen. Die öffentliche Karte zeigt Standorte auf etwa 100 m gerundet.",
-    "text_site": "Diese Angaben helfen bei der Einordnung der Messwerte. Sie werden nach jedem Start einmal gesendet und auf dem Server gespeichert; lass ein Feld leer, wenn du es nicht teilen möchtest.",
+    "text_site": "Diese Angaben helfen bei der Einordnung der Messwerte. Sie werden nach jedem Start einmal gesendet und auf dem Server gespeichert; lass ein Feld leer, wenn du es nicht teilen möchtest. Leerst du später ein Feld, wird der Wert auch auf dem Server gelöscht.",
     "text_voltage": "Wähle die Spannung jeder Phase, wie sie am Hausanschluss gemessen wird, z. B. von einem Tibber Pulse, einem Lesekopf am Zähler, einem Shelly 3EM oder dem Zähler deines Wechselrichters. Bei einphasiger Messung wählst du nur eine Phase."
 }

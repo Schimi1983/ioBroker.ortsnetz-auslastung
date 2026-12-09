@@ -20,7 +20,7 @@
     "option_decimals4": "about 10 m (recommended)",
     "option_decimals5": "about 1 m",
     "header_site": "Your system (optional)",
-    "text_site": "These details help to classify the readings. They are sent once after each start and stored on the server; leave a field empty if you don't want to share it.",
+    "text_site": "These details help to classify the readings. They are sent once after each start and stored on the server; leave a field empty if you don't want to share it. If you empty a field later, the value is also deleted on the server.",
     "label_smartmeterModel": "Meter model",
     "help_smartmeterModel": "Make and model of the meter that measures the voltage (not the reading head or adapter), e.g. Iskra MT 631. Choose or type.",
     "label_plantCapacityKwp": "PV size",
