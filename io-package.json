@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ortsnetz-auslastung",
-    "version": "0.3.3",
+    "version": "0.3.4",
     "news": {
+      "0.3.4": {
+        "en": "Request time limit uses AbortSignal instead of a plain timer (adapter checker E5005)",
+        "de": "Zeitlimit für Anfrage nutzt AbortSignal statt Timer (Adapter Checker E5005)",
+        "ru": "Ограничение времени запроса использует AbortSignal вместо обычного таймера (средство проверки адаптера E5005)",
+        "pt": "O limite de requisição usa AbortSignal em vez de um timer (Adapter Checker E5005)",
+        "nl": "De aanvraagtijdslimiet maakt gebruik van AbortSignal in plaats van een gewone timer (adapterchecker E5005)",
+        "fr": "Le délai de demande utilise AbortSignal au lieu d'un timer (Adapter Checker E5005)",
+        "it": "Il limite di tempo per le richieste usa AbortSignal invece di un timer (E5005)",
+        "es": "El límite de tiempo de solicitud usa AbortSignal en lugar de un temporizador normal (comprobador de adaptadores E5005)",
+        "pl": "Limit czasowy żądania wykorzystuje AbortSignal zamiast zwykłego timera (moduł sprawdzania adaptera E5005)",
+        "uk": "Обмеження часу запиту використовує AbortSignal замість звичайного таймера (перевірка адаптера E5005)",
+        "zh-cn": "请求时间限制使用 AbortSignal 而不是普通计时器（适配器检查器 E5005）"
+      },
       "0.3.3": {
         "en": "The instance turns green about one second after the start (quick check whether ortsnetz-auslastung.de answers); the first measurement follows after one minute again, with min/max/avg",
         "de": "Die Instanz wird etwa eine Sekunde nach dem Start grün (kurz prüfen, ob ortsnetz-auslastung.de antwortet); die erste Messung folgt wieder nach einer Minute mit min/max/avg",
