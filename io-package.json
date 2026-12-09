@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ortsnetz-auslastung",
-    "version": "0.0.1",
+    "version": "0.1.0",
     "news": {
+      "0.1.0": {
+        "en": "First version: sends the grid voltage (and optional frequency, currents, grid power, battery state of charge, PV forecast, emergency power) every 5 minutes to ortsnetz-auslastung.de and stores traffic light, storage recommendation and redispatch information.",
+        "de": "Erste Version: Sendet alle 5 Minuten die Netzspannung (und optional Frequenz, Strom, Netzstrom, Akku-Ladezustand, PV-Prognose, Notstrom) an ortsnetz-auslastung.de und speichert Ampel, Speicherempfehlung und Redispatch-Information.",
+        "ru": "Первая версия: каждые 5 минут отправляет напряжение сети (и дополнительную частоту, токи, мощность сети, состояние заряда батареи, прогноз фотоэлектрических систем, аварийное питание) на ortsnetz-auslastung.de и сохраняет светофор, рекомендации по хранению и информацию о повторной отправке.",
+        "pt": "Primeira versão: envia a tensão da rede (e frequência opcional, correntes, energia da rede, estado de carga da bateria, previsão de energia) a cada 5 minutos para ortsnetz-auslastung.de e armazena semáforos, recomendações de armazenamento e reenvio.",
+        "nl": "Eerste versie: stuurt elke 5 minuten de netspanning (en optionele frequentie, stromen, netstroom, laadtoestand van de batterij, PV-voorspelling, noodstroom) naar ortsnetz-auslastung.de en slaat informatie over stoplichten, opslag en herverzending op.",
+        "fr": "Première version : envoie la tension du réseau (et éventuellement la fréquence, les courants, l'état de charge de la batterie, les prévisions PV, l'alimentation de secours) toutes les 5 minutes à ortsnetz-auslastung.de et enregistre les feux de signalisation, les recommandations de stockage et les informations de réexpédition.",
+        "it": "Prima versione: invia la tensione di rete (e frequenza opzionale, correnti, alimentazione di rete, stato di carica della batteria, previsione FV, emergenza) ogni 5 minuti a ortsnetz-auslastung.de e memorizza semafori, consigli di stoccaggio e rispedizione.",
+        "es": "Primera versión: envía la tensión de la red (y la frecuencia, las corrientes, la energía de la red, el estado de carga de la batería, la previsión fotovoltaica y la energía de emergencia) cada 5 minutos a ortsnetz-auslastung.de y almacena la información de semáforo y reenvío.",
+        "pl": "Pierwsza wersja: wysyła napięcie sieci (i opcjonalną częstotliwość, prądy, moc sieci, stan naładowania baterii, prognozę PV, zasilanie awaryjne) co 5 minut do ortsnetz-auslastung.de i przechowuje sygnalizację świetlną, zalecenia dotyczące przechowywania i informacje o ponownym wysyłaniu.",
+        "uk": "Перша версія: надсилає напругу мережі (і додаткову частоту, струми, потужність мережі, стан заряду акумулятора, прогноз фотоелектричної енергії, аварійне живлення) кожні 5 хвилин на ortsnetz-auslastung.de та зберігає світлофор, рекомендації щодо зберігання та інформацію про переадресацію.",
+        "zh-cn": "第一个版本：每 5 分钟向 ortsnetz-auslastung.de 发送一次电网电压（以及可选频率、电流、电网功率、电池充电状态、光伏预测、应急电源），并存储红绿灯、存储推荐和重新调度信息。"
+      },
       "0.0.1": {
         "en": "Initial release",
         "de": "Erste Version",
