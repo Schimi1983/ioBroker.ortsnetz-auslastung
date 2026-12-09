@@ -100,11 +100,15 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Schimi1983) The instance turns green about one second after the start (quick check whether ortsnetz-auslastung.de answers); the first measurement follows after one minute again, with min/max/avg
+
 ### 0.3.2 (2026-12-09)
 
 - (Schimi1983) Donation button in the settings shows the PayPal icon again
 - (Schimi1983) Object names are now available in all admin languages
-- (Schimi1983) The instance turns green a few seconds after the start (quick check whether ortsnetz-auslastung.de answers); the first measurement still follows after one minute
+- (Schimi1983) First measurement is sent 10 seconds after the start (was 60), so the instance turns green sooner
 - (Schimi1983) Lower memory use: the request is sent without the fetch library, answers are limited in size
 - (Schimi1983) CI: macOS only tested with the minimum Node.js version, so a hanging runner no longer blocks the release
 
