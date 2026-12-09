@@ -104,6 +104,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
 
 - (Schimi1983) Errors that escape the regular error handling of the upload timers are logged instead of being left unhandled
 - (Schimi1983) The German manual is registered in io-package.json (`common.docs`) so it also appears on iobroker.net
+- (Schimi1983) Configuration page: the tab bar keeps room for the buttons on small screens (responsive design)
 
 ### 0.3.5 (2026-12-09)
 
