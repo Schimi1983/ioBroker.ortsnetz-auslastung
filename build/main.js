@@ -24,6 +24,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 var utils = __toESM(require("@iobroker/adapter-core"));
 var import_discovery = require("./lib/discovery");
 var import_payload = require("./lib/payload");
+var import_http = require("./lib/http");
 var import_response = require("./lib/response");
 var import_settings = require("./lib/settings");
 var import_sources = require("./lib/sources");
@@ -32,7 +33,7 @@ var import_statistics = require("./lib/statistics");
 var import_timing = require("./lib/timing");
 const API_URL = "https://www.ortsnetz-auslastung.de/v1/measurements";
 const REQUEST_TIMEOUT_MS = 15e3;
-const FIRST_UPLOAD_DELAY_MS = 6e4;
+const FIRST_UPLOAD_DELAY_MS = 1e4;
 const EMERGENCY_DEBOUNCE_MS = 3e3;
 const PROBLEM_TEXT = {
   noVoltageConfigured: 'No voltage data point configured - please select at least one in the settings (tab "Measurements").',
@@ -425,23 +426,23 @@ class OrtsnetzAuslastung extends utils.Adapter {
   async send(body) {
     let res;
     try {
-      res = await fetch(API_URL, {
-        method: "POST",
-        headers: {
+      res = await (0, import_http.postText)(
+        API_URL,
+        body,
+        {
           "Content-Type": "application/json",
           Accept: "application/json",
           "User-Agent": `ioBroker.ortsnetz-auslastung/${this.version}`
         },
-        body,
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
-      });
+        REQUEST_TIMEOUT_MS
+      );
     } catch (e) {
-      const cause = e instanceof Error ? e.name === "TimeoutError" ? "no answer within 15 s" : e.message : String(e);
+      const cause = e instanceof Error ? e.message : String(e);
       await this.setProblem(`ortsnetz-auslastung.de not reachable (${cause}) - trying again in 5 minutes.`);
       await this.setState("info.connection", false, true);
       return;
     }
-    const text = await res.text();
+    const text = res.text;
     if (res.status !== 202 && res.status !== 200) {
       const reason = (0, import_response.errorText)(res.status, text);
       const hint = res.status === 403 ? " The server blocks this location - check latitude/longitude or contact the operator of ortsnetz-auslastung.de." : res.status === 422 ? " The server rejected the values - please check the settings." : "";

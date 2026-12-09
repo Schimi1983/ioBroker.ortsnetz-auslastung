@@ -5,6 +5,7 @@
 import * as utils from '@iobroker/adapter-core';
 import { DISCOVERY_PATTERNS, findVoltageCandidates } from './lib/discovery';
 import { buildPayload, parseSiteData, type Readings, type SiteData } from './lib/payload';
+import { type HttpAnswer, postText } from './lib/http';
 import { errorText, type MeasurementResponse, parseResponse } from './lib/response';
 import { parseSettings, type Settings, SLOW_MAX_AGE_MS } from './lib/settings';
 import {
@@ -22,8 +23,11 @@ import { msUntilNextUpload } from './lib/timing';
 
 const API_URL = 'https://www.ortsnetz-auslastung.de/v1/measurements';
 const REQUEST_TIMEOUT_MS = 15_000;
-/** First upload after start: late enough to collect a few values for min/max/avg. */
-const FIRST_UPLOAD_DELAY_MS = 60_000;
+/**
+ * First upload after start. Short, so the instance does not stay yellow for long after saving the settings;
+ * min/max/avg are left out of this first measurement if fewer than two values arrived (see StatsCollector).
+ */
+const FIRST_UPLOAD_DELAY_MS = 10_000;
 /** Emergency-power changes are sent right away (API.md), debounced against flapping states. */
 const EMERGENCY_DEBOUNCE_MS = 3_000;
 
@@ -466,26 +470,25 @@ class OrtsnetzAuslastung extends utils.Adapter {
      * @param body request body as JSON
      */
     private async send(body: string): Promise<void> {
-        let res: Response;
+        let res: HttpAnswer;
         try {
-            res = await fetch(API_URL, {
-                method: 'POST',
-                headers: {
+            res = await postText(
+                API_URL,
+                body,
+                {
                     'Content-Type': 'application/json',
                     Accept: 'application/json',
                     'User-Agent': `ioBroker.ortsnetz-auslastung/${this.version}`,
                 },
-                body,
-                signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-            });
+                REQUEST_TIMEOUT_MS,
+            );
         } catch (e) {
-            const cause =
-                e instanceof Error ? (e.name === 'TimeoutError' ? 'no answer within 15 s' : e.message) : String(e);
+            const cause = e instanceof Error ? e.message : String(e);
             await this.setProblem(`ortsnetz-auslastung.de not reachable (${cause}) - trying again in 5 minutes.`);
             await this.setState('info.connection', false, true);
             return;
         }
-        const text = await res.text();
+        const text = res.text;
         if (res.status !== 202 && res.status !== 200) {
             const reason = errorText(res.status, text);
             const hint =
