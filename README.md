@@ -96,9 +96,9 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 0.0.1 (2026-12-09)
+### **WORK IN PROGRESS**
 
-- (Schimi1983) Initial release
+- (Schimi1983) First version: sends the grid voltage (and optional frequency, currents, grid power, battery state of charge, PV forecast, emergency power) every 5 minutes to ortsnetz-auslastung.de and stores traffic light, storage recommendation and redispatch information.
 
 ## License
 

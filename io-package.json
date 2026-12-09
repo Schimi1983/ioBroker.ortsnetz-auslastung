@@ -2,21 +2,7 @@
   "common": {
     "name": "ortsnetz-auslastung",
     "version": "0.0.1",
-    "news": {
-      "0.0.1": {
-        "en": "Initial release",
-        "de": "Erste Version",
-        "ru": "Первоначальный выпуск",
-        "pt": "Lançamento inicial",
-        "nl": "Eerste release",
-        "fr": "Version initiale",
-        "it": "Rilascio iniziale",
-        "es": "Lanzamiento inicial",
-        "pl": "Pierwsze wydanie",
-        "uk": "Початковий випуск",
-        "zh-cn": "初次发布"
-      }
-    },
+    "news": {},
     "titleLang": {
       "en": "Local grid load (Ortsnetz-Auslastung)",
       "de": "Ortsnetz-Auslastung",
