@@ -130,6 +130,8 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
 
 - (Schimi1983) Settings: all texts of the new setup page translated into every admin language; note that a single phase is enough.
 
+Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
+
 ## License
 
 MIT License
