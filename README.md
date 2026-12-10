@@ -105,6 +105,15 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.7 (2026-12-10)
+
+- (Schimi1983) Only confirmed values (`ack: true`) are used as measurements; values from scripts must be written with `ack: true`
+- (Schimi1983) Emergency power: voltages measured on backup power no longer reach the statistics, a missing voltage without emergency power is reported as a problem instead of being sent
+- (Schimi1983) An emergency-power change during a running upload is sent right afterwards; stopping the adapter cancels a running upload
+- (Schimi1983) At least 5 minutes between the first and the second measurement after a start
+- (Schimi1983) "Show values" uses the settings shown in the form, unsaved changes included
+- (Schimi1983) The compiled code is no longer stored in git (`common.nogit`)
+
 ### 0.3.6 (2026-12-09)
 
 - (Schimi1983) Errors that escape the regular error handling of the upload timers are logged instead of being left unhandled
