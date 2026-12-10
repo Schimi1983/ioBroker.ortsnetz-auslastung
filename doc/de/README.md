@@ -37,6 +37,8 @@ Das war's. Die erste Messung geht etwa 1 Minute nach dem Start raus, danach alle
 | `info.connection` | die letzte Messung wurde angenommen |
 | `info.lastError` | das letzte Problem in Klartext, leer wenn alles in Ordnung ist |
 
+Ampel, Speicherempfehlung und Redispatch behalten die letzte Antwort des Servers. Ist `info.connection` `false`, können sie veraltet sein – prüfe das in deinen Automationen mit.
+
 ## Fragen und Antworten
 
 **Mein Zähler steht nicht in der Liste der Zählermodelle / ich kenne ihn nicht.**
@@ -47,6 +49,9 @@ Er kennt den Tibber Pulse, Leseköpfe des Smartmeter-Adapters und Shelly 3EM. Be
 
 **Was wird gesendet? (Datenschutz)**
 Der Standort, die Messwerte und – einmal nach jedem Start – Zählermodell, PV-Leistung und Akkukapazität, falls du sie eingetragen hast. Keine Zählernummern, Gerätekennungen, Zählerstände oder IP-Adressen. Die öffentliche Karte zeigt Standorte auf etwa 100 m gerundet. Leerst du später eines dieser Felder, löscht der Adapter den Wert auch auf dem Server.
+
+**Meine Spannung kommt aus einem Skript oder Alias.**
+Der Adapter nimmt nur bestätigte Werte (`ack: true`), so wie Adapter sie schreiben. Im Skript schreibst du den Wert mit `setState(id, wert, true)`.
 
 **Die Instanz bleibt gelb / in `info.lastError` steht etwas.**
 Der Text sagt, was fehlt, z. B. „No current voltage“, wenn der Zähler seit 10 Minuten keine Werte geliefert hat. Der Knopf **Werte anzeigen** zeigt, welcher Wert fehlt.

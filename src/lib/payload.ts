@@ -135,8 +135,9 @@ export function buildPayload(input: PayloadInput): PayloadResult {
     const notes: string[] = [];
     const phases = [r.voltageL1, r.voltageL2, r.voltageL3];
 
-    // API.md: at least one voltage must be valid, unless an explicit emergency-power state is known.
-    if (phases.every(v => v === null) && r.emergencyPower === null) {
+    // API.md: at least one voltage must be valid, unless emergency power is active (then -1 marks the outage).
+    // Without voltage and without active emergency power the meter is broken; that must not look like success.
+    if (phases.every(v => v === null) && r.emergencyPower !== true) {
         return { payload: null, reason: 'noVoltage', notes };
     }
 

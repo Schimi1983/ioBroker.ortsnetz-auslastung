@@ -48,6 +48,8 @@ That's all. The first measurement goes out about 1 minute after the start, then 
 | `info.connection` | the last measurement was accepted |
 | `info.lastError` | the last problem in plain words, empty when all is fine |
 
+The traffic light, the storage recommendation and redispatch keep the last answer of the server. If `info.connection` is `false`, they may be outdated - check it in your automations, too.
+
 ## Questions and answers
 
 **My meter is not in the list of meter models / I don't know it.**
@@ -58,6 +60,9 @@ It knows the Tibber Pulse, reading heads of the smartmeter adapter and Shelly 3E
 
 **What is sent? (privacy)**
 The location, the measured values and - once after each start - meter model, PV size and battery capacity if you entered them. No meter numbers, device IDs, energy counters or IP addresses. The public map shows locations rounded to about 100 m. If you empty one of these fields later, the adapter deletes the value on the server, too.
+
+**My voltage comes from a script or an alias.**
+The adapter only uses confirmed values (`ack: true`), as adapters write them. In a script write the value with `setState(id, value, true)`.
 
 **The instance stays yellow / `info.lastError` shows a message.**
 The text says what is missing, e.g. "No current voltage" when the meter has not delivered values for 10 minutes. The button **Show values** shows which value is missing.

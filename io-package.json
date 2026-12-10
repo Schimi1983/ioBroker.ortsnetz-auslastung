@@ -141,6 +141,7 @@
     "icon": "ortsnetz-auslastung.png",
     "enabled": true,
     "extIcon": "https://raw.githubusercontent.com/Schimi1983/ioBroker.ortsnetz-auslastung/main/admin/ortsnetz-auslastung.png",
+    "nogit": true,
     "readme": "https://github.com/Schimi1983/ioBroker.ortsnetz-auslastung/blob/main/README.md",
     "docs": {
       "en": "README.md",

@@ -76,7 +76,7 @@ const UNIT: Record<SourceKind, string> = {
 interface Reading {
     value: number | boolean | null;
     /** Why the value is missing: not configured, unknown id, too old or out of range. */
-    problem?: 'notFound' | 'tooOld' | 'invalid';
+    problem?: 'notFound' | 'tooOld' | 'invalid' | 'notAcked';
 }
 
 /** Adapter instance: reads the meter values, sends them and stores the answer. */
@@ -97,6 +97,12 @@ class OrtsnetzAuslastung extends utils.Adapter {
     /** Site data the server has from the last accepted request, null when unknown. */
     private previousSite: SiteData | null = null;
     private busy = false;
+    /** An emergency-power change arrived during a running upload and has to be sent afterwards. */
+    private uploadPending = false;
+    /** Set in onUnload: no new uploads or timers after that. */
+    private unloading = false;
+    /** Aborts a running request when the adapter stops. */
+    private readonly abort = new AbortController();
     private lastProblem = '';
 
     /**
@@ -265,7 +271,8 @@ class OrtsnetzAuslastung extends utils.Adapter {
         const emergencyId = settings.sources.emergencyPower;
         if (emergencyId) {
             const st = await this.getForeignStateAsync(emergencyId);
-            this.lastEmergency = toBoolean(st?.val);
+            // Only confirmed values count, see onStateChange.
+            this.lastEmergency = st?.ack ? toBoolean(st.val) : null;
         }
     }
 
@@ -282,13 +289,15 @@ class OrtsnetzAuslastung extends utils.Adapter {
 
     /**
      * Collects values for min/max/avg and reacts to emergency-power changes.
+     * Only confirmed values (ack: true) are measurements; a write with ack: false is a command or not confirmed yet.
+     * Values measured during emergency power are not collected, so backup-power voltages never reach the statistics.
      *
      * @param id state id
      * @param state new state or null when deleted
      */
     private onStateChange(id: string, state: ioBroker.State | null | undefined): void {
         const kinds = this.subscribed.get(id);
-        if (!kinds || !state) {
+        if (!kinds || !state?.ack) {
             return;
         }
         for (const kind of kinds) {
@@ -296,6 +305,8 @@ class OrtsnetzAuslastung extends utils.Adapter {
                 const now = toBoolean(state.val);
                 if (now !== null && now !== this.lastEmergency) {
                     this.lastEmergency = now;
+                    // The values collected so far belong to the other supply; start a new interval.
+                    this.stats.reset();
                     this.log.info(
                         `Emergency power ${now ? 'active' : 'no longer active'} - sending a measurement now.`,
                     );
@@ -310,7 +321,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
                 continue;
             }
             const n = toNumber(state.val);
-            if (n === null) {
+            if (n === null || this.lastEmergency === true) {
                 continue;
             }
             const v = normalize(kind, n, this.factors.get(kind) ?? 1);
@@ -334,6 +345,9 @@ class OrtsnetzAuslastung extends utils.Adapter {
         const st = await this.getForeignStateAsync(id);
         if (!st || st.val === null || st.val === undefined) {
             return { value: null, problem: 'notFound' };
+        }
+        if (!st.ack) {
+            return { value: null, problem: 'notAcked' };
         }
         // The emergency state may be old (it changes rarely); a known value stays valid.
         if (kind === 'emergencyPower') {
@@ -436,17 +450,28 @@ class OrtsnetzAuslastung extends utils.Adapter {
     /** Uploads and schedules the next regular upload. */
     private async uploadAndReschedule(): Promise<void> {
         this.uploadTimer = undefined;
+        const started = Date.now();
         try {
             await this.upload();
         } finally {
-            this.uploadTimer = this.setTimeout(() => this.runUpload(), msUntilNextUpload(Date.now(), this.offsetMs));
+            if (!this.unloading) {
+                this.uploadTimer = this.setTimeout(
+                    () => this.runUpload(),
+                    msUntilNextUpload(Date.now(), this.offsetMs, started),
+                );
+            }
         }
     }
 
     /** Reads the values, sends one measurement and stores the answer. */
     private async upload(): Promise<void> {
         const settings = this.settings;
-        if (!settings || !this.location || this.busy) {
+        if (!settings || !this.location || this.unloading) {
+            return;
+        }
+        if (this.busy) {
+            // Only an emergency-power change can overlap a running upload; send it right after.
+            this.uploadPending = true;
             return;
         }
         this.busy = true;
@@ -486,6 +511,10 @@ class OrtsnetzAuslastung extends utils.Adapter {
             await this.setState('info.connection', false, true);
         } finally {
             this.busy = false;
+            if (this.uploadPending && !this.unloading) {
+                this.uploadPending = false;
+                await this.upload();
+            }
         }
     }
 
@@ -506,8 +535,12 @@ class OrtsnetzAuslastung extends utils.Adapter {
                     'User-Agent': `ioBroker.ortsnetz-auslastung/${this.version}`,
                 },
                 REQUEST_TIMEOUT_MS,
+                this.abort.signal,
             );
         } catch (e) {
+            if (this.unloading) {
+                return;
+            }
             const cause = e instanceof Error ? e.message : String(e);
             await this.setProblem(`ortsnetz-auslastung.de not reachable (${cause}) - trying again in 5 minutes.`);
             await this.setState('info.connection', false, true);
@@ -601,7 +634,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
                 return;
             }
             const message = obj.message as Record<string, unknown> | undefined;
-            // The button sends the settings shown in the form, so unsaved changes can be checked too.
+            // The button sends the settings shown in the form (jsonData in jsonConfig), so unsaved changes can be checked too.
             const settings = message && typeof message === 'object' ? parseSettings(message) : this.settings;
             if (!settings) {
                 this.sendTo(obj.from, obj.command, { error: 'Settings not loaded' }, obj.callback);
@@ -659,9 +692,14 @@ class OrtsnetzAuslastung extends utils.Adapter {
                 text =
                     r.problem === 'tooOld'
                         ? t('too old, not sent', 'zu alt, wird nicht gesendet')
-                        : r.problem === 'notFound'
-                          ? t('no value / data point not found', 'kein Wert / Datenpunkt nicht gefunden')
-                          : t('implausible, not sent', 'unplausibel, wird nicht gesendet');
+                        : r.problem === 'notAcked'
+                          ? t(
+                                'not confirmed (ack: false), not sent',
+                                'nicht bestätigt (ack: false), wird nicht gesendet',
+                            )
+                          : r.problem === 'notFound'
+                            ? t('no value / data point not found', 'kein Wert / Datenpunkt nicht gefunden')
+                            : t('implausible, not sent', 'unplausibel, wird nicht gesendet');
             } else if (typeof r.value === 'boolean') {
                 text = r.value ? t('yes', 'ja') : t('no', 'nein');
             } else {
@@ -688,6 +726,8 @@ class OrtsnetzAuslastung extends utils.Adapter {
      */
     private onUnload(callback: () => void): void {
         try {
+            this.unloading = true;
+            this.abort.abort();
             if (this.uploadTimer) {
                 this.clearTimeout(this.uploadTimer);
             }

@@ -36,24 +36,27 @@ export const MAX_ANSWER_BYTES = 64 * 1024;
  * @param body request body
  * @param headers request headers
  * @param timeoutMs overall time limit for the request including the answer
+ * @param stop optional signal that cancels the request, e.g. when the adapter stops
  */
 export function postText(
     url: string,
     body: string,
     headers: Record<string, string>,
     timeoutMs: number,
+    stop?: AbortSignal,
 ): Promise<HttpAnswer> {
     const client = url.startsWith('http:') ? http : https;
     return new Promise((resolve, reject) => {
         // AbortSignal.timeout() limits the whole request including the answer. Its timer is unref'ed
         // and needs no cleanup when the adapter stops.
-        const signal = AbortSignal.timeout(timeoutMs);
+        const timeout = AbortSignal.timeout(timeoutMs);
+        const signal = stop ? AbortSignal.any([timeout, stop]) : timeout;
         /**
          * Rejects with a TimeoutError when the time limit cut the request off, otherwise with the error itself.
          *
          * @param e error of the request or the answer
          */
-        const fail = (e: Error): void => reject(signal.aborted ? new TimeoutError(timeoutMs) : e);
+        const fail = (e: Error): void => reject(timeout.aborted ? new TimeoutError(timeoutMs) : e);
         const req = client.request(
             url,
             {

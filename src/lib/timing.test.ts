@@ -14,6 +14,15 @@ describe('msUntilNextUpload', () => {
         expect(msUntilNextUpload(t0 + 3 * 60_000, 30_000)).to.equal(INTERVAL_MS - 3 * 60_000 + 30_000);
         expect(msUntilNextUpload(t0 + 30_000, 30_000)).to.equal(INTERVAL_MS);
     });
+
+    it('keeps at least 5 minutes after the previous upload', () => {
+        // First upload 1 minute after a start at 12:01:10, offset 30 s: 12:05:30 would follow after 4:20.
+        const start = t0 + 70_000;
+        expect(msUntilNextUpload(start + 2_000, 30_000, start)).to.equal(4 * 60_000 + 18_000 + INTERVAL_MS);
+        // Regular slot: upload started on time and took 2 s, the next slot follows exactly 5 minutes later.
+        const slot = t0 + 30_000;
+        expect(msUntilNextUpload(slot + 2_000, 30_000, slot)).to.equal(INTERVAL_MS - 2_000);
+    });
 });
 
 describe('StatsCollector', () => {
