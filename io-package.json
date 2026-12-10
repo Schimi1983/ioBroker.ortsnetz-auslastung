@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ortsnetz-auslastung",
-    "version": "0.3.7",
+    "version": "0.3.8",
     "news": {
+      "0.3.8": {
+        "en": "Measurements keep the 5-minute rhythm when a timer fires a little late (no 10-minute gaps)\nAfter emergency power ends, only meter values measured on the grid again are sent\n\"Show values\" uses the unit of the data point selected in the form; uploads are spread over the whole 5 minutes; test mode no longer logs the location",
+        "de": "Messungen bleiben im 5-Minuten-Takt, auch wenn ein Timer etwas zu spät auslöst (keine 10-Minuten-Lücken)\nNach dem Ende des Notstroms werden nur wieder am Netz gemessene Zählerwerte gesendet\n„Werte anzeigen“ nutzt die Einheit des im Formular gewählten Datenpunkts; Uploads verteilen sich über die ganzen 5 Minuten; der Testmodus schreibt den Standort nicht mehr ins Log",
+        "ru": "Измерения сохраняют 5-минутный ритм, даже если таймер срабатывает с небольшой задержкой (без 10-минутных пропусков)\nПосле окончания резервного питания отправляются только значения счётчика, снова измеренные в сети\n«Показать значения» использует единицу точки данных, выбранной в форме; отправки распределяются по всем 5 минутам; тестовый режим больше не пишет местоположение в журнал",
+        "pt": "As medições mantêm o ritmo de 5 minutos mesmo quando um temporizador dispara um pouco tarde (sem intervalos de 10 minutos)\nApós o fim da energia de emergência, só são enviados valores do contador medidos novamente na rede\n\"Mostrar valores\" usa a unidade do ponto de dados escolhido no formulário; os envios distribuem-se pelos 5 minutos; o modo de teste já não regista a localização",
+        "nl": "Metingen houden het ritme van 5 minuten aan, ook als een timer iets te laat afgaat (geen gaten van 10 minuten)\nNa het einde van noodstroom worden alleen meterwaarden verzonden die weer op het net zijn gemeten\n\"Waarden tonen\" gebruikt de eenheid van het in het formulier gekozen datapunt; uploads worden over de hele 5 minuten verdeeld; de testmodus logt de locatie niet meer",
+        "fr": "Les mesures gardent le rythme de 5 minutes même si une minuterie se déclenche un peu en retard (plus de trous de 10 minutes)\nAprès la fin de l’alimentation de secours, seules les valeurs du compteur mesurées à nouveau sur le réseau sont envoyées\n« Afficher les valeurs » utilise l’unité du point de données choisi dans le formulaire ; les envois sont répartis sur les 5 minutes ; le mode test n’écrit plus l’emplacement dans le journal",
+        "it": "Le misurazioni mantengono il ritmo di 5 minuti anche se un timer scatta un po’ in ritardo (niente buchi di 10 minuti)\nDopo la fine dell’alimentazione di emergenza vengono inviati solo valori del contatore misurati di nuovo sulla rete\n\"Mostra valori\" usa l’unità del punto dati scelto nel modulo; gli invii sono distribuiti sui 5 minuti; la modalità di test non scrive più la posizione nel log",
+        "es": "Las mediciones mantienen el ritmo de 5 minutos aunque un temporizador se dispare un poco tarde (sin huecos de 10 minutos)\nTras el fin de la energía de emergencia solo se envían valores del contador medidos de nuevo en la red\n\"Mostrar valores\" usa la unidad del punto de datos elegido en el formulario; los envíos se reparten en los 5 minutos; el modo de prueba ya no registra la ubicación",
+        "pl": "Pomiary zachowują 5-minutowy rytm, nawet gdy timer zadziała nieco za późno (bez 10-minutowych przerw)\nPo zakończeniu zasilania awaryjnego wysyłane są tylko wartości licznika zmierzone ponownie w sieci\n„Pokaż wartości” używa jednostki punktu danych wybranego w formularzu; wysyłki rozkładają się na całe 5 minut; tryb testowy nie zapisuje już lokalizacji w logu",
+        "uk": "Вимірювання зберігають 5-хвилинний ритм, навіть якщо таймер спрацьовує трохи пізніше (без 10-хвилинних пропусків)\nПісля закінчення резервного живлення надсилаються лише значення лічильника, знову виміряні в мережі\n«Показати значення» використовує одиницю точки даних, вибраної у формі; надсилання розподіляються на всі 5 хвилин; тестовий режим більше не пише місцезнаходження в журнал",
+        "zh-cn": "即使定时器稍有延迟，测量仍保持 5 分钟节奏（不再出现 10 分钟间隔）\n应急供电结束后，只发送重新在电网上测得的电表值\n“显示数值”使用表单中所选数据点的单位；上传分布在整个 5 分钟内；测试模式不再将位置写入日志"
+      },
       "0.3.7": {
         "en": "Only confirmed values (ack: true) are used; values from scripts must be written with ack: true\nEmergency power: no backup-power voltages in the statistics, a missing voltage without emergency power is reported as a problem\nStopping the adapter cancels a running upload; at least 5 minutes between the first two measurements; \"Show values\" uses the settings in the form",
         "de": "Es werden nur bestätigte Werte (ack: true) verwendet; Werte aus Skripten müssen mit ack: true geschrieben werden\nNotstrom: keine Notstrom-Spannungen in der Statistik, fehlende Spannung ohne Notstrom wird als Problem gemeldet\nBeim Stoppen wird ein laufender Upload abgebrochen; mindestens 5 Minuten zwischen den ersten beiden Messungen; „Werte anzeigen“ nutzt die Einstellungen im Formular",
@@ -80,19 +93,6 @@
         "pl": "Ustawienia: wszystkie teksty nowej strony konfiguracji przetłumaczone na każdy język administratora; pamiętaj, że wystarczy jedna faza.",
         "uk": "Налаштування: всі тексти нової сторінки налаштування перекладені на кожну мову адміністратора; зауважте, що достатньо однієї фази.",
         "zh-cn": "设置：新设置页面的所有文本已翻译成每种管理员语言；请注意，一个阶段就足够了。"
-      },
-      "0.2.0": {
-        "en": "PV size, battery capacity or meter model emptied in the settings are now deleted on ortsnetz-auslastung.de as well (until now the old value stayed there).",
-        "de": "In den Einstellungen geleerte PV-Größe, Akkukapazität oder Zählermodell werden nun auch auf ortsnetz-auslastung.de gelöscht (bis jetzt dort).",
-        "ru": "Размер фотоаппарата, емкость аккумулятора или модель счетчика, указанные в настройках, теперь также удаляются на ortsnetz-auslastung.de (до сих пор старое значение оставалось там).",
-        "pt": "O tamanho do PV, a capacidade da bateria ou o medidor vazio agora também são excluídos em ortsnetz-auslastung.de (até agora o valor antigo permaneceu lá).",
-        "nl": "Het PV-formaat, de batterijcapaciteit of het metermodel dat in de instellingen is geleegd, worden nu ook verwijderd op ortsnetz-auslastung.de (tot nu toe bleef de oude waarde daar).",
-        "fr": "La taille du PV, la capacité de la batterie ou le modèle de compteur vidé sont désormais supprimés sur ortsnetz-auslastung.de (l'ancienne valeur y est restée).",
-        "it": "Le dimensioni del fotovoltaico, la capacità della batteria o il modello di contatore svuotato ora sono eliminati anche su ortsnetz-auslastung.de",
-        "es": "El tamaño fotovoltaico, la capacidad de la batería o el modelo de contador vacío en los ajustes también se borran en ortsnetz-auslastung.de (hasta ahora, el valor anterior seguía ahí).",
-        "pl": "Rozmiar fotowoltaiczny, pojemność baterii lub model licznika opróżniony w ustawieniach są teraz usuwane również na ortsnetz-auslastung.de (do tej pory pozostawała tam stara wartość).",
-        "uk": "Розмір PV, ємність акумулятора або модель лічильника, спорожнена в налаштуваннях, тепер також видаляються на ortsnetz-auslastung.de (дотепер старе значення залишалося там).",
-        "zh-cn": "现在，在 ortsnetz-auslastung.de 上也删除了设置中清空的光伏大小、电池容量或仪表型号（到目前为止，旧值保持不变）。"
       }
     },
     "titleLang": {

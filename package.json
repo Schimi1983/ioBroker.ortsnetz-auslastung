@@ -1,6 +1,6 @@
 {
   "name": "iobroker.ortsnetz-auslastung",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "description": "Sends the grid voltage measured at your house connection to ortsnetz-auslastung.de and shows the traffic light, storage recommendation and redispatch information it returns",
   "author": {
     "name": "Schimi",

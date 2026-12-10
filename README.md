@@ -105,6 +105,14 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.8 (2026-12-10)
+
+- (Schimi1983) Measurements keep the 5-minute rhythm when a timer fires a little late (no 10-minute gaps)
+- (Schimi1983) After emergency power ends, only meter values measured on the grid again are sent; the adapter waits up to 1 minute for them
+- (Schimi1983) "Show values" uses the unit of the data point selected in the form, unsaved changes included
+- (Schimi1983) Uploads of all users are spread over the whole 5 minutes
+- (Schimi1983) Test mode no longer writes the location to the log
+
 ### 0.3.7 (2026-12-10)
 
 - (Schimi1983) Only confirmed values (`ack: true`) are used as measurements; values from scripts must be written with `ack: true`
