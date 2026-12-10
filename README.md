@@ -44,7 +44,7 @@ That's all. The first measurement goes out about 1 minute after the start, then 
 | `status.overall` | traffic light for your local grid: `green` = normal, `yellow` = warning, `red` = critical |
 | `status.l1` … `status.l3` | the same per phase (`unavailable` = not measured) |
 | `status.storageRecommendation` | `charge` = voltage too high, charging a battery helps; `discharge` = too low, discharging helps; `none` = nothing to do |
-| `redispatch.active` | `true` = grid operators curtailed PV or wind plants within 50 km in the last hour, `false` = none, empty = unknown |
+| `redispatch.active` | `true` = grid operators curtailed several PV or wind plants within 50 km in the last hour (at least 3 plants and 2 measures), `false` = not, empty = unknown |
 | `info.connection` | the last measurement was accepted |
 | `info.lastError` | the last problem in plain words, empty when all is fine |
 

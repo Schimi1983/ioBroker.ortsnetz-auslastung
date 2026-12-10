@@ -43,7 +43,6 @@ describe('buildPayload', () => {
     it('sends nothing without any voltage', () => {
         const r = buildPayload(input({ frequency: 50 }));
         expect(r.payload).to.equal(null);
-        expect(r.reason).to.equal('noVoltage');
     });
 
     it('builds the required fields and rounds the location', () => {
@@ -73,7 +72,6 @@ describe('buildPayload', () => {
     it('sends nothing without voltage when emergency power is not active (broken meter)', () => {
         const r = buildPayload(input({ emergencyPower: false }));
         expect(r.payload).to.equal(null);
-        expect(r.reason).to.equal('noVoltage');
     });
 
     it('adds min/max/avg only for measured phases and keeps min <= avg <= max', () => {

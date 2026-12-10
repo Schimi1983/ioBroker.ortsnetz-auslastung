@@ -22,6 +22,8 @@ describe('msUntilNextUpload', () => {
         // Regular slot: upload started on time and took 2 s, the next slot follows exactly 5 minutes later.
         const slot = t0 + 30_000;
         expect(msUntilNextUpload(slot + 2_000, 30_000, slot)).to.equal(INTERVAL_MS - 2_000);
+        // The adapter passes the planned slot time, so a timer firing 1 ms late keeps the 5-minute rhythm.
+        expect(msUntilNextUpload(slot + 1 + 2_000, 30_000, slot)).to.equal(INTERVAL_MS - 2_001);
     });
 });
 

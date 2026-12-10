@@ -64,8 +64,6 @@ export interface PayloadInput {
 export interface PayloadResult {
     /** Body to send, or null when nothing may be sent. */
     payload: MeasurementPayload | null;
-    /** Why nothing is sent (only with payload null). */
-    reason?: string;
     /** Values left out on purpose, as short notes for the log. */
     notes: string[];
 }
@@ -138,7 +136,7 @@ export function buildPayload(input: PayloadInput): PayloadResult {
     // API.md: at least one voltage must be valid, unless emergency power is active (then -1 marks the outage).
     // Without voltage and without active emergency power the meter is broken; that must not look like success.
     if (phases.every(v => v === null) && r.emergencyPower !== true) {
-        return { payload: null, reason: 'noVoltage', notes };
+        return { payload: null, notes };
     }
 
     const p: MeasurementPayload = {

@@ -33,7 +33,7 @@ Das war's. Die erste Messung geht etwa 1 Minute nach dem Start raus, danach alle
 | `status.overall` | Ampel für dein Ortsnetz: `green` = normal, `yellow` = Warnung, `red` = kritisch |
 | `status.l1` … `status.l3` | dasselbe je Phase (`unavailable` = nicht gemessen) |
 | `status.storageRecommendation` | `charge` = Spannung zu hoch, Laden eines Akkus hilft; `discharge` = zu niedrig, Entladen hilft; `none` = nichts zu tun |
-| `redispatch.active` | `true` = Netzbetreiber haben in der letzten Stunde PV- oder Windanlagen im Umkreis von 50 km abgeregelt, `false` = nein, leer = unbekannt |
+| `redispatch.active` | `true` = Netzbetreiber haben in der letzten Stunde mehrere PV- oder Windanlagen im Umkreis von 50 km abgeregelt (mindestens 3 Anlagen und 2 Maßnahmen), `false` = nein, leer = unbekannt |
 | `info.connection` | die letzte Messung wurde angenommen |
 | `info.lastError` | das letzte Problem in Klartext, leer wenn alles in Ordnung ist |
 

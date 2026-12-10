@@ -19,7 +19,7 @@ import {
 } from './lib/sources';
 import { CHANNELS, OWN_STATES } from './lib/states';
 import { StatsCollector } from './lib/statistics';
-import { msUntilNextUpload } from './lib/timing';
+import { INTERVAL_MS, msUntilNextUpload } from './lib/timing';
 
 const API_URL = 'https://www.ortsnetz-auslastung.de/v1/measurements';
 const REQUEST_TIMEOUT_MS = 15_000;
@@ -32,6 +32,8 @@ const FIRST_UPLOAD_DELAY_MS = 60_000;
 const SITE_URL = 'https://www.ortsnetz-auslastung.de/';
 /** Emergency-power changes are sent right away (API.md), debounced against flapping states. */
 const EMERGENCY_DEBOUNCE_MS = 3_000;
+/** After emergency power ends, how long to wait for the meter to report a voltage measured on the grid again. */
+const EMERGENCY_END_WAIT_MS = 60_000;
 
 /** Messages for configuration problems, by key from {@link parseSettings}. */
 const PROBLEM_TEXT: Record<string, string> = {
@@ -90,8 +92,12 @@ class OrtsnetzAuslastung extends utils.Adapter {
     private uploadTimer: ioBroker.Timeout | undefined = undefined;
     private emergencyTimer: ioBroker.Timeout | undefined = undefined;
     private lastEmergency: boolean | null = null;
-    /** Offset after each full 5 minutes, chosen once per start. */
-    private readonly offsetMs = 5_000 + Math.floor(Math.random() * 55_000);
+    /** Time of the last emergency-power change; values measured before it belong to the other supply. */
+    private emergencyChangedAt = 0;
+    /** Offset after each full 5 minutes, chosen once per start and spread over the whole interval. */
+    private readonly offsetMs = 5_000 + Math.floor(Math.random() * (INTERVAL_MS - 10_000));
+    /** Time the pending regular upload is planned for; a late timer must not shift the schedule. */
+    private plannedAt = 0;
     /** Site data is sent with the first accepted measurement after a start (API.md, "Statische Standortangaben"). */
     private siteSent = false;
     /** Site data the server has from the last accepted request, null when unknown. */
@@ -152,6 +158,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
         this.log.info(
             `Sending ${this.describeSources(settings)} every 5 minutes to ortsnetz-auslastung.de (first measurement in about 1 minute).`,
         );
+        this.plannedAt = Date.now() + FIRST_UPLOAD_DELAY_MS;
         this.uploadTimer = this.setTimeout(() => this.runUpload(), FIRST_UPLOAD_DELAY_MS);
         // Green right away when the server answers; the first measurement then confirms or corrects it.
         // In test mode nothing is sent, so the instance stays yellow on purpose.
@@ -305,6 +312,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
                 const now = toBoolean(state.val);
                 if (now !== null && now !== this.lastEmergency) {
                     this.lastEmergency = now;
+                    this.emergencyChangedAt = Date.now();
                     // The values collected so far belong to the other supply; start a new interval.
                     this.stats.reset();
                     this.log.info(
@@ -336,8 +344,9 @@ class OrtsnetzAuslastung extends utils.Adapter {
      *
      * @param settings checked settings
      * @param kind measurement
+     * @param factor unit factor to use instead of the one read at start (preview of unsaved settings)
      */
-    private async readOne(settings: Settings, kind: SourceKind): Promise<Reading> {
+    private async readOne(settings: Settings, kind: SourceKind, factor?: number): Promise<Reading> {
         const id = settings.sources[kind];
         if (!id) {
             return { value: null };
@@ -354,15 +363,17 @@ class OrtsnetzAuslastung extends utils.Adapter {
             const b = toBoolean(st.val);
             return b === null ? { value: null, problem: 'invalid' } : { value: b };
         }
-        const maxAge = kind === 'batterySoc' || kind === 'pvForecast' ? SLOW_MAX_AGE_MS : settings.maxAgeMs;
-        if (Date.now() - st.ts > maxAge) {
+        const slow = kind === 'batterySoc' || kind === 'pvForecast';
+        const maxAge = slow ? SLOW_MAX_AGE_MS : settings.maxAgeMs;
+        // Meter values from before the last emergency-power change were measured on the other supply.
+        if (Date.now() - st.ts > maxAge || (!slow && st.ts < this.emergencyChangedAt)) {
             return { value: null, problem: 'tooOld' };
         }
         const n = toNumber(st.val);
         if (n === null) {
             return { value: null, problem: 'invalid' };
         }
-        let v = normalize(kind, n, this.factors.get(kind) ?? 1);
+        let v = normalize(kind, n, factor ?? this.factors.get(kind) ?? 1);
         if (v !== null && kind === 'gridPower' && settings.gridPowerInvert) {
             v = -v;
         }
@@ -438,6 +449,17 @@ class OrtsnetzAuslastung extends utils.Adapter {
         this.uploadAndReschedule().catch(e => this.logUnexpected(e));
     }
 
+    /** Sends the measurement after an emergency-power change again in 5 s (see upload). */
+    private retryEmergencyUpload(): void {
+        if (this.emergencyTimer) {
+            this.clearTimeout(this.emergencyTimer);
+        }
+        this.emergencyTimer = this.setTimeout(() => {
+            this.emergencyTimer = undefined;
+            this.upload().catch(e => this.logUnexpected(e));
+        }, 5_000);
+    }
+
     /**
      * Logs an error that escaped the regular error handling (e.g. a state write while the adapter stops).
      *
@@ -450,15 +472,15 @@ class OrtsnetzAuslastung extends utils.Adapter {
     /** Uploads and schedules the next regular upload. */
     private async uploadAndReschedule(): Promise<void> {
         this.uploadTimer = undefined;
-        const started = Date.now();
+        // The planned time, not the actual one: a timer firing a few ms late must not skip the next slot.
+        const started = this.plannedAt || Date.now();
         try {
             await this.upload();
         } finally {
             if (!this.unloading) {
-                this.uploadTimer = this.setTimeout(
-                    () => this.runUpload(),
-                    msUntilNextUpload(Date.now(), this.offsetMs, started),
-                );
+                const ms = msUntilNextUpload(Date.now(), this.offsetMs, started);
+                this.plannedAt = Date.now() + ms;
+                this.uploadTimer = this.setTimeout(() => this.runUpload(), ms);
             }
         }
     }
@@ -482,6 +504,12 @@ class OrtsnetzAuslastung extends utils.Adapter {
             this.stats.reset();
 
             if (!result.payload) {
+                // Right after emergency power ends the meter may not have reported a grid voltage yet; try again shortly.
+                if (this.lastEmergency === false && Date.now() - this.emergencyChangedAt < EMERGENCY_END_WAIT_MS) {
+                    this.log.debug('No voltage measured on the grid yet after emergency power - trying again in 5 s.');
+                    this.retryEmergencyUpload();
+                    return;
+                }
                 const missing = (['voltageL1', 'voltageL2', 'voltageL3'] as const)
                     .filter(k => settings.sources[k])
                     .map(k => `${k.slice(-2)}: ${readings[k].problem ?? 'missing'}`)
@@ -501,7 +529,9 @@ class OrtsnetzAuslastung extends utils.Adapter {
 
             const body = JSON.stringify(result.payload);
             if (settings.dryRun) {
-                this.log.info(`Test mode, not sent: ${body}`);
+                // The location stays out of the log, logs are often shared in forums.
+                const { latitude: _lat, longitude: _lon, ...shown } = result.payload;
+                this.log.info(`Test mode, not sent (location left out here): ${JSON.stringify(shown)}`);
                 await this.setState('info.lastPayload', body, true);
                 return;
             }
@@ -682,11 +712,10 @@ class OrtsnetzAuslastung extends utils.Adapter {
             if (!id) {
                 continue;
             }
-            if (!this.factors.has(kind)) {
-                const o = await this.getForeignObjectAsync(id);
-                this.factors.set(kind, unitFactor(kind, (o?.common as ioBroker.StateCommon | undefined)?.unit));
-            }
-            const r = await this.readOne(settings, kind);
+            // Read the unit of the data point in the form each time: it may differ from the saved one.
+            const o = await this.getForeignObjectAsync(id);
+            const factor = unitFactor(kind, (o?.common as ioBroker.StateCommon | undefined)?.unit);
+            const r = await this.readOne(settings, kind, factor);
             let text: string;
             if (r.value === null) {
                 text =
