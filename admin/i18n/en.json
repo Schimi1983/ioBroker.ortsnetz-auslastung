@@ -80,5 +80,7 @@
     "text_advanced": "Only needed if you want to send more values or change something. Without changes the adapter works as it is.",
     "text_location2": "By default the location from the ioBroker system settings is used.",
     "help_frequency2": "in Hz, optional. Only select it if it is shown with two decimals (e.g. 50.01 Hz) - many electricity meters only report 49.9 / 50.0 Hz, that is too coarse.",
-    "header_sending": "Sending"
+    "header_sending": "Sending",
+    "label_publishEnergyData": "Show battery and grid data publicly at my measuring point",
+    "help_publishEnergyData": "Battery capacity, battery state of charge and grid power (drawing/feeding in) become visible to everyone at your point on the map (last 24 hours). Switching off hides the previous history, too. Off by default."
 }

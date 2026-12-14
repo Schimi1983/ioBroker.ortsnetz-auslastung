@@ -80,5 +80,7 @@
     "text_advanced": "Serve solo se vuoi inviare più valori o modificare qualcosa. Senza modifiche l'adattatore funziona così com'è.",
     "text_location2": "Per impostazione predefinita si usa la posizione delle impostazioni di sistema di ioBroker.",
     "help_frequency2": "in Hz, facoltativa. Selezionala solo se viene mostrata con due decimali (ad es. 50,01 Hz): molti contatori indicano solo 49,9 / 50,0 Hz, troppo poco preciso.",
-    "header_sending": "Invio"
+    "header_sending": "Invio",
+    "label_publishEnergyData": "Mostra pubblicamente i dati della batteria e della rete nel mio punto di misura",
+    "help_publishEnergyData": "Capacità della batteria, stato di carica e potenza di rete (prelievo/immissione) diventano visibili a tutti nel tuo punto sulla mappa (ultime 24 ore). Disattivando si nasconde anche lo storico precedente. Disattivato per impostazione predefinita."
 }

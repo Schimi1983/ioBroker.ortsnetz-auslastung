@@ -440,6 +440,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
             site: withSite ? settings.site : null,
             previousSite: this.previousSite,
             plantCapacityKwp: settings.site.plantCapacityKwp,
+            publishEnergyData: settings.publishEnergyData,
             integrationVersion: `iobroker-${this.version}`,
         });
     }

@@ -57,6 +57,12 @@ export interface PayloadInput {
     previousSite: SiteData | null;
     /** Configured PV size, needed to check the forecast limit even when the site data is not sent. */
     plantCapacityKwp: number | null;
+    /**
+     * Show battery capacity, state of charge and grid power publicly at the measuring point (API.md,
+     * "Optionale Veröffentlichung von Batterie- und Netzdaten"). Sent with every request: true keeps the
+     * consent for this measurement, false revokes it (a no-op when it was never given).
+     */
+    publishEnergyData?: boolean;
     integrationVersion: string;
 }
 
@@ -228,6 +234,7 @@ export function buildPayload(input: PayloadInput): PayloadResult {
         }
     }
 
+    p.publish_energy_data = input.publishEnergyData === true;
     p.integration_version = input.integrationVersion.slice(0, 32);
     return { payload: p, notes };
 }

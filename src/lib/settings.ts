@@ -15,6 +15,8 @@ export interface Settings {
     sources: Partial<Record<SourceKind, string>>;
     gridPowerInvert: boolean;
     sendStatistics: boolean;
+    /** Show battery and grid data publicly at the measuring point (opt-in). */
+    publishEnergyData: boolean;
     /** Values older than this count as not measured (voltage, frequency, currents, power). */
     maxAgeMs: number;
     dryRun: boolean;
@@ -103,6 +105,7 @@ export function parseSettings(raw: Record<string, unknown>): Settings {
         sources,
         gridPowerInvert: raw.gridPowerInvert === true,
         sendStatistics: raw.sendStatistics !== false,
+        publishEnergyData: raw.publishEnergyData === true,
         maxAgeMs,
         dryRun: raw.dryRun === true,
         problems,
