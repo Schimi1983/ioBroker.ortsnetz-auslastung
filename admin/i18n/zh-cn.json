@@ -80,5 +80,7 @@
     "text_advanced": "仅在您想发送更多数值或调整设置时需要。不做更改，适配器也能正常工作。",
     "text_location2": "默认使用 ioBroker 系统设置中的位置。",
     "help_frequency2": "单位 Hz，可选。仅当显示两位小数时选择（例如 50.01 Hz）——许多电表只报告 49.9 / 50.0 Hz，精度不够。",
-    "header_sending": "发送"
+    "header_sending": "发送",
+    "label_publishEnergyData": "在我的测量点公开显示电池和电网数据",
+    "help_publishEnergyData": "电池容量、电池电量和电网功率（取电/馈电）将在地图上您的测量点对所有人可见（最近 24 小时）。关闭后也会隐藏之前的历史记录。默认关闭。"
 }

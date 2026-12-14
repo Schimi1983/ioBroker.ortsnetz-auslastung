@@ -49,6 +49,7 @@ Er kennt den Tibber Pulse, Leseköpfe des Smartmeter-Adapters und Shelly 3EM. Be
 
 **Was wird gesendet? (Datenschutz)**
 Der Standort, die Messwerte und – einmal nach jedem Start – Zählermodell, PV-Leistung und Akkukapazität, falls du sie eingetragen hast. Keine Zählernummern, Gerätekennungen, Zählerstände oder IP-Adressen. Die öffentliche Karte zeigt Standorte auf etwa 100 m gerundet. Leerst du später eines dieser Felder, löscht der Adapter den Wert auch auf dem Server.
+Akkukapazität, Ladestand und Netzleistung erscheinen nur dann öffentlich an deinem Punkt auf der Karte, wenn du **Akku- und Netzdaten öffentlich zeigen** einschaltest (Reiter **Für Fortgeschrittene**, standardmäßig aus). Ausschalten blendet auch den bisherigen Verlauf aus.
 
 **Meine Spannung kommt aus einem Skript oder Alias.**
 Der Adapter nimmt nur bestätigte Werte (`ack: true`), so wie Adapter sie schreiben. Im Skript schreibst du den Wert mit `setState(id, wert, true)`.
@@ -75,7 +76,7 @@ Alles auf dem Reiter **Für Fortgeschrittene** ist freiwillig:
 
 Übliche Einheiten rechnet der Adapter selbst um (kW → W, mA → A, % → Leistungsfaktor, Wh → kWh). Den Wert `-1`, den z. B. der Tibber Pulse für eine Phase meldet, die er nicht bekommt, wertet er als „nicht gemessen“.
 
-- **Senden:** Minimum/Maximum/Mittelwert von Spannung und Frequenz zwischen zwei Übertragungen (zeigt kurze Einbrüche und Spitzen), maximales Alter der Werte (Standard 10 Minuten; Ladestand und PV-Prognose dürfen 24 Stunden alt sein) und ein Testbetrieb, der nur ins Log schreibt.
+- **Senden:** Minimum/Maximum/Mittelwert von Spannung und Frequenz zwischen zwei Übertragungen (zeigt kurze Einbrüche und Spitzen), ob Akku- und Netzdaten öffentlich an deinem Punkt auf der Karte erscheinen (standardmäßig aus), maximales Alter der Werte (Standard 10 Minuten; Ladestand und PV-Prognose dürfen 24 Stunden alt sein) und ein Testbetrieb, der nur ins Log schreibt.
 
 Weitere Datenpunkte: Redispatch-Details (`redispatch.affectedUnits`, `redispatch.activeMeasures`, `redispatch.dataUpdated`), `info.lastUpload` (Zeit der letzten angenommenen Messung), `info.lastPayload` (zuletzt gesendete Daten), `info.sentSiteData` (auf dem Server gespeicherte Anlagendaten).
 

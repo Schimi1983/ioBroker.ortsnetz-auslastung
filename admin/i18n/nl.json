@@ -80,5 +80,7 @@
     "text_advanced": "Alleen nodig als je meer waarden wilt versturen of iets wilt aanpassen. Zonder wijzigingen werkt de adapter zoals hij is.",
     "text_location2": "Standaard wordt de locatie uit de ioBroker-systeeminstellingen gebruikt.",
     "help_frequency2": "in Hz, optioneel. Alleen kiezen als ze met twee decimalen wordt getoond (bijv. 50,01 Hz) – veel elektriciteitsmeters melden alleen 49,9 / 50,0 Hz, dat is te grof.",
-    "header_sending": "Versturen"
+    "header_sending": "Versturen",
+    "label_publishEnergyData": "Accu- en netgegevens openbaar tonen op mijn meetpunt",
+    "help_publishEnergyData": "Accucapaciteit, laadtoestand en netvermogen (afname/teruglevering) worden voor iedereen zichtbaar op uw punt op de kaart (laatste 24 uur). Uitschakelen verbergt ook de eerdere geschiedenis. Standaard uit."
 }

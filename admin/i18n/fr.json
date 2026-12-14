@@ -80,5 +80,7 @@
     "text_advanced": "Nécessaire uniquement si vous voulez envoyer plus de valeurs ou modifier quelque chose. Sans modification, l'adaptateur fonctionne tel quel.",
     "text_location2": "Par défaut, l'emplacement des paramètres système d'ioBroker est utilisé.",
     "help_frequency2": "en Hz, facultatif. À choisir seulement si elle s'affiche avec deux décimales (p. ex. 50,01 Hz) – beaucoup de compteurs n'indiquent que 49,9 / 50,0 Hz, c'est trop grossier.",
-    "header_sending": "Envoi"
+    "header_sending": "Envoi",
+    "label_publishEnergyData": "Afficher publiquement les données de batterie et de réseau à mon point de mesure",
+    "help_publishEnergyData": "La capacité de la batterie, son état de charge et la puissance réseau (soutirage/injection) deviennent visibles par tous à votre point sur la carte (24 dernières heures). La désactivation masque aussi l’historique précédent. Désactivé par défaut."
 }

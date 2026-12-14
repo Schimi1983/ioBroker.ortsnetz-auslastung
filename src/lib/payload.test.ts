@@ -58,6 +58,12 @@ describe('buildPayload', () => {
         });
     });
 
+    it('sends the consent for public energy data with every measurement, off by default', () => {
+        expect(buildPayload(input({ voltageL1: 230 })).payload!.publish_energy_data).to.equal(false);
+        const p = buildPayload(input({ voltageL1: 230 }, { publishEnergyData: true })).payload!;
+        expect(p.publish_energy_data).to.equal(true);
+    });
+
     it('marks missing phases with -1 (single-phase measurement)', () => {
         const p = buildPayload(input({ voltageL2: 231 })).payload!;
         expect([p.l1_v, p.l2_v, p.l3_v]).to.deep.equal([-1, 231, -1]);

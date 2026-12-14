@@ -80,5 +80,7 @@
     "text_advanced": "Potrzebne tylko, jeśli chcesz wysyłać więcej wartości lub coś zmienić. Bez zmian adapter działa tak, jak jest.",
     "text_location2": "Domyślnie używana jest lokalizacja z ustawień systemowych ioBroker.",
     "help_frequency2": "w Hz, opcjonalnie. Wybierz tylko, jeśli jest wyświetlana z dwoma miejscami po przecinku (np. 50,01 Hz) – wiele liczników podaje tylko 49,9 / 50,0 Hz, to zbyt mało dokładne.",
-    "header_sending": "Wysyłanie"
+    "header_sending": "Wysyłanie",
+    "label_publishEnergyData": "Pokazuj publicznie dane akumulatora i sieci w moim punkcie pomiarowym",
+    "help_publishEnergyData": "Pojemność akumulatora, stan naładowania i moc sieci (pobór/oddawanie) stają się widoczne dla wszystkich w Twoim punkcie na mapie (ostatnie 24 godziny). Wyłączenie ukrywa także wcześniejszą historię. Domyślnie wyłączone."
 }

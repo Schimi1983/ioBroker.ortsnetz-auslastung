@@ -626,6 +626,17 @@
                     "help": "help_sendStatistics",
                     "newLine": true
                 },
+                "publishEnergyData": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "checkbox",
+                    "label": "label_publishEnergyData",
+                    "help": "help_publishEnergyData",
+                    "newLine": true
+                },
                 "maxAgeMin": {
                     "xs": 12,
                     "sm": 12,
