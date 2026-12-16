@@ -1,5 +1,8 @@
 # ioBroker.ortsnetz-auslastung – Anleitung
 
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Spenden-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
 [ortsnetz-auslastung.de](https://www.ortsnetz-auslastung.de/) sammelt Spannungsmessungen, die Menschen freiwillig von ihrem Hausanschluss teilen (Deutschland, Österreich, Schweiz), und zeigt auf einer Karte, wie stark die Ortsnetze ausgelastet sind. Dieser Adapter nimmt die Spannung, die dein Zähler in ioBroker schon misst, und sendet sie alle 5 Minuten dorthin. Zurück bekommst du:
 
 - eine **Ampel** je Phase und gesamt (grün = normal, gelb = Warnung, rot = kritisch),

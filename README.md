@@ -9,6 +9,9 @@
 
 **Tests:** ![Test and Release](https://github.com/Schimi1983/ioBroker.ortsnetz-auslastung/workflows/Test%20and%20Release/badge.svg)
 
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
 **🇩🇪 German manual: [doc/de/README.md](doc/de/README.md)**
 
 [ortsnetz-auslastung.de](https://www.ortsnetz-auslastung.de/) collects voltage readings that people share voluntarily from their house connections (Germany, Austria, Switzerland) and shows on a map how loaded the local grids are. This adapter takes the voltage your meter already measures in ioBroker and sends it there every 5 minutes. In return you get:
