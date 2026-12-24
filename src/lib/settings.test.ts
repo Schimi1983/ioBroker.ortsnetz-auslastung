@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import assert from 'node:assert/strict';
 import { native } from '../../io-package.json';
 import { parseSettings } from './settings';
 
@@ -7,17 +7,20 @@ const base = (): Record<string, unknown> => ({ ...native });
 describe('parseSettings', () => {
     it('reports a missing voltage with the defaults', () => {
         const s = parseSettings(base());
-        expect(s.problems.map(p => p.key)).to.deep.equal(['noVoltageConfigured']);
-        expect(s.useSystemLocation).to.equal(true);
-        expect(s.coordinateDecimals).to.equal(4);
-        expect(s.maxAgeMs).to.equal(600_000);
-        expect(s.sendStatistics).to.equal(true);
+        assert.deepEqual(
+            s.problems.map(p => p.key),
+            ['noVoltageConfigured'],
+        );
+        assert.equal(s.useSystemLocation, true);
+        assert.equal(s.coordinateDecimals, 4);
+        assert.equal(s.maxAgeMs, 600_000);
+        assert.equal(s.sendStatistics, true);
     });
 
     it('collects the configured data points', () => {
         const s = parseSettings({ ...base(), voltageL1: ' tibberlink.0.LocalPulse.0.Voltage_L1 ', frequency: 'x.0.f' });
-        expect(s.sources).to.deep.equal({ voltageL1: 'tibberlink.0.LocalPulse.0.Voltage_L1', frequency: 'x.0.f' });
-        expect(s.problems).to.deep.equal([]);
+        assert.deepEqual(s.sources, { voltageL1: 'tibberlink.0.LocalPulse.0.Voltage_L1', frequency: 'x.0.f' });
+        assert.deepEqual(s.problems, []);
     });
 
     it('checks an own location', () => {
@@ -28,8 +31,11 @@ describe('parseSettings', () => {
             latitude: 95,
             longitude: '6,4',
         });
-        expect(s.problems.map(p => p.key)).to.deep.equal(['badLatitude']);
-        expect(s.longitude).to.equal(6.4);
+        assert.deepEqual(
+            s.problems.map(p => p.key),
+            ['badLatitude'],
+        );
+        assert.equal(s.longitude, 6.4);
     });
 
     it('checks PV size and battery capacity', () => {
@@ -40,23 +46,22 @@ describe('parseSettings', () => {
             batteryCapacityKwh: 200,
             pvForecast: 'pvforecast.0.summary.energy.today',
         });
-        expect(s.problems.map(p => p.key)).to.deep.equal([
-            'badPlantCapacity',
-            'badBatteryCapacity',
-            'forecastNeedsPlantCapacity',
-        ]);
-        expect(s.site.plantCapacityKwp).to.equal(null);
-        expect(s.site.batteryCapacityKwh).to.equal(null);
+        assert.deepEqual(
+            s.problems.map(p => p.key),
+            ['badPlantCapacity', 'badBatteryCapacity', 'forecastNeedsPlantCapacity'],
+        );
+        assert.equal(s.site.plantCapacityKwp, null);
+        assert.equal(s.site.batteryCapacityKwh, null);
     });
 
     it('keeps a battery capacity of 0 (valid for the API)', () => {
-        expect(parseSettings({ ...base(), batteryCapacityKwh: 0 }).site.batteryCapacityKwh).to.equal(0);
-        expect(parseSettings({ ...base(), batteryCapacityKwh: '' }).site.batteryCapacityKwh).to.equal(null);
+        assert.equal(parseSettings({ ...base(), batteryCapacityKwh: 0 }).site.batteryCapacityKwh, 0);
+        assert.equal(parseSettings({ ...base(), batteryCapacityKwh: '' }).site.batteryCapacityKwh, null);
     });
 
     it('falls back to sane values', () => {
         const s = parseSettings({ ...base(), coordinateDecimals: 7, maxAgeMin: 0 });
-        expect(s.coordinateDecimals).to.equal(4);
-        expect(s.maxAgeMs).to.equal(600_000);
+        assert.equal(s.coordinateDecimals, 4);
+        assert.equal(s.maxAgeMs, 600_000);
     });
 });
