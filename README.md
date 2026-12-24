@@ -109,6 +109,10 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Schimi1983) A data point typed with a dot at the end no longer makes the instance restart again and again
+
 ### 0.4.0 (2026-12-14)
 
 - (Schimi1983) New option (Advanced, off by default): show battery and grid data publicly at your measuring point on the map (`publish_energy_data`, sent with every measurement)

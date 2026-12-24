@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import assert from 'node:assert/strict';
 import * as http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { checkReachable, MAX_ANSWER_BYTES, postText } from './http';
@@ -37,14 +37,14 @@ describe('postText', () => {
 
     it('sends the body and returns status and text', async () => {
         const res = await postText(`${url}/v1`, '{"a":1}', { 'Content-Type': 'application/json' }, 2000);
-        expect(received).to.equal('{"a":1}');
-        expect(res.status).to.equal(202);
-        expect(res.text).to.contain('green');
+        assert.equal(received, '{"a":1}');
+        assert.equal(res.status, 202);
+        assert.ok(res.text.includes('green'));
     });
 
     it('cuts off very large answers', async () => {
         const res = await postText(`${url}/big`, '', {}, 2000);
-        expect(res.text.length).to.equal(MAX_ANSWER_BYTES);
+        assert.equal(res.text.length, MAX_ANSWER_BYTES);
     });
 
     it('fails with a timeout when the server does not answer', async () => {
@@ -54,8 +54,8 @@ describe('postText', () => {
         } catch (e) {
             error = e;
         }
-        expect(error).to.be.instanceOf(Error);
-        expect((error as Error).name).to.equal('TimeoutError');
+        assert.ok(error instanceof Error);
+        assert.equal(error.name, 'TimeoutError');
     });
 });
 
@@ -64,11 +64,11 @@ describe('checkReachable', () => {
         const server = http.createServer((_req, res) => res.end());
         await new Promise<void>(r => server.listen(0, '127.0.0.1', r));
         const port = (server.address() as AddressInfo).port;
-        expect(await checkReachable(`http://127.0.0.1:${port}/`, 2000)).to.equal(null);
+        assert.equal(await checkReachable(`http://127.0.0.1:${port}/`, 2000), null);
         server.close();
     });
 
     it('returns the reason when nothing answers', async () => {
-        expect(await checkReachable('http://127.0.0.1:1/', 2000)).to.be.a('string');
+        assert.equal(typeof (await checkReachable('http://127.0.0.1:1/', 2000)), 'string');
     });
 });
