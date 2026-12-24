@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ortsnetz-auslastung",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "news": {
+      "0.4.1": {
+        "en": "A data point typed with a dot at the end no longer makes the instance restart again and again",
+        "de": "Ein Datenpunkt, der mit einem Punkt am Ende eingetippt wurde, führt nicht mehr dazu, dass die Instanz immer wieder neu startet",
+        "ru": "Точка данных, введённая с точкой в конце, больше не приводит к постоянным перезапускам экземпляра",
+        "pt": "Um ponto de dados escrito com um ponto no final já não faz a instância reiniciar repetidamente",
+        "nl": "Een datapunt dat met een punt aan het einde is ingetypt, zorgt er niet meer voor dat de instantie steeds opnieuw start",
+        "fr": "Un point de données saisi avec un point à la fin ne fait plus redémarrer l'instance en boucle",
+        "it": "Un punto dati digitato con un punto alla fine non fa più riavviare di continuo l'istanza",
+        "es": "Un punto de datos escrito con un punto al final ya no hace que la instancia se reinicie una y otra vez",
+        "pl": "Punkt danych wpisany z kropką na końcu nie powoduje już ciągłego ponownego uruchamiania instancji",
+        "uk": "Точка даних, введена з крапкою в кінці, більше не призводить до постійних перезапусків екземпляра",
+        "zh-cn": "输入的数据点末尾带有点号时，不再导致实例反复重启"
+      },
       "0.4.0": {
         "en": "New option (Advanced, off by default): show battery and grid data publicly at your measuring point on the map",
         "de": "Neue Option (Erweitert, standardmäßig aus): Akku- und Netzdaten öffentlich an deinem Messpunkt auf der Karte zeigen",
@@ -80,19 +93,6 @@
         "pl": "Limit czasowy żądania wykorzystuje AbortSignal zamiast zwykłego timera (moduł sprawdzania adaptera E5005)",
         "uk": "Обмеження часу запиту використовує AbortSignal замість звичайного таймера (перевірка адаптера E5005)",
         "zh-cn": "请求时间限制使用 AbortSignal 而不是普通计时器（适配器检查器 E5005）"
-      },
-      "0.3.3": {
-        "en": "The instance turns green about one second after the start (quick check whether ortsnetz-auslastung.de answers); the first measurement follows after one minute again, with min/max/avg",
-        "de": "Die Instanz wird etwa eine Sekunde nach dem Start grün (kurz prüfen, ob ortsnetz-auslastung.de antwortet); die erste Messung folgt wieder nach einer Minute mit min/max/avg",
-        "ru": "Экземпляр становится зеленым примерно через секунду после запуска (быстро проверьте, отвечает ли ortsnetz-auslastung.de); первое измерение снова выполняется через минуту с минимальным значением max/avg",
-        "pt": "A instância fica verde cerca de um segundo após o início (verifique se ortsnetz-auslastung.de responde); a primeira medição ocorre após um minuto, com min/max/avg",
-        "nl": "De instantie wordt ongeveer een seconde na de start groen (controleer snel of ortsnetz-auslastung.de antwoordt); de eerste meting volgt opnieuw na een minuut, met min/max/avg",
-        "fr": "L'instance passe au vert environ une seconde après le départ (vérifiez rapidement si ortsnetz-auslastung.de répond) ; la première mesure suit à nouveau au bout d'une minute, avec min/max/avg",
-        "it": "L'istanza diventa verde circa un secondo dopo l'avvio (controlli rapidamente se ortsnetz-auslastung.de risponde); la prima misurazione segue dopo un minuto, con min/max/avg",
-        "es": "La instancia pasa a verde aproximadamente un segundo después del inicio (compruebe rápidamente si ortsnetz-auslastung.de responde); la primera medición se hace un minuto de nuevo, con min/max/avg",
-        "pl": "Instancja zmienia kolor na zielony około sekundy po starcie (szybkie sprawdzenie, czy ortsnetz-auslastung.de odpowiada); pierwszy pomiar następuje ponownie po jednej minucie, z min/max/avg",
-        "uk": "Приклад стає зеленим приблизно через одну секунду після запуску (швидка перевірка, чи відповідає ortsnetz-auslastung.de); перше вимірювання повторюється через одну хвилину, з min/max/avg",
-        "zh-cn": "实例在启动大约一秒钟后变为绿色（快速检查 ortsnetz-auslastung.de 是否回答）；一分钟后再次进行第一次测量，显示最小值/最大值/平均值"
       }
     },
     "titleLang": {
