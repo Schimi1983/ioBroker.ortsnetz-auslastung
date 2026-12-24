@@ -49,7 +49,8 @@ export function parseSettings(raw: Record<string, unknown>): Settings {
 
     const sources: Partial<Record<SourceKind, string>> = {};
     for (const kind of SOURCE_KINDS) {
-        const id = typeof raw[kind] === 'string' ? raw[kind].trim() : '';
+        // The id can be typed. js-controller throws on an id that ends with a dot, which would stop the instance.
+        const id = typeof raw[kind] === 'string' ? raw[kind].trim().replace(/[.\s]+$/, '') : '';
         if (id) {
             sources[kind] = id;
         }

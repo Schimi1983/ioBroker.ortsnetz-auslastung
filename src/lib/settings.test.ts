@@ -23,6 +23,16 @@ describe('parseSettings', () => {
         assert.deepEqual(s.problems, []);
     });
 
+    it('removes a dot typed at the end of a data point', () => {
+        const s = parseSettings({
+            ...base(),
+            voltageL1: 'sourceanalytix.0.voltage. ',
+            voltageL2: 'x.0.l2 ..',
+            gridPower: '.',
+        });
+        assert.deepEqual(s.sources, { voltageL1: 'sourceanalytix.0.voltage', voltageL2: 'x.0.l2' });
+    });
+
     it('checks an own location', () => {
         const s = parseSettings({
             ...base(),
