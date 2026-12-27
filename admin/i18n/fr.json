@@ -75,7 +75,7 @@
     "header_step2": "2. Enregistrer et vérifier",
     "text_step2": "Enregistrez, puis appuyez sur « Afficher les valeurs » pour voir ce qui est envoyé. La première mesure part environ une minute après le démarrage, puis toutes les 5 minutes. C'est tout – le reste est facultatif.",
     "header_site_opt": "Votre installation (facultatif)",
-    "text_site_opt": "Informations facultatives qui aident à classer vos mesures. Les laisser vides ne pose aucun problème. Elles sont envoyées une fois après chaque démarrage ; si vous videz un champ plus tard, la valeur est aussi supprimée sur le serveur.",
+    "text_site_opt": "Informations facultatives qui aident à classer vos mesures. Les laisser vides ne pose aucun problème. Elles sont envoyées après chaque démarrage et une fois par jour ; si vous videz un champ plus tard, la valeur est aussi supprimée sur le serveur.",
     "help_smartmeterModel2": "Indiqué sur votre compteur électrique, p. ex. « Iskra MT 691 ». Absent de la liste ? Saisissez-le simplement. Vous ne le connaissez pas ? Laissez le champ vide.",
     "text_advanced": "Nécessaire uniquement si vous voulez envoyer plus de valeurs ou modifier quelque chose. Sans modification, l'adaptateur fonctionne tel quel.",
     "text_location2": "Par défaut, l'emplacement des paramètres système d'ioBroker est utilisé.",

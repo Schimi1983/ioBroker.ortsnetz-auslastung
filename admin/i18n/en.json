@@ -75,7 +75,7 @@
     "header_step2": "2. Save and check",
     "text_step2": "Save, then press \"Show values\" to see what is sent. The first measurement goes out about one minute after the start, then every 5 minutes. That's all - everything else is optional.",
     "header_site_opt": "Your system (optional)",
-    "text_site_opt": "Voluntary details that help to classify your readings. Leaving them empty is fine. They are sent once after each start; if you empty a field later, the value is deleted on the server, too.",
+    "text_site_opt": "Voluntary details that help to classify your readings. Leaving them empty is fine. They are sent after each start and once a day; if you empty a field later, the value is deleted on the server, too.",
     "help_smartmeterModel2": "Printed on your electricity meter, e.g. \"Iskra MT 691\". Not in the list? Just type it. Don't know it? Leave the field empty.",
     "text_advanced": "Only needed if you want to send more values or change something. Without changes the adapter works as it is.",
     "text_location2": "By default the location from the ioBroker system settings is used.",

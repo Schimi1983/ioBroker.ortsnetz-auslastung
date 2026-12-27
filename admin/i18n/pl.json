@@ -75,7 +75,7 @@
     "header_step2": "2. Zapisz i sprawdź",
     "text_step2": "Zapisz, a następnie naciśnij „Pokaż wartości”, aby zobaczyć, co jest wysyłane. Pierwszy pomiar wychodzi około minuty po uruchomieniu, potem co 5 minut. To wszystko – reszta jest opcjonalna.",
     "header_site_opt": "Twoja instalacja (opcjonalnie)",
-    "text_site_opt": "Dobrowolne dane, które pomagają klasyfikować pomiary. Można je zostawić puste. Są wysyłane raz po każdym uruchomieniu; jeśli później wyczyścisz pole, wartość zostanie usunięta także na serwerze.",
+    "text_site_opt": "Dobrowolne dane, które pomagają klasyfikować pomiary. Można je zostawić puste. Są wysyłane po każdym uruchomieniu i raz dziennie; jeśli później wyczyścisz pole, wartość zostanie usunięta także na serwerze.",
     "help_smartmeterModel2": "Znajduje się na Twoim liczniku energii, np. „Iskra MT 691”. Nie ma go na liście? Po prostu wpisz. Nie wiesz? Zostaw pole puste.",
     "text_advanced": "Potrzebne tylko, jeśli chcesz wysyłać więcej wartości lub coś zmienić. Bez zmian adapter działa tak, jak jest.",
     "text_location2": "Domyślnie używana jest lokalizacja z ustawień systemowych ioBroker.",

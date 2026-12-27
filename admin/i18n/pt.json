@@ -75,7 +75,7 @@
     "header_step2": "2. Guardar e verificar",
     "text_step2": "Guarde e carregue em «Mostrar valores» para ver o que é enviado. A primeira medição sai cerca de um minuto após o início e depois a cada 5 minutos. É tudo – o resto é opcional.",
     "header_site_opt": "A sua instalação (opcional)",
-    "text_site_opt": "Dados voluntários que ajudam a classificar as suas medições. Deixá-los vazios não faz mal. São enviados uma vez após cada início; se mais tarde esvaziar um campo, o valor também é apagado no servidor.",
+    "text_site_opt": "Dados voluntários que ajudam a classificar as suas medições. Deixá-los vazios não faz mal. São enviados após cada início e uma vez por dia; se mais tarde esvaziar um campo, o valor também é apagado no servidor.",
     "help_smartmeterModel2": "Está no seu contador de eletricidade, p. ex. «Iskra MT 691». Não está na lista? Basta escrevê-lo. Não sabe? Deixe o campo vazio.",
     "text_advanced": "Só é necessário se quiser enviar mais valores ou ajustar algo. Sem alterações, o adaptador funciona tal como está.",
     "text_location2": "Por predefinição é usada a localização das definições de sistema do ioBroker.",

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { buildPayload, parseSiteData, type PayloadInput, type Readings } from './payload';
+import { StatsCollector } from './statistics';
 
 const NONE: Readings = {
     voltageL1: null,
@@ -103,6 +104,15 @@ describe('buildPayload', () => {
         });
         assert.equal((p.l1_v_min as number) <= (p.l1_v_avg as number), true);
         assert.equal((p.l1_v_avg as number) <= (p.l1_v_max as number), true);
+    });
+
+    it('keeps the average of equal values within min and max', () => {
+        const c = new StatsCollector();
+        for (let i = 0; i < 14; i++) {
+            c.add('voltageL1', 238.555);
+        }
+        const p = buildPayload(input({ voltageL1: 238.555 }, { stats: { voltageL1: c.get('voltageL1') } })).payload!;
+        assert.partialDeepStrictEqual(p, { l1_v_min: 238.56, l1_v_max: 238.56, l1_v_avg: 238.56 });
     });
 
     it('sends optional dynamic values', () => {

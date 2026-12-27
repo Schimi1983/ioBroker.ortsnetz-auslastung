@@ -33,7 +33,7 @@ export interface Readings {
     emergencyPower: boolean | null;
 }
 
-/** Site data the server stores; sent once after a start, see API.md "Statische Standortangaben". */
+/** Site data the server stores; sent after a start and once a day, see API.md "Statische Standortangaben". */
 export interface SiteData {
     plantCapacityKwp: number | null;
     batteryCapacityKwh: number | null;
@@ -113,7 +113,9 @@ export function round(v: number, decimals: number): number {
 }
 
 /**
- * Adds _min/_max/_avg of one measurement. Rounding is monotonic, so min <= avg <= max still holds after it.
+ * Adds _min/_max/_avg of one measurement. The average of equal values can be a tiny bit below or above them
+ * (floating point), and rounding turns that into a full step. API.md rejects the measurement (HTTP 422) unless
+ * min <= avg <= max, so the rounded average is kept within the rounded limits.
  *
  * @param p payload
  * @param field base field name, e.g. l1_v
@@ -124,9 +126,11 @@ function addStats(p: MeasurementPayload, field: string, s: Stats | null | undefi
     if (!s) {
         return;
     }
-    p[`${field}_min`] = round(s.min, decimals);
-    p[`${field}_max`] = round(s.max, decimals);
-    p[`${field}_avg`] = round(s.avg, decimals);
+    const min = round(s.min, decimals);
+    const max = round(s.max, decimals);
+    p[`${field}_min`] = min;
+    p[`${field}_max`] = max;
+    p[`${field}_avg`] = Math.min(max, Math.max(min, round(s.avg, decimals)));
 }
 
 /**

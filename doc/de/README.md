@@ -51,7 +51,7 @@ Tipp einfach Hersteller und Modell ein, wie sie auf deinem Stromzähler stehen, 
 Er kennt den Tibber Pulse, Leseköpfe des Smartmeter-Adapters und Shelly 3EM. Bei anderen Zählern wählst du die Spannung selbst aus. Ein Shelly 3EM passt nur, wenn er den ganzen Hausanschluss misst und nicht einen einzelnen Stromkreis.
 
 **Was wird gesendet? (Datenschutz)**
-Der Standort, die Messwerte und – einmal nach jedem Start – Zählermodell, PV-Leistung und Akkukapazität, falls du sie eingetragen hast. Keine Zählernummern, Gerätekennungen, Zählerstände oder IP-Adressen. Die öffentliche Karte zeigt Standorte auf etwa 100 m gerundet. Leerst du später eines dieser Felder, löscht der Adapter den Wert auch auf dem Server.
+Der Standort, die Messwerte und – nach jedem Start und einmal am Tag – Zählermodell, PV-Leistung und Akkukapazität, falls du sie eingetragen hast. Keine Zählernummern, Gerätekennungen, Zählerstände oder IP-Adressen. Die öffentliche Karte zeigt Standorte auf etwa 100 m gerundet. Leerst du später eines dieser Felder, löscht der Adapter den Wert auch auf dem Server.
 Akkukapazität, Ladestand und Netzleistung erscheinen nur dann öffentlich an deinem Punkt auf der Karte, wenn du **Akku- und Netzdaten öffentlich zeigen** einschaltest (Reiter **Für Fortgeschrittene**, standardmäßig aus). Ausschalten blendet auch den bisherigen Verlauf aus.
 
 **Meine Spannung kommt aus einem Skript oder Alias.**
