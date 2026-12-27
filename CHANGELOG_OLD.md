@@ -1,4 +1,10 @@
 # Older changes
+## 0.3.6 (2026-12-09)
+
+- (Schimi1983) Errors that escape the regular error handling of the upload timers are logged instead of being left unhandled
+- (Schimi1983) The German manual is registered in io-package.json (`common.docs`) so it also appears on iobroker.net
+- (Schimi1983) Configuration page: the tab bar keeps room for the buttons on small screens (responsive design)
+
 ## 0.3.5 (2026-12-09)
 
 - (Schimi1983) Descriptions of the traffic light, storage recommendation, redispatch and site data states are translated into all admin languages

@@ -109,7 +109,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.4.2 (2026-12-27)
 
 - (Schimi1983) Meter model, PV size and battery capacity are sent again once a day and after a rejected measurement. The server deletes them after 72 hours without data; with a PV forecast every measurement was rejected after that until the next restart
 - (Schimi1983) Rounding could put the average slightly outside minimum and maximum, the server rejects such a measurement (only with meters that deliver 3 or more decimals)
@@ -138,12 +138,6 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
 - (Schimi1983) At least 5 minutes between the first and the second measurement after a start
 - (Schimi1983) "Show values" uses the settings shown in the form, unsaved changes included
 - (Schimi1983) The compiled code is no longer stored in git (`common.nogit`)
-
-### 0.3.6 (2026-12-09)
-
-- (Schimi1983) Errors that escape the regular error handling of the upload timers are logged instead of being left unhandled
-- (Schimi1983) The German manual is registered in io-package.json (`common.docs`) so it also appears on iobroker.net
-- (Schimi1983) Configuration page: the tab bar keeps room for the buttons on small screens (responsive design)
 
 Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 

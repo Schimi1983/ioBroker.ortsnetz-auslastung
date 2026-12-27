@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ortsnetz-auslastung",
-    "version": "0.4.1",
+    "version": "0.4.2",
     "news": {
+      "0.4.2": {
+        "en": "Meter model, PV size and battery capacity are sent again once a day and after a rejected measurement. The server deletes them after 72 hours without data; with a PV forecast every measurement was rejected after that until the next restart\nRounding could put the average slightly outside minimum and maximum, the server rejects such a measurement (only with meters that deliver 3 or more decimals)",
+        "de": "Zählermodell, PV-Leistung und Akkukapazität werden einmal am Tag und nach einer abgelehnten Messung erneut gesendet. Der Server löscht sie nach 72 Stunden ohne Daten; mit PV-Prognose wurde danach bis zum nächsten Neustart jede Messung abgelehnt\nDurch das Runden konnte der Mittelwert knapp außerhalb von Minimum und Maximum liegen, eine solche Messung lehnt der Server ab (nur bei Zählern mit 3 oder mehr Nachkommastellen)",
+        "ru": "Модель счётчика, мощность PV и ёмкость аккумулятора отправляются повторно раз в день и после отклонённого измерения. Сервер удаляет их после 72 часов без данных; при наличии прогноза PV после этого каждое измерение отклонялось до следующего перезапуска\nИз-за округления среднее значение могло немного выйти за пределы минимума и максимума, сервер отклоняет такое измерение (только у счётчиков с 3 и более знаками после запятой)",
+        "pt": "O modelo do contador, a potência PV e a capacidade da bateria são enviados novamente uma vez por dia e após uma medição rejeitada. O servidor apaga-os após 72 horas sem dados; com previsão PV, todas as medições eram depois rejeitadas até ao próximo reinício\nO arredondamento podia colocar a média ligeiramente fora do mínimo e do máximo, o servidor rejeita uma medição assim (apenas com contadores que fornecem 3 ou mais casas decimais)",
+        "nl": "Metermodel, PV-vermogen en batterijcapaciteit worden één keer per dag en na een afgewezen meting opnieuw verstuurd. De server verwijdert ze na 72 uur zonder gegevens; met een PV-prognose werd daarna elke meting afgewezen tot de volgende herstart\nDoor afronding kon het gemiddelde net buiten minimum en maximum liggen, de server wijst zo'n meting af (alleen bij meters die 3 of meer decimalen leveren)",
+        "fr": "Le modèle de compteur, la puissance PV et la capacité de la batterie sont renvoyés une fois par jour et après une mesure rejetée. Le serveur les supprime après 72 heures sans données ; avec une prévision PV, chaque mesure était ensuite rejetée jusqu'au prochain redémarrage\nL'arrondi pouvait placer la moyenne légèrement en dehors du minimum et du maximum, le serveur rejette une telle mesure (uniquement avec les compteurs fournissant 3 décimales ou plus)",
+        "it": "Modello del contatore, potenza FV e capacità della batteria vengono inviati di nuovo una volta al giorno e dopo una misura rifiutata. Il server li cancella dopo 72 ore senza dati; con una previsione FV, in seguito ogni misura veniva rifiutata fino al riavvio successivo\nL'arrotondamento poteva portare la media leggermente fuori da minimo e massimo, il server rifiuta una misura del genere (solo con contatori che forniscono 3 o più decimali)",
+        "es": "El modelo del contador, la potencia FV y la capacidad de la batería se envían de nuevo una vez al día y tras una medición rechazada. El servidor los borra tras 72 horas sin datos; con una previsión FV, después se rechazaba cada medición hasta el siguiente reinicio\nEl redondeo podía dejar la media ligeramente fuera del mínimo y el máximo, el servidor rechaza una medición así (solo con contadores que entregan 3 o más decimales)",
+        "pl": "Model licznika, moc PV i pojemność akumulatora są wysyłane ponownie raz dziennie oraz po odrzuconym pomiarze. Serwer usuwa je po 72 godzinach bez danych; przy prognozie PV każdy pomiar był potem odrzucany aż do następnego ponownego uruchomienia\nZaokrąglanie mogło umieścić średnią nieco poza minimum i maksimum, serwer odrzuca taki pomiar (tylko w przypadku liczników podających 3 lub więcej miejsc po przecinku)",
+        "uk": "Модель лічильника, потужність PV та ємність акумулятора надсилаються повторно раз на день і після відхиленого вимірювання. Сервер видаляє їх після 72 годин без даних; за наявності прогнозу PV після цього кожне вимірювання відхилялося до наступного перезапуску\nЧерез округлення середнє значення могло трохи вийти за межі мінімуму та максимуму, сервер відхиляє таке вимірювання (лише для лічильників із 3 і більше знаками після коми)",
+        "zh-cn": "电表型号、光伏容量和电池容量现在每天重新发送一次，并在测量被拒绝后重新发送。服务器在 72 小时没有数据后会删除这些信息；如果启用了光伏预测，此后每次测量都会被拒绝，直到下次重启\n四舍五入可能使平均值略微超出最小值和最大值的范围，服务器会拒绝此类测量（仅影响提供 3 位或更多小数的电表）"
+      },
       "0.4.1": {
         "en": "A data point typed with a dot at the end no longer makes the instance restart again and again",
         "de": "Ein Datenpunkt, der mit einem Punkt am Ende eingetippt wurde, führt nicht mehr dazu, dass die Instanz immer wieder neu startet",
@@ -80,19 +93,6 @@
         "pl": "Opisy sygnalizacji świetlnej, zalecenia dotyczące przechowywania, ponowne wysyłanie i stan danych witryny są tłumaczone na wszystkie języki administratora",
         "uk": "Описи світлофора, рекомендації щодо зберігання, переадресації та стану даних сайту перекладені на всі мови адміністратора",
         "zh-cn": "红绿灯、存储建议、重新调度和站点数据状态的描述已翻译成所有管理员语言"
-      },
-      "0.3.4": {
-        "en": "Request time limit uses AbortSignal instead of a plain timer (adapter checker E5005)",
-        "de": "Zeitlimit für Anfrage nutzt AbortSignal statt Timer (Adapter Checker E5005)",
-        "ru": "Ограничение времени запроса использует AbortSignal вместо обычного таймера (средство проверки адаптера E5005)",
-        "pt": "O limite de requisição usa AbortSignal em vez de um timer (Adapter Checker E5005)",
-        "nl": "De aanvraagtijdslimiet maakt gebruik van AbortSignal in plaats van een gewone timer (adapterchecker E5005)",
-        "fr": "Le délai de demande utilise AbortSignal au lieu d'un timer (Adapter Checker E5005)",
-        "it": "Il limite di tempo per le richieste usa AbortSignal invece di un timer (E5005)",
-        "es": "El límite de tiempo de solicitud usa AbortSignal en lugar de un temporizador normal (comprobador de adaptadores E5005)",
-        "pl": "Limit czasowy żądania wykorzystuje AbortSignal zamiast zwykłego timera (moduł sprawdzania adaptera E5005)",
-        "uk": "Обмеження часу запиту використовує AbortSignal замість звичайного таймера (перевірка адаптера E5005)",
-        "zh-cn": "请求时间限制使用 AbortSignal 而不是普通计时器（适配器检查器 E5005）"
       }
     },
     "titleLang": {
