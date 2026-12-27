@@ -19,7 +19,7 @@ import {
 } from './lib/sources';
 import { CHANNELS, OWN_STATES } from './lib/states';
 import { StatsCollector } from './lib/statistics';
-import { INTERVAL_MS, msUntilNextUpload } from './lib/timing';
+import { INTERVAL_MS, msUntilNextUpload, siteDataDue } from './lib/timing';
 
 const API_URL = 'https://www.ortsnetz-auslastung.de/v1/measurements';
 const REQUEST_TIMEOUT_MS = 15_000;
@@ -98,8 +98,8 @@ class OrtsnetzAuslastung extends utils.Adapter {
     private readonly offsetMs = 5_000 + Math.floor(Math.random() * (INTERVAL_MS - 10_000));
     /** Time the pending regular upload is planned for; a late timer must not shift the schedule. */
     private plannedAt = 0;
-    /** Site data is sent with the first accepted measurement after a start (API.md, "Statische Standortangaben"). */
-    private siteSent = false;
+    /** Time of the last accepted measurement with site data, 0 = send it with the next one (see siteDataDue). */
+    private siteSentAt = 0;
     /** Site data the server has from the last accepted request, null when unknown. */
     private previousSite: SiteData | null = null;
     private busy = false;
@@ -500,7 +500,8 @@ class OrtsnetzAuslastung extends utils.Adapter {
         this.busy = true;
         try {
             const readings = await this.readAll(settings);
-            const result = this.payloadFor(settings, readings, !this.siteSent);
+            const withSite = siteDataDue(Date.now(), this.siteSentAt);
+            const result = this.payloadFor(settings, readings, withSite);
             // A new interval starts now, whatever happens with this measurement.
             this.stats.reset();
 
@@ -536,7 +537,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
                 await this.setState('info.lastPayload', body, true);
                 return;
             }
-            await this.send(body);
+            await this.send(body, withSite);
         } catch (e) {
             await this.setProblem(`Measurement failed: ${e instanceof Error ? e.message : String(e)}`);
             await this.setState('info.connection', false, true);
@@ -553,8 +554,9 @@ class OrtsnetzAuslastung extends utils.Adapter {
      * Sends the request and stores the answer.
      *
      * @param body request body as JSON
+     * @param withSite whether the site data is part of the request
      */
-    private async send(body: string): Promise<void> {
+    private async send(body: string, withSite: boolean): Promise<void> {
         let res: HttpAnswer;
         try {
             res = await postText(
@@ -579,6 +581,10 @@ class OrtsnetzAuslastung extends utils.Adapter {
         }
         const text = res.text;
         if (res.status !== 202 && res.status !== 200) {
+            if (res.status === 422) {
+                // The server may have lost the PV size, without it every measurement with a forecast is rejected.
+                this.siteSentAt = 0;
+            }
             const reason = errorText(res.status, text);
             const hint =
                 res.status === 403
@@ -599,11 +605,11 @@ class OrtsnetzAuslastung extends utils.Adapter {
         }
         await this.storeAnswer(parseResponse(parsed));
         // The site data went with this request (see payloadFor) and is stored on the server now.
-        if (!this.siteSent && this.settings) {
+        if (withSite && this.settings) {
+            this.siteSentAt = Date.now();
             this.previousSite = { ...this.settings.site };
             await this.setState('info.sentSiteData', JSON.stringify(this.previousSite), true);
         }
-        this.siteSent = true;
         await this.setState('info.lastUpload', Date.now(), true);
         await this.setState('info.lastPayload', body, true);
         await this.setState('info.connection', true, true);

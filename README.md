@@ -62,7 +62,7 @@ Just type the make and model as printed on your electricity meter, e.g. "Iskra M
 It knows the Tibber Pulse, reading heads of the smartmeter adapter and Shelly 3EM. For other meters select the voltage yourself. A Shelly 3EM only fits if it measures the whole house connection, not a single circuit.
 
 **What is sent? (privacy)**
-The location, the measured values and - once after each start - meter model, PV size and battery capacity if you entered them. No meter numbers, device IDs, energy counters or IP addresses. The public map shows locations rounded to about 100 m. If you empty one of these fields later, the adapter deletes the value on the server, too.
+The location, the measured values and - after each start and once a day - meter model, PV size and battery capacity if you entered them. No meter numbers, device IDs, energy counters or IP addresses. The public map shows locations rounded to about 100 m. If you empty one of these fields later, the adapter deletes the value on the server, too.
 Battery capacity, state of charge and grid power are only shown publicly at your point on the map if you switch on **Show battery and grid data publicly** (tab **Advanced**, off by default). Switching it off hides the previous history, too.
 
 **My voltage comes from a script or an alias.**
@@ -109,6 +109,11 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Schimi1983) Meter model, PV size and battery capacity are sent again once a day and after a rejected measurement. The server deletes them after 72 hours without data; with a PV forecast every measurement was rejected after that until the next restart
+- (Schimi1983) Rounding could put the average slightly outside minimum and maximum, the server rejects such a measurement (only with meters that deliver 3 or more decimals)
+
 ### 0.4.1 (2026-12-24)
 
 - (Schimi1983) A data point typed with a dot at the end no longer makes the instance restart again and again

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { StatsCollector } from './statistics';
-import { INTERVAL_MS, msUntilNextUpload } from './timing';
+import { INTERVAL_MS, msUntilNextUpload, siteDataDue } from './timing';
 
 describe('msUntilNextUpload', () => {
     const t0 = Date.parse('2026-12-09T12:00:00Z');
@@ -24,6 +24,23 @@ describe('msUntilNextUpload', () => {
         assert.equal(msUntilNextUpload(slot + 2_000, 30_000, slot), INTERVAL_MS - 2_000);
         // The adapter passes the planned slot time, so a timer firing 1 ms late keeps the 5-minute rhythm.
         assert.equal(msUntilNextUpload(slot + 1 + 2_000, 30_000, slot), INTERVAL_MS - 2_001);
+    });
+});
+
+describe('siteDataDue', () => {
+    const t0 = Date.parse('2026-12-09T12:00:00Z');
+    const hour = 60 * 60_000;
+
+    it('is due after a start, once a day and after a long outage', () => {
+        assert.equal(siteDataDue(t0, 0), true);
+        assert.equal(siteDataDue(t0 + INTERVAL_MS, t0), false);
+        assert.equal(siteDataDue(t0 + 24 * hour - 1, t0), false);
+        assert.equal(siteDataDue(t0 + 24 * hour, t0), true);
+        assert.equal(siteDataDue(t0 + 80 * hour, t0), true);
+    });
+
+    it('is due when the clock was set back', () => {
+        assert.equal(siteDataDue(t0 - hour, t0), true);
     });
 });
 

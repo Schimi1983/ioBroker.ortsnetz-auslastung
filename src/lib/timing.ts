@@ -2,6 +2,23 @@
 export const INTERVAL_MS = 5 * 60_000;
 
 /**
+ * The server deletes a location with its site data after 72 h without measurements
+ * (https://www.ortsnetz-auslastung.de/methodik) and does not tell the client.
+ */
+const SITE_DATA_INTERVAL_MS = 24 * 60 * 60_000;
+
+/**
+ * Whether the site data has to go with the next measurement: after a start, once a day and so also after a long outage.
+ *
+ * @param now current time in ms
+ * @param lastSent time of the last accepted measurement with site data in ms, 0 when there is none
+ */
+export function siteDataDue(now: number, lastSent: number): boolean {
+    // A clock set back must not keep the site data from being sent.
+    return now < lastSent || now - lastSent >= SITE_DATA_INTERVAL_MS;
+}
+
+/**
  * Milliseconds until the next upload: the next full 5 minutes plus a fixed offset per instance.
  * The offset spreads the uploads of all participants, so the server does not get them all at the same second.
  * Slots that would follow the previous upload too closely are skipped.

@@ -75,7 +75,7 @@
     "header_step2": "2. Opslaan en controleren",
     "text_step2": "Sla op en druk dan op „Waarden tonen” om te zien wat er verstuurd wordt. De eerste meting gaat ongeveer een minuut na de start de deur uit, daarna elke 5 minuten. Dat is alles – de rest is optioneel.",
     "header_site_opt": "Je installatie (optioneel)",
-    "text_site_opt": "Vrijwillige gegevens die helpen je metingen in te delen. Leeg laten is prima. Ze worden na elke start één keer verstuurd; maak je een veld later leeg, dan wordt de waarde ook op de server verwijderd.",
+    "text_site_opt": "Vrijwillige gegevens die helpen je metingen in te delen. Leeg laten is prima. Ze worden na elke start en één keer per dag verstuurd; maak je een veld later leeg, dan wordt de waarde ook op de server verwijderd.",
     "help_smartmeterModel2": "Staat op je elektriciteitsmeter, bijv. „Iskra MT 691”. Niet in de lijst? Typ het gewoon in. Weet je het niet? Laat het veld leeg.",
     "text_advanced": "Alleen nodig als je meer waarden wilt versturen of iets wilt aanpassen. Zonder wijzigingen werkt de adapter zoals hij is.",
     "text_location2": "Standaard wordt de locatie uit de ioBroker-systeeminstellingen gebruikt.",
