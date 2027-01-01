@@ -109,6 +109,11 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Schimi1983) Far fewer failed measurements on connections without IPv6: a slow connection is no longer given up after 250 ms ([#14](https://github.com/Schimi1983/ioBroker.ortsnetz-auslastung/issues/14))
+- (Schimi1983) A single failed measurement is only written to the debug log and `info.lastError`; a warning appears when the next one fails, too. It now always names the reason
+
 ### 0.4.2 (2026-12-27)
 
 - (Schimi1983) Meter model, PV size and battery capacity are sent again once a day and after a rejected measurement. The server deletes them after 72 hours without data; with a PV forecast every measurement was rejected after that until the next restart
