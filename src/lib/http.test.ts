@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import * as http from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { checkReachable, MAX_ANSWER_BYTES, postText } from './http';
+import { checkReachable, connectionErrorText, MAX_ANSWER_BYTES, postText } from './http';
 
 describe('postText', () => {
     let server: http.Server;
@@ -56,6 +56,15 @@ describe('postText', () => {
         }
         assert.ok(error instanceof Error);
         assert.equal(error.name, 'TimeoutError');
+    });
+});
+
+describe('connectionErrorText', () => {
+    it('names the reason when IPv4 and IPv6 both fail (error without message)', () => {
+        const e = Object.assign(new AggregateError([new Error('a'), new Error('b')]), { code: 'ECONNREFUSED' });
+        assert.equal(e.message, '');
+        assert.equal(connectionErrorText(e), 'ECONNREFUSED');
+        assert.equal(connectionErrorText(new Error('socket hang up')), 'socket hang up');
     });
 });
 
