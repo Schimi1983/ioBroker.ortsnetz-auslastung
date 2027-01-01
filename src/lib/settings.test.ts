@@ -15,6 +15,12 @@ describe('parseSettings', () => {
         assert.equal(s.coordinateDecimals, 4);
         assert.equal(s.maxAgeMs, 600_000);
         assert.equal(s.sendStatistics, true);
+        assert.equal(s.publishEnergyData, true);
+    });
+
+    it('publishes battery and grid data only when the option is set', () => {
+        assert.equal(parseSettings({ ...base(), publishEnergyData: false }).publishEnergyData, false);
+        assert.equal(parseSettings({ ...base(), publishEnergyData: undefined }).publishEnergyData, false);
     });
 
     it('collects the configured data points', () => {

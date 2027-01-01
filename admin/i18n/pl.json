@@ -31,9 +31,9 @@
     "label_batteryCapacityKwh": "Pojemność baterii",
     "label_batterySoc": "Stan naładowania akumulatora",
     "label_coordinateDecimals": "Dokładność przesyłanej lokalizacji",
-    "label_currentL1": "Aktualny L1",
-    "label_currentL2": "Aktualny L2",
-    "label_currentL3": "Aktualny L3",
+    "label_currentL1": "Prąd L1",
+    "label_currentL2": "Prąd L2",
+    "label_currentL3": "Prąd L3",
     "label_dryRun": "Tryb testowy: tylko zapisz w logu, nic nie wysyłaj",
     "label_emergencyPower": "Zasilanie awaryjne aktywne",
     "label_frequency": "Częstotliwość sieci",
@@ -45,7 +45,7 @@
     "label_plantCapacityKwp": "Moc instalacji PV",
     "label_powerFactor": "Współczynnik mocy",
     "label_pvForecast": "Prognoza PV na dzisiaj",
-    "label_sendStatistics": "Wysyłaj minimum, maksimum i średnią napięcia i częstotliwości",
+    "label_sendStatistics": "Wysyłaj minimum, maksimum i średnią napięcia, prądu i częstotliwości",
     "label_smartmeterModel": "Model miernika",
     "label_useSystemLocation": "Skorzystaj z lokalizacji ustawień systemu ioBroker",
     "label_voltageL1": "Napięcie L1",
@@ -82,5 +82,6 @@
     "help_frequency2": "w Hz, opcjonalnie. Wybierz tylko, jeśli jest wyświetlana z dwoma miejscami po przecinku (np. 50,01 Hz) – wiele liczników podaje tylko 49,9 / 50,0 Hz, to zbyt mało dokładne.",
     "header_sending": "Wysyłanie",
     "label_publishEnergyData": "Pokazuj publicznie dane akumulatora i sieci w moim punkcie pomiarowym",
-    "help_publishEnergyData": "Pojemność akumulatora, stan naładowania i moc sieci (pobór/oddawanie) stają się widoczne dla wszystkich w Twoim punkcie na mapie (ostatnie 24 godziny). Wyłączenie ukrywa także wcześniejszą historię. Domyślnie wyłączone."
+    "help_publishEnergyData": "Pojemność akumulatora, stan naładowania i moc sieci (pobór/oddawanie) stają się widoczne dla wszystkich w Twoim punkcie na mapie (ostatnie 24 godziny). Wyłączenie ukrywa także wcześniejszą historię. Domyślnie włączone.",
+    "text_publicEnergyData": "Jeśli podasz pojemność akumulatora, stan naładowania lub moc sieci, każdy zobaczy je w Twoim punkcie na mapie. Możesz to wyłączyć na karcie „Zaawansowane”."
 }

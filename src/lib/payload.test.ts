@@ -59,7 +59,7 @@ describe('buildPayload', () => {
         });
     });
 
-    it('sends the consent for public energy data with every measurement, off by default', () => {
+    it('sends the consent for public energy data with every measurement, off when not given', () => {
         assert.equal(buildPayload(input({ voltageL1: 230 })).payload!.publish_energy_data, false);
         const p = buildPayload(input({ voltageL1: 230 }, { publishEnergyData: true })).payload!;
         assert.equal(p.publish_energy_data, true);
@@ -104,6 +104,17 @@ describe('buildPayload', () => {
         });
         assert.equal((p.l1_v_min as number) <= (p.l1_v_avg as number), true);
         assert.equal((p.l1_v_avg as number) <= (p.l1_v_max as number), true);
+    });
+
+    it('adds min/max/avg of the currents, 0 A included', () => {
+        const stats = {
+            currentL1: { min: 0, max: 8.204, avg: 3.1049, count: 4 },
+            currentL2: { min: 1, max: 2, avg: 1.5, count: 2 },
+        };
+        const p = buildPayload(input({ voltageL1: 230, currentL1: 0 }, { stats })).payload!;
+        assert.partialDeepStrictEqual(p, { l1_a: 0, l1_a_min: 0, l1_a_max: 8.2, l1_a_avg: 3.1 });
+        // L2 has no current reading any more, so nothing of it is sent.
+        assert.ok(!Object.keys(p).some(k => k.startsWith('l2_a')));
     });
 
     it('keeps the average of equal values within min and max', () => {

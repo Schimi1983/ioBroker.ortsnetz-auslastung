@@ -52,7 +52,7 @@
     "label_plantCapacityKwp": "PV-Leistung",
     "label_powerFactor": "Leistungsfaktor",
     "label_pvForecast": "PV-Prognose für heute",
-    "label_sendStatistics": "Minimum, Maximum und Mittelwert von Spannung und Frequenz senden",
+    "label_sendStatistics": "Minimum, Maximum und Mittelwert von Spannung, Strom und Frequenz senden",
     "label_smartmeterModel": "Zählermodell",
     "label_useSystemLocation": "Standort aus den ioBroker-Systemeinstellungen verwenden",
     "label_voltageL1": "Spannung L1",
@@ -82,5 +82,6 @@
     "text_step1": "Am einfachsten: auf „Zähler suchen“ drücken. Gefunden werden Tibber Pulse, Leseköpfe (Smartmeter-Adapter) und Shelly 3EM. Oder du wählst die Datenpunkte selbst über das Symbol neben dem Feld. Misst dein Zähler nur eine Phase, lass L2 und L3 leer – das ist vorgesehen und wird genauso ausgewertet. Drei Phasen sind aber besser.",
     "text_step2": "Speichern, dann auf „Werte anzeigen“ drücken – so siehst du, was gesendet wird. Die erste Messung geht etwa eine Minute nach dem Start raus, danach alle 5 Minuten. Das war's – alles Weitere ist freiwillig.",
     "label_publishEnergyData": "Akku- und Netzdaten öffentlich an meinem Messpunkt zeigen",
-    "help_publishEnergyData": "Akkukapazität, Akku-Ladestand und Netzleistung (Bezug/Einspeisung) werden an deinem Punkt auf der Karte für alle sichtbar (letzte 24 Stunden). Ausschalten blendet auch den bisherigen Verlauf aus. Standardmäßig aus."
+    "help_publishEnergyData": "Akkukapazität, Akku-Ladestand und Netzleistung (Bezug/Einspeisung) werden an deinem Punkt auf der Karte für alle sichtbar (letzte 24 Stunden). Ausschalten blendet auch den bisherigen Verlauf aus. Standardmäßig an.",
+    "text_publicEnergyData": "Gibst du Akkukapazität, Akku-Ladestand oder Netzleistung an, sind sie an deinem Punkt auf der Karte für alle sichtbar. Das kannst du auf dem Reiter „Für Fortgeschrittene“ ausschalten."
 }

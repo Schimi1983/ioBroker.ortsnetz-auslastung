@@ -1,8 +1,9 @@
 /**
  * Builds the request body for POST /v1/measurements of ortsnetz-auslastung.de.
  * Field names, ranges and rules follow API.md of
- * https://github.com/thomaslehmann1234/datenerfassung-ortsnetz-auslastung (state of 2026-12-02).
+ * https://github.com/thomaslehmann1234/datenerfassung-ortsnetz-auslastung (state of 2027-01-01).
  */
+import type { STATISTIC_KINDS } from './sources';
 import type { Stats } from './statistics';
 
 /** Request body. Optional fields are left out when they are not measured. */
@@ -47,7 +48,8 @@ export interface PayloadInput {
     longitude: number;
     coordinateDecimals: number;
     readings: Readings;
-    stats: { voltageL1?: Stats | null; voltageL2?: Stats | null; voltageL3?: Stats | null; frequency?: Stats | null };
+    /** Min/max/avg since the last request; empty when switched off. */
+    stats: Partial<Record<(typeof STATISTIC_KINDS)[number], Stats | null>>;
     /** Site data; only set when it should be (re)sent with this request. */
     site: SiteData | null;
     /**
@@ -174,12 +176,15 @@ export function buildPayload(input: PayloadInput): PayloadResult {
 
     if (r.currentL1 !== null) {
         p.l1_a = round(r.currentL1, 2);
+        addStats(p, 'l1_a', input.stats.currentL1, 2);
     }
     if (r.currentL2 !== null) {
         p.l2_a = round(r.currentL2, 2);
+        addStats(p, 'l2_a', input.stats.currentL2, 2);
     }
     if (r.currentL3 !== null) {
         p.l3_a = round(r.currentL3, 2);
+        addStats(p, 'l3_a', input.stats.currentL3, 2);
     }
     if (r.gridPower !== null) {
         p.grid_power_w = round(r.gridPower, 1);

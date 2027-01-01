@@ -63,7 +63,7 @@ It knows the Tibber Pulse, reading heads of the smartmeter adapter and Shelly 3E
 
 **What is sent? (privacy)**
 The location, the measured values and - after each start and once a day - meter model, PV size and battery capacity if you entered them. No meter numbers, device IDs, energy counters or IP addresses. The public map shows locations rounded to about 100 m. If you empty one of these fields later, the adapter deletes the value on the server, too.
-Battery capacity, state of charge and grid power are only shown publicly at your point on the map if you switch on **Show battery and grid data publicly** (tab **Advanced**, off by default). Switching it off hides the previous history, too.
+If you provide battery capacity, state of charge or grid power, everyone can see them at your point on the map (last 24 hours). If you do not want that, switch off **Show battery and grid data publicly** (tab **Advanced**, on by default). Switching it off hides the previous history, too. **Show values** tells you which battery and grid data are public.
 
 **My voltage comes from a script or an alias.**
 The adapter only uses confirmed values (`ack: true`), as adapters write them. In a script write the value with `setState(id, value, true)`.
@@ -90,7 +90,7 @@ Everything on the tab **Advanced** is optional:
 
 Common units are converted automatically (kW → W, mA → A, % → power factor, Wh → kWh). The value `-1`, which e.g. the Tibber Pulse reports for a phase it does not get, counts as "not measured".
 
-- **Sending:** minimum/maximum/average of voltage and frequency between two transmissions (shows short drops and peaks), whether battery and grid data are shown publicly at your point on the map (off by default), maximum age of values (default 10 minutes; state of charge and PV forecast may be 24 hours old) and a test mode that only writes to the log.
+- **Sending:** minimum/maximum/average of voltage, current and frequency between two transmissions (shows short drops and peaks, on by default), whether battery and grid data are shown publicly at your point on the map (on by default), maximum age of values (default 10 minutes; state of charge and PV forecast may be 24 hours old) and a test mode that only writes to the log.
 
 Further data points: `status`/`redispatch` details (`redispatch.affectedUnits`, `redispatch.activeMeasures`, `redispatch.dataUpdated`), `info.lastUpload` (time of the last accepted measurement), `info.lastPayload` (data sent last), `info.sentSiteData` (site data stored on the server).
 
@@ -111,6 +111,10 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
 -->
 ### **WORK IN PROGRESS**
 
+- (Schimi1983) New instances show battery capacity, state of charge and grid power publicly at their point on the map if these values are provided. To prevent this, switch off **Show battery and grid data publicly** (tab **Advanced**). Instances that already have this option (0.4.0 or later) keep their setting; an update from 0.3.8 or older switches it on
+- (Schimi1983) Minimum, maximum and average of the currents L1-L3 are sent, too
+- (Schimi1983) "Show values" tells which battery and grid data are public on the map
+- (Schimi1983) Corrected labels of current and grid power in several languages
 - (Schimi1983) Far fewer failed measurements on connections without IPv6: a slow connection is no longer given up after 250 ms ([#14](https://github.com/Schimi1983/ioBroker.ortsnetz-auslastung/issues/14))
 - (Schimi1983) A single failed measurement is only written to the debug log and `info.lastError`; a warning appears when the next one fails, too. It now always names the reason
 
@@ -150,7 +154,7 @@ Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 
 MIT License
 
-Copyright (c) 2026 Schimi <github@world-mg.de>
+Copyright (c) 2026-2027 Schimi <github@world-mg.de>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

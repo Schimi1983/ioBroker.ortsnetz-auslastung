@@ -192,7 +192,7 @@
     "pvForecast": "",
     "emergencyPower": "",
     "sendStatistics": true,
-    "publishEnergyData": false,
+    "publishEnergyData": true,
     "maxAgeMin": 10,
     "dryRun": false
   },

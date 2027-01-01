@@ -37,7 +37,15 @@ export const SOURCE_KINDS: readonly SourceKind[] = [
 ];
 
 /** Kinds whose min/max/avg over the upload interval the API accepts. */
-export const STATISTIC_KINDS: readonly SourceKind[] = ['voltageL1', 'voltageL2', 'voltageL3', 'frequency'];
+export const STATISTIC_KINDS = [
+    'voltageL1',
+    'voltageL2',
+    'voltageL3',
+    'frequency',
+    'currentL1',
+    'currentL2',
+    'currentL3',
+] as const satisfies readonly SourceKind[];
 
 /** Unit the API expects for a kind, used to scale values of states that use a different unit. */
 type BaseUnit = 'V' | 'Hz' | 'A' | 'W' | 'VA' | 'ratio' | '%' | 'kWh' | 'bool';

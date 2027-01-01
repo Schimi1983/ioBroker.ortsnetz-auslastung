@@ -32,8 +32,8 @@
     "label_batterySoc": "Stato di carica della batteria",
     "label_coordinateDecimals": "Precisione della posizione trasmessa",
     "label_currentL1": "Corrente L1",
-    "label_currentL2": "L2 attuale",
-    "label_currentL3": "L3 attuale",
+    "label_currentL2": "Corrente L2",
+    "label_currentL3": "Corrente L3",
     "label_dryRun": "Modalità test: scrivi solo nel registro, non invia nulla",
     "label_emergencyPower": "Alimentazione di emergenza attiva",
     "label_frequency": "Frequenza di rete",
@@ -45,7 +45,7 @@
     "label_plantCapacityKwp": "Potenza FV",
     "label_powerFactor": "Fattore di potenza",
     "label_pvForecast": "Previsioni fotovoltaiche per oggi",
-    "label_sendStatistics": "Invia minimo, massimo e media della tensione e della frequenza",
+    "label_sendStatistics": "Invia minimo, massimo e media di tensione, corrente e frequenza",
     "label_smartmeterModel": "Modello del contatore",
     "label_useSystemLocation": "Utilizza la posizione delle impostazioni di sistema di ioBroker",
     "label_voltageL1": "Tensione L1",
@@ -82,5 +82,6 @@
     "help_frequency2": "in Hz, facoltativa. Selezionala solo se viene mostrata con due decimali (ad es. 50,01 Hz): molti contatori indicano solo 49,9 / 50,0 Hz, troppo poco preciso.",
     "header_sending": "Invio",
     "label_publishEnergyData": "Mostra pubblicamente i dati della batteria e della rete nel mio punto di misura",
-    "help_publishEnergyData": "Capacità della batteria, stato di carica e potenza di rete (prelievo/immissione) diventano visibili a tutti nel tuo punto sulla mappa (ultime 24 ore). Disattivando si nasconde anche lo storico precedente. Disattivato per impostazione predefinita."
+    "help_publishEnergyData": "Capacità della batteria, stato di carica e potenza di rete (prelievo/immissione) diventano visibili a tutti nel tuo punto sulla mappa (ultime 24 ore). Disattivando si nasconde anche lo storico precedente. Attivato per impostazione predefinita.",
+    "text_publicEnergyData": "Se indichi la capacità della batteria, lo stato di carica o la potenza di rete, tutti possono vederli nel tuo punto sulla mappa. Puoi disattivarlo nella scheda \"Avanzate\"."
 }
