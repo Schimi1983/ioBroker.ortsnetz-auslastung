@@ -109,7 +109,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.5.0 (2027-01-01)
 
 - (Schimi1983) New instances show battery capacity, state of charge and grid power publicly at their point on the map if these values are provided. To prevent this, switch off **Show battery and grid data publicly** (tab **Advanced**). Instances that already have this option (0.4.0 or later) keep their setting; an update from 0.3.8 or older switches it on
 - (Schimi1983) Minimum, maximum and average of the currents L1-L3 are sent, too
@@ -138,15 +138,6 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
 - (Schimi1983) "Show values" uses the unit of the data point selected in the form, unsaved changes included
 - (Schimi1983) Uploads of all users are spread over the whole 5 minutes
 - (Schimi1983) Test mode no longer writes the location to the log
-
-### 0.3.7 (2026-12-10)
-
-- (Schimi1983) Only confirmed values (`ack: true`) are used as measurements; values from scripts must be written with `ack: true`
-- (Schimi1983) Emergency power: voltages measured on backup power no longer reach the statistics, a missing voltage without emergency power is reported as a problem instead of being sent
-- (Schimi1983) An emergency-power change during a running upload is sent right afterwards; stopping the adapter cancels a running upload
-- (Schimi1983) At least 5 minutes between the first and the second measurement after a start
-- (Schimi1983) "Show values" uses the settings shown in the form, unsaved changes included
-- (Schimi1983) The compiled code is no longer stored in git (`common.nogit`)
 
 Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 
