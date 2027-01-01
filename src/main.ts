@@ -5,7 +5,7 @@
 import * as utils from '@iobroker/adapter-core';
 import { DISCOVERY_PATTERNS, findVoltageCandidates } from './lib/discovery';
 import { buildPayload, parseSiteData, type Readings, type SiteData } from './lib/payload';
-import { checkReachable, type HttpAnswer, postText } from './lib/http';
+import { checkReachable, connectionErrorText, type HttpAnswer, postText } from './lib/http';
 import { errorText, type MeasurementResponse, parseResponse } from './lib/response';
 import { parseSettings, type Settings, SLOW_MAX_AGE_MS } from './lib/settings';
 import {
@@ -110,6 +110,8 @@ class OrtsnetzAuslastung extends utils.Adapter {
     /** Aborts a running request when the adapter stops. */
     private readonly abort = new AbortController();
     private lastProblem = '';
+    /** Measurements in a row that did not get through because of the connection or the server. */
+    private failedSends = 0;
 
     /**
      * Creates the adapter instance.
@@ -569,8 +571,9 @@ class OrtsnetzAuslastung extends utils.Adapter {
             if (this.unloading) {
                 return;
             }
-            const cause = e instanceof Error ? e.message : String(e);
-            await this.setProblem(`ortsnetz-auslastung.de not reachable (${cause}) - trying again in 5 minutes.`);
+            await this.setSendProblem(
+                `ortsnetz-auslastung.de not reachable (${connectionErrorText(e)}) - trying again in 5 minutes.`,
+            );
             await this.setState('info.connection', false, true);
             return;
         }
@@ -587,7 +590,9 @@ class OrtsnetzAuslastung extends utils.Adapter {
                     : res.status === 422
                       ? ' The server rejected the values - please check the settings.'
                       : '';
-            await this.setProblem(`Measurement not accepted: ${reason}.${hint}`);
+            const problem = `Measurement not accepted: ${reason}.${hint}`;
+            // 5xx: the server has a problem, not the measurement.
+            await (res.status >= 500 ? this.setSendProblem(problem) : this.setProblem(problem));
             await this.setState('info.connection', false, true);
             return;
         }
@@ -608,6 +613,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
         await this.setState('info.lastUpload', Date.now(), true);
         await this.setState('info.lastPayload', body, true);
         await this.setState('info.connection', true, true);
+        this.failedSends = 0;
         if (this.lastProblem) {
             this.log.info('Measurements are accepted again.');
             this.lastProblem = '';
@@ -630,6 +636,22 @@ class OrtsnetzAuslastung extends utils.Adapter {
         await this.setState('redispatch.affectedUnits', r.redispatch.affectedUnits, true);
         await this.setState('redispatch.activeMeasures', r.redispatch.activeMeasures, true);
         await this.setState('redispatch.dataUpdated', r.redispatch.dataUpdatedAt, true);
+    }
+
+    /**
+     * Problem with the connection or the server. A single lost measurement is harmless and the user cannot do
+     * anything about it, so it only becomes a warning when the next measurement fails, too.
+     *
+     * @param text problem
+     */
+    private async setSendProblem(text: string): Promise<void> {
+        this.failedSends++;
+        if (this.failedSends > 1) {
+            await this.setProblem(text);
+            return;
+        }
+        this.log.debug(text);
+        await this.setState('info.lastError', text, true);
     }
 
     /**

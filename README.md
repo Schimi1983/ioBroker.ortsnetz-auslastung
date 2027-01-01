@@ -115,6 +115,8 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
 - (Schimi1983) Minimum, maximum and average of the currents L1-L3 are sent, too
 - (Schimi1983) "Show values" tells which battery and grid data are public on the map
 - (Schimi1983) Corrected labels of current and grid power in several languages
+- (Schimi1983) Far fewer failed measurements on connections without IPv6: a slow connection is no longer given up after 250 ms ([#14](https://github.com/Schimi1983/ioBroker.ortsnetz-auslastung/issues/14))
+- (Schimi1983) A single failed measurement is only written to the debug log and `info.lastError`; a warning appears when the next one fails, too. It now always names the reason
 
 ### 0.4.2 (2026-12-27)
 
