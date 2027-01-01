@@ -61,7 +61,7 @@
     "support_text": "L'adaptateur est gratuit. Si cela vous est utile, vous pouvez soutenir volontairement son développement.",
     "text_disclaimer": "Utilisation à vos propres risques : aucune garantie et aucune responsabilité. ortsnetz-auslastung.de est un projet indépendant ; cet adaptateur n'y est pas affilié.",
     "text_optional": "Ici, tout est facultatif. Sélectionnez uniquement ce que votre compteur mesure réellement au niveau du raccordement domestique - pas de valeurs estimées ou calculées.",
-    "text_privacy": "Seuls la localisation, les valeurs mesurées et les détails ci-dessus sont envoyés. Pas de numéros de compteurs, d'identifiants d'appareils, de compteurs d'énergie ou d'adresses IP. La carte publique montre les emplacements arrondis à environ 100 m.",
+    "text_privacy": "Seuls la localisation, les valeurs mesurées et les détails ci-dessus sont envoyés. Pas de numéros de compteurs, d'identifiants d'appareils, de compteurs d'énergie ou d'adresses IP. La carte publique montre les emplacements arrondis à environ 100 m. Si vous indiquez la capacité de la batterie, son état de charge ou la puissance réseau, tout le monde peut les voir à votre point sur la carte. Vous pouvez désactiver cela dans l'onglet « Avancé ».",
     "tab_setup": "Configuration",
     "tab_advanced": "Avancé",
     "text_intro": "Toutes les 5 minutes, l'adaptateur envoie la tension du réseau au raccordement de votre maison à ortsnetz-auslastung.de. Une carte y montre la charge des réseaux locaux. En retour, vous recevez un feu tricolore (vert / jaune / rouge) pour votre réseau local. Il vous suffit d'un compteur dans ioBroker qui mesure la tension.",
@@ -82,5 +82,5 @@
     "help_frequency2": "en Hz, facultatif. À choisir seulement si elle s'affiche avec deux décimales (p. ex. 50,01 Hz) – beaucoup de compteurs n'indiquent que 49,9 / 50,0 Hz, c'est trop grossier.",
     "header_sending": "Envoi",
     "label_publishEnergyData": "Afficher publiquement les données de batterie et de réseau à mon point de mesure",
-    "help_publishEnergyData": "La capacité de la batterie, son état de charge et la puissance réseau (soutirage/injection) deviennent visibles par tous à votre point sur la carte (24 dernières heures). La désactivation masque aussi l’historique précédent. Désactivé par défaut."
+    "help_publishEnergyData": "La capacité de la batterie, son état de charge et la puissance réseau (soutirage/injection) deviennent visibles par tous à votre point sur la carte (24 dernières heures). La désactivation masque aussi l’historique précédent. Activé par défaut."
 }

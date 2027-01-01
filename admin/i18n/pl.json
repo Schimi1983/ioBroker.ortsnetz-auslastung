@@ -61,7 +61,7 @@
     "support_text": "Adapter jest bezpłatny. Jeśli jest dla Ciebie przydatny, możesz dobrowolnie wesprzeć jego rozwój.",
     "text_disclaimer": "Używasz na własne ryzyko: brak gwarancji i odpowiedzialności. ortsnetz-auslastung.de jest projektem niezależnym; ten adapter nie jest z nim powiązany.",
     "text_optional": "Wszystko tutaj jest opcjonalne. Wybierz tylko to, co Twój licznik faktycznie mierzy na przyłączu domowym – bez wartości szacunkowych lub obliczonych.",
-    "text_privacy": "Wysyłana jest tylko lokalizacja, zmierzone wartości i powyższe szczegóły. Żadnych numerów liczników, identyfikatorów urządzeń, liczników energii ani adresów IP. Mapa publiczna pokazuje lokalizacje w zaokrągleniu do około 100 m.",
+    "text_privacy": "Wysyłana jest tylko lokalizacja, zmierzone wartości i powyższe szczegóły. Żadnych numerów liczników, identyfikatorów urządzeń, liczników energii ani adresów IP. Mapa publiczna pokazuje lokalizacje w zaokrągleniu do około 100 m. Jeśli podasz pojemność akumulatora, stan naładowania lub moc sieci, każdy zobaczy je w Twoim punkcie na mapie. Możesz to wyłączyć na karcie „Zaawansowane”.",
     "tab_setup": "Konfiguracja",
     "tab_advanced": "Zaawansowane",
     "text_intro": "Co 5 minut adapter wysyła napięcie sieci z przyłącza Twojego domu do ortsnetz-auslastung.de. Mapa pokazuje tam, jak bardzo obciążone są sieci lokalne. W zamian otrzymujesz sygnalizator (zielony / żółty / czerwony) dla swojej sieci lokalnej. Potrzebujesz tylko licznika w ioBroker, który mierzy napięcie.",
@@ -82,5 +82,5 @@
     "help_frequency2": "w Hz, opcjonalnie. Wybierz tylko, jeśli jest wyświetlana z dwoma miejscami po przecinku (np. 50,01 Hz) – wiele liczników podaje tylko 49,9 / 50,0 Hz, to zbyt mało dokładne.",
     "header_sending": "Wysyłanie",
     "label_publishEnergyData": "Pokazuj publicznie dane akumulatora i sieci w moim punkcie pomiarowym",
-    "help_publishEnergyData": "Pojemność akumulatora, stan naładowania i moc sieci (pobór/oddawanie) stają się widoczne dla wszystkich w Twoim punkcie na mapie (ostatnie 24 godziny). Wyłączenie ukrywa także wcześniejszą historię. Domyślnie wyłączone."
+    "help_publishEnergyData": "Pojemność akumulatora, stan naładowania i moc sieci (pobór/oddawanie) stają się widoczne dla wszystkich w Twoim punkcie na mapie (ostatnie 24 godziny). Wyłączenie ukrywa także wcześniejszą historię. Domyślnie włączone."
 }

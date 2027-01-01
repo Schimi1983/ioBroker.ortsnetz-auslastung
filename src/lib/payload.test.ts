@@ -59,7 +59,7 @@ describe('buildPayload', () => {
         });
     });
 
-    it('sends the consent for public energy data with every measurement, off by default', () => {
+    it('sends the consent for public energy data with every measurement, off when not given', () => {
         assert.equal(buildPayload(input({ voltageL1: 230 })).payload!.publish_energy_data, false);
         const p = buildPayload(input({ voltageL1: 230 }, { publishEnergyData: true })).payload!;
         assert.equal(p.publish_energy_data, true);

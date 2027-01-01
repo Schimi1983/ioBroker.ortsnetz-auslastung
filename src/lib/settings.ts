@@ -15,7 +15,7 @@ export interface Settings {
     sources: Partial<Record<SourceKind, string>>;
     gridPowerInvert: boolean;
     sendStatistics: boolean;
-    /** Show battery and grid data publicly at the measuring point (opt-in). */
+    /** Show battery and grid data publicly at the measuring point; on by default, a missing value counts as off. */
     publishEnergyData: boolean;
     /** Values older than this count as not measured (voltage, frequency, currents, power). */
     maxAgeMs: number;
