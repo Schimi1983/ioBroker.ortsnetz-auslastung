@@ -32,8 +32,8 @@
     "label_batterySoc": "Stato di carica della batteria",
     "label_coordinateDecimals": "Precisione della posizione trasmessa",
     "label_currentL1": "Corrente L1",
-    "label_currentL2": "L2 attuale",
-    "label_currentL3": "L3 attuale",
+    "label_currentL2": "Corrente L2",
+    "label_currentL3": "Corrente L3",
     "label_dryRun": "Modalità test: scrivi solo nel registro, non invia nulla",
     "label_emergencyPower": "Alimentazione di emergenza attiva",
     "label_frequency": "Frequenza di rete",
@@ -45,7 +45,7 @@
     "label_plantCapacityKwp": "Potenza FV",
     "label_powerFactor": "Fattore di potenza",
     "label_pvForecast": "Previsioni fotovoltaiche per oggi",
-    "label_sendStatistics": "Invia minimo, massimo e media della tensione e della frequenza",
+    "label_sendStatistics": "Invia minimo, massimo e media di tensione, corrente e frequenza",
     "label_smartmeterModel": "Modello del contatore",
     "label_useSystemLocation": "Utilizza la posizione delle impostazioni di sistema di ioBroker",
     "label_voltageL1": "Tensione L1",
@@ -61,7 +61,7 @@
     "support_text": "L'adattatore è gratuito. Se ti è utile, puoi sostenere il suo sviluppo volontariamente.",
     "text_disclaimer": "Utilizzare a proprio rischio: nessuna garanzia e nessuna responsabilità. ortsnetz-auslastung.de è un progetto indipendente; questo adattatore non è affiliato con esso.",
     "text_optional": "Tutto qui è facoltativo. Seleziona solo ciò che il tuo contatore misura realmente alla connessione domestica - nessun valore stimato o calcolato.",
-    "text_privacy": "Vengono inviati solo la posizione, i valori misurati e i dettagli di cui sopra. Nessun numero di contatori, ID dispositivo, contatori di energia o indirizzi IP. La mappa pubblica mostra le posizioni arrotondate a circa 100 m. Se indichi la capacità della batteria, lo stato di carica o la potenza di rete, tutti possono vederli nel tuo punto sulla mappa. Puoi disattivarlo nella scheda \"Avanzate\".",
+    "text_privacy": "Vengono inviati solo la posizione, i valori misurati e i dettagli di cui sopra. Nessun numero di contatori, ID dispositivo, contatori di energia o indirizzi IP. La mappa pubblica mostra le posizioni arrotondate a circa 100 m.",
     "tab_setup": "Configurazione",
     "tab_advanced": "Avanzate",
     "text_intro": "Ogni 5 minuti l'adattatore invia la tensione di rete dell'allacciamento di casa tua a ortsnetz-auslastung.de. Lì una mappa mostra quanto sono cariche le reti locali. In cambio ricevi un semaforo (verde / giallo / rosso) per la tua rete locale. Ti serve solo un contatore in ioBroker che misuri la tensione.",
@@ -82,5 +82,6 @@
     "help_frequency2": "in Hz, facoltativa. Selezionala solo se viene mostrata con due decimali (ad es. 50,01 Hz): molti contatori indicano solo 49,9 / 50,0 Hz, troppo poco preciso.",
     "header_sending": "Invio",
     "label_publishEnergyData": "Mostra pubblicamente i dati della batteria e della rete nel mio punto di misura",
-    "help_publishEnergyData": "Capacità della batteria, stato di carica e potenza di rete (prelievo/immissione) diventano visibili a tutti nel tuo punto sulla mappa (ultime 24 ore). Disattivando si nasconde anche lo storico precedente. Attivato per impostazione predefinita."
+    "help_publishEnergyData": "Capacità della batteria, stato di carica e potenza di rete (prelievo/immissione) diventano visibili a tutti nel tuo punto sulla mappa (ultime 24 ore). Disattivando si nasconde anche lo storico precedente. Attivato per impostazione predefinita.",
+    "text_publicEnergyData": "Se indichi la capacità della batteria, lo stato di carica o la potenza di rete, tutti possono vederli nel tuo punto sulla mappa. Puoi disattivarlo nella scheda \"Avanzate\"."
 }

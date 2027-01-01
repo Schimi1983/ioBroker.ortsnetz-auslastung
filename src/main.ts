@@ -430,12 +430,7 @@ class OrtsnetzAuslastung extends utils.Adapter {
             coordinateDecimals: settings.coordinateDecimals,
             readings: values,
             stats: settings.sendStatistics
-                ? {
-                      voltageL1: this.stats.get('voltageL1'),
-                      voltageL2: this.stats.get('voltageL2'),
-                      voltageL3: this.stats.get('voltageL3'),
-                      frequency: this.stats.get('frequency'),
-                  }
+                ? Object.fromEntries(STATISTIC_KINDS.map(kind => [kind, this.stats.get(kind)]))
                 : {},
             site: withSite ? settings.site : null,
             previousSite: this.previousSite,
@@ -752,6 +747,18 @@ class OrtsnetzAuslastung extends utils.Adapter {
                 ? `${t('Location', 'Standort')}: ${loc.latitude.toFixed(settings.coordinateDecimals)}, ${loc.longitude.toFixed(settings.coordinateDecimals)}`
                 : t('Location: missing', 'Standort: fehlt'),
         );
+        if (settings.publishEnergyData) {
+            const shown = [
+                settings.site.batteryCapacityKwh !== null && t('battery capacity', 'Akkukapazität'),
+                settings.sources.batterySoc && t('state of charge', 'Akku-Ladestand'),
+                settings.sources.gridPower && t('grid power', 'Netzleistung'),
+            ].filter(Boolean);
+            if (shown.length) {
+                lines.push(
+                    `${t('Battery and grid data public on the map', 'Akku- und Netzdaten öffentlich auf der Karte')}: ${shown.join(', ')}`,
+                );
+            }
+        }
         return lines.join('\n');
     }
 

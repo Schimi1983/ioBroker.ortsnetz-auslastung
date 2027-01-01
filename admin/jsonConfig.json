@@ -300,6 +300,17 @@
                     "text": "text_privacy",
                     "newLine": true
                 },
+                "_tPublicEnergyData": {
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "type": "staticText",
+                    "text": "text_publicEnergyData",
+                    "hidden": "!data.publishEnergyData",
+                    "newLine": true
+                },
                 "_tDisclaimer": {
                     "xs": 12,
                     "sm": 12,
@@ -635,6 +646,7 @@
                     "type": "checkbox",
                     "label": "label_publishEnergyData",
                     "help": "help_publishEnergyData",
+                    "default": true,
                     "newLine": true
                 },
                 "maxAgeMin": {
